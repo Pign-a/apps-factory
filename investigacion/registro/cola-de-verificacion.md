@@ -79,6 +79,15 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Precios de S3 Object Lock y GCS retention lock; residencia de datos de Datadog y Braintrust; otras plataformas de telemetría no investigadas (Grafana, Dash0, Logfire, Portkey, HoneyHive, Lunary).
 - [ ] Soporte de MCP Apps en Claude Code y fecha de AG-UI 1.0.
 
+## Pendientes de la ronda 10
+
+- [ ] Medir en la fábrica la tasa de violación de cada regla crítica antes y después de compactar, con los modelos y el arnés reales, con una regla señuelo conocida.
+- [ ] Qué reglas se hacen cumplir con hook o permiso y cuáles quedan en texto; cuántas salvaguardas dependen de un solo mecanismo.
+- [ ] Probar si un recordatorio periódico mejora algo sobre la reinyección tras compactar, y si un revisor LLM detecta violaciones de reglas frente a una regla programada.
+- [ ] Probar reglas deterministas sobre acciones que cambian estado en tareas de código, y su costo de utilidad.
+- [ ] Verificar si el usuario de un repositorio puede pisar las políticas de agentes de GitHub, y los custom agents de organización.
+- [ ] Tamaño de sesión a partir del cual conviene reiniciar y recargar las reglas de disco.
+
 ## Falta investigar
 
 - [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.

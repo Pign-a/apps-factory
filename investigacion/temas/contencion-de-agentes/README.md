@@ -29,3 +29,11 @@ E: con cada generación de modelos y de herramientas. P: al decidir.
 ## Fuentes
 
 - [2026-11-27 · investigacion · contencion-de-agentes](fuentes/2026-11-27_investigacion_contencion-de-agentes.md) (F29, ronda 7). Temas relacionados: `proceso-y-arquitectura`, `pruebas-y-verificacion`, `auditoria-y-observabilidad`.
+
+## Ronda 10: reglas con agentes en paralelo
+
+- [2026-11-27 · investigacion · reglas-compartidas-con-agentes-en-paralelo](fuentes/2026-11-27_investigacion_reglas-compartidas-con-agentes-en-paralelo.md) (F41).
+- **Las instrucciones guían, la configuración gestionada obliga:** los hooks fallan abiertos por defecto y los rulesets tienen lista de bypass (CON-007).
+- **Un gateway** da control de acceso, tasa, costo y trazas, pero no decide por contenido: las reglas semánticas necesitan un motor propio (CON-009).
+- **La interferencia real entre agentes paralelos parece rara,** y un mensaje con el contexto compartido la mitiga (CON-008). Sin evidencia de eficacia de CODEOWNERS, rulesets ni revisores de reglas (CON-010).
+- **Diseño provisional por capas** (objetivo y especificación, instrucciones, configuración gestionada, puerta única con reglas deterministas, integración obligatoria, auditor independiente, telemetría y corte): respaldo mejor en las capas 3 y 4 para seguridad, y ninguna medición de eficacia para sostener objetivos. Detalle en el informe.
