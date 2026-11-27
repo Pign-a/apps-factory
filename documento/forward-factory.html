@@ -151,6 +151,7 @@ h3.s{margin:0 0 6px;font-weight:600;font-size:1.15rem;letter-spacing:-.015em;lin
 .kp b{display:block;font-weight:500;font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums}
 .kp b small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--mut)}
 .kp span{display:block;margin-top:10px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.kp b span{display:inline;margin:0;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
 .kp p{margin:6px 0 0;font-size:.88rem;line-height:1.4}
 
 /* ---------- Elección de vista ---------- */
@@ -656,7 +657,7 @@ body.gated{padding-bottom:20px}
           <span class="h-tag">Dirección y comercial</span>
           <span class="h-title">Vista de negocio</span>
           <span class="h-desc">Qué se promete, cuánto cuesta y qué hay que decidir.</span>
-          <span class="h-list"><span>Qué se promete y qué no</span><span>Cinco pasos, de la idea a la operación</span><span>Cuánto cuesta una entrega</span><span>Riesgos y decisiones</span></span>
+          <span class="h-list"><span>Qué se promete y qué no</span><span>Cinco pasos, de la idea a la operación</span><span>Cuánto cuesta una entrega</span><span>Casos de uso, oferta y decisiones</span></span>
           <span class="h-cta"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Leer en clave de negocio</span>
           <span class="h-vis vn" aria-hidden="true"><span class="vb"><i style="flex:12"></i><i style="flex:28"></i><i style="flex:293"></i><i style="flex:34"></i><i style="flex:45"></i></span><span class="vd"><i class="p"></i><i class="p"></i><i class="a"></i><i class="m"></i><i class="m"></i></span><span class="vl">USD 412 por entrega</span></span>
         </span>
@@ -684,7 +685,7 @@ body.gated{padding-bottom:20px}
       <section class="vh" id="n-inicio">
         <p class="lab">Vista de negocio</p>
         <h2 class="t">Qué se promete, cómo funciona y qué hay que decidir.</h2>
-        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-decidir">Decisiones</a></nav>
+        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-casos">Casos de uso</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-oferta">Oferta</a><a href="#n-decidir">Decisiones</a></nav>
       </section>
 
       <section class="sec" id="n-promesa">
@@ -720,6 +721,36 @@ body.gated{padding-bottom:20px}
         </div>
         <div class="legend"><span><i class="k-p"></i>Decide una persona</span><span><i class="k-a"></i>Ejecutan agentes</span><span><i class="k-m"></i>Ambos</span></div>
         <span class="nota">las personas deciden lo irreversible <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="n-casos">
+        <p class="lab">Encontrar el caso</p>
+        <h2 class="t">Cómo elegimos qué automatizar.</h2>
+        <p class="lead">Siete pasos. Las duraciones son una propuesta, no evidencia.</p>
+        <div class="tl" style="--n:7">
+          <div class="it k-p"><i></i><span class="n">01</span><h3>Calificar</h3><p>Continuar o no</p><div class="dc"><b>Duración</b>1 semana</div></div>
+          <div class="it k-p"><i></i><span class="n">02</span><h3>Escuchar</h3><p>Mapa y 15 a 30 casos</p><div class="dc"><b>Duración</b>1 a 2 semanas</div></div>
+          <div class="it k-p"><i></i><span class="n">03</span><h3>Medir</h3><p>Línea base</p><div class="dc"><b>Duración</b>1 a 2 semanas</div></div>
+          <div class="it k-a"><i></i><span class="n">04</span><h3>Priorizar</h3><p>Los tres mejores</p><div class="dc"><b>Duración</b>Sin definir</div></div>
+          <div class="it k-a"><i></i><span class="n">05</span><h3>Prototipar</h3><p>Demo y evaluación</p><div class="dc"><b>Duración</b>Hasta 1 semana</div></div>
+          <div class="it k-p"><i></i><span class="n">06</span><h3>Caso de negocio</h3><p>Precio fijo y rango</p><div class="dc"><b>Duración</b>Sin definir</div></div>
+          <div class="it k-m"><i></i><span class="n">07</span><h3>Pilotear</h3><p>Resultado y decisión</p><div class="dc"><b>Duración</b>6 a 12 semanas</div></div>
+        </div>
+        <div class="kp k4" style="--n:4;margin-top:44px">
+          <div><b><span class="cv" data-to="41.6" data-dec="1">41,6</span> <small>%</small></b><span>Pymes argentinas que usan IA</span></div>
+          <div><b><span class="cv" data-to="57">57</span> <small>%</small></b><span>De ellas, no mide el impacto</span></div>
+          <div><b><span class="cv" data-to="12">12</span> <small>%</small></b><span>Compara valor y costo (KPMG)</span></div>
+          <div><b><span class="cv" data-to="0">0</span></b><span>Casos medidos de medianas argentinas</span></div>
+        </div>
+        <p class="lab" style="margin-top:44px">Casos medidos publicados, por proceso</p>
+        <div class="kp k4" style="--n:4;margin-top:14px">
+          <div><b><span class="cv" data-to="2">2</span></b><span>Cotización</span></div>
+          <div><b><span class="cv" data-to="2">2</span></b><span>Cuentas a pagar</span></div>
+          <div><b><span class="cv" data-to="3">3</span></b><span>Atención por WhatsApp</span></div>
+          <div><b><span class="cv" data-to="0">0</span></b><span>Manufactura, agro, retail, minería</span></div>
+        </div>
+        <p class="cap">Todos los casos son de proveedores o de empresas grandes. Ninguno publica su costo.</p>
+        <span class="nota">medir antes de prometer <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
       <section class="sec" id="n-roles">
@@ -782,6 +813,27 @@ body.gated{padding-bottom:20px}
         <p class="cap">Lectura propia sobre documentación oficial. Propuesta: empezar alojado y ofrecer más control a quien lo exija.</p>
       </section>
 
+      <section class="sec" id="n-oferta">
+        <p class="lab">Oferta</p>
+        <h2 class="t">Qué ofrecemos para empezar.</h2>
+        <p class="lead">Precio fijo, una decisión al final y la opción de no avanzar.</p>
+        <div class="tl" style="--n:3">
+          <div class="it k-p"><i></i><span class="n">01</span><h3>Sprint</h3><p>Mapa, línea base, prototipo y caso de negocio. La tarifa se acredita al piloto.</p><div class="dc"><b>Duración</b>1 a 2 semanas</div></div>
+          <div class="it k-p"><i></i><span class="n">02</span><h3>Piloto</h3><p>Un caso empaquetado, con resultado medido.</p><div class="dc"><b>Duración</b>6 a 8 semanas</div></div>
+          <div class="it k-p"><i></i><span class="n">03</span><h3>Expansión</h3><p>Producción y procesos vecinos.</p><div class="dc"><b>Cobro</b>Mixto</div></div>
+        </div>
+        <div class="kp k3" style="--n:3;margin-top:44px;row-gap:32px">
+          <div><b>5 a 10 <small>mil USD</small></b><span>Precio propuesto, sin validar</span></div>
+          <div><b><span class="cv" data-to="82">82</span> <small>%</small></b><span>Prefiere precios híbridos</span></div>
+          <div><b><span class="cv" data-to="50">50</span> <small>%</small></b><span>Cofinancia Kit 4.0, solo para el piloto</span></div>
+          <div><b>2.000+ <small>USD</small></b><span>Incentivo de Microsoft, sin confirmar</span></div>
+          <div><b><span class="cv" data-to="0">0</span></b><span>Datos publicados de comisiones de canal</span></div>
+          <div><b><span class="cv" data-to="2">2</span></b><span>Consultas pendientes: contador y abogado</span></div>
+        </div>
+        <p class="cap">Propuesta. Ningún precio está validado en Argentina.</p>
+        <span class="nota">no prometer cifras globales: un caso medido <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
       <section class="sec" id="n-decidir">
         <p class="lab">Decisiones</p>
         <h2 class="t">Cinco decisiones para avanzar.</h2>
@@ -790,8 +842,8 @@ body.gated{padding-bottom:20px}
           <thead><tr><th style="width:44px"></th><th style="width:34%">Decisión</th><th style="width:18%">Qué se necesita</th><th>Detalle</th></tr></thead>
           <tbody>
             <tr><td class="num">01</td><td data-l="Decisión">Cómo llega la app a cada tipo de cliente</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Alojada, gestionada en su nube u operada por el cliente.</td></tr>
-            <tr><td class="num">02</td><td data-l="Decisión">Dónde vive la telemetría</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Foundry de Microsoft o Langfuse. Con un estándar común, queda intercambiable.</td></tr>
-            <tr><td class="num">03</td><td data-l="Decisión">Licencias y cuota</td><td data-l="Qué se necesita" class="m">Consultar a Microsoft</td><td data-l="Detalle" class="m">Cómo cuentan los agentes en las licencias y qué cuota se puede obtener.</td></tr>
+            <tr><td class="num">02</td><td data-l="Decisión">Dónde vive la telemetría</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Recomendación provisional: Langfuse autoalojado más almacenamiento inmutable. Foundry queda como alternativa para clientes Azure.</td></tr>
+            <tr><td class="num">03</td><td data-l="Decisión">Licencias y cuota</td><td data-l="Qué se necesita" class="m">Consultar a Microsoft</td><td data-l="Detalle" class="m">Cómo cuentan los agentes en las licencias, qué cuota se puede obtener y qué incentivos de Microsoft aplican en Argentina.</td></tr>
             <tr><td class="num">04</td><td data-l="Decisión">Niveles de riesgo</td><td data-l="Qué se necesita" class="m">Confirmar</td><td data-l="Detalle" class="m">Bajo, medio y alto, y qué exige una persona en cada uno.</td></tr>
             <tr><td class="num">05</td><td data-l="Decisión">Primer piloto</td><td data-l="Qué se necesita" class="m">Elegir</td><td data-l="Detalle" class="m">Una app, un cliente y una métrica de éxito.</td></tr>
           </tbody></table></div>
@@ -841,7 +893,7 @@ body.gated{padding-bottom:20px}
         <div class="tw"><table class="t pm" id="pm"></table></div>
         <p class="cap" id="pmcap">Pasá el cursor por una celda o una fila para ver el detalle.</p>
         <div class="legend"><span><i style="background:#365EFF"></i>Escribe</span><span><i style="background:#33C2FF"></i>Lee</span><span><i style="background:#0B1D33"></i>Aplica o usa</span><span><i style="background:#D9DDE4"></i>Sin acceso</span></div>
-        <span class="nota">propuesta, todavía sin validar <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+        <span class="nota">propuesta, validada en parte <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
       <section class="sec" id="t-controles">
@@ -983,15 +1035,16 @@ body.gated{padding-bottom:20px}
       <section class="sec" id="t-abierto">
         <p class="lab">Abierto</p>
         <h2 class="t">Lo que falta cerrar antes de construir.</h2>
-        <p class="lead">Cinco puntos técnicos, ordenados por dependencia.</p>
+        <p class="lead">Seis puntos técnicos, ordenados por dependencia.</p>
         <div class="tw"><table class="t stack">
           <thead><tr><th style="width:44px"></th><th style="width:36%">Punto</th><th>Por qué importa</th></tr></thead>
           <tbody>
-            <tr><td class="num">01</td><td data-l="Punto">Validar roles y permisos</td><td data-l="Por qué importa" class="m">Todavía no pasaron por una ronda de validación con fuentes.</td></tr>
-            <tr><td class="num">02</td><td data-l="Punto">Elegir dónde vive la telemetría</td><td data-l="Por qué importa" class="m">Foundry tiene el rastreo disponible, pero varias funciones de flota y costo están en preview.</td></tr>
+            <tr><td class="num">01</td><td data-l="Punto">Completar la validación de roles y permisos</td><td data-l="Por qué importa" class="m">La ronda 6 confirmó los controles de credenciales y de aplicación de cambios. Los seis roles humanos no tienen respaldo ni refutación.</td></tr>
+            <tr><td class="num">02</td><td data-l="Punto">Confirmar dónde vive la telemetría</td><td data-l="Por qué importa" class="m">Recomendación provisional: Langfuse autoalojado más almacenamiento inmutable, porque ni Langfuse ni Foundry dan un registro inmutable por sí solos.</td></tr>
             <tr><td class="num">03</td><td data-l="Punto">Definir el conjunto propio de evaluación</td><td data-l="Por qué importa" class="m">Es la defensa principal contra la caducidad de la evidencia.</td></tr>
-            <tr><td class="num">04</td><td data-l="Punto">Aclarar licencias y cuota con Microsoft</td><td data-l="Por qué importa" class="m">No hay datos oficiales de tiempos ni de precios por región.</td></tr>
+            <tr><td class="num">04</td><td data-l="Punto">Aclarar licencias, cuota e incentivos con Microsoft</td><td data-l="Por qué importa" class="m">Faltan montos oficiales y disponibilidad en Argentina. Agent 365 exige que el cliente ya tenga E5, o E3 más suites de seguridad.</td></tr>
             <tr><td class="num">05</td><td data-l="Punto">Medir el costo real por entrega</td><td data-l="Por qué importa" class="m">No hay referencia pública: los datos propios serán la referencia.</td></tr>
+            <tr><td class="num">06</td><td data-l="Punto">Llevar las preguntas legales a un abogado</td><td data-l="Por qué importa" class="m">Propiedad intelectual del código generado, indemnidades de los proveedores de modelos, datos personales y clientes regulados.</td></tr>
           </tbody></table></div>
       </section>
     </div>
@@ -1355,7 +1408,7 @@ const nav=$('nav'), jb=$('jump'), jm=$('jmenu'), jl=$('jlabel'), jc=$('jcount'),
 const traces=[...document.querySelectorAll('.trace')];
 traces.forEach(t=>{const h=document.createElement('span');h.className='head';h.setAttribute('aria-hidden','true');t.appendChild(h)});
 const SEC_DESC={contexto:'La idea en una frase',idea:'Del cliente a una app auditable',partida:'Qué se vende y quién opera',lectura:'Negocio o técnica',
-  'n-inicio':'Resumen de la vista','n-promesa':'Lo que sí y lo que no','n-proceso':'Cinco pasos, de la conversación a la operación','n-roles':'Seis roles humanos',
+  'n-inicio':'Resumen de la vista','n-promesa':'Lo que sí y lo que no','n-proceso':'Cinco pasos, de la conversación a la operación','n-casos':'Siete pasos para elegir qué automatizar','n-oferta':'Entrada, piloto y expansión','n-roles':'Seis roles humanos',
   'n-costo':'Cuánto cuesta una entrega','n-riesgos':'Qué puede salir mal','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
   't-inicio':'Resumen de la vista','t-arquitectura':'Capas, puertas y evidencia','t-proceso':'Diez etapas con puerta de salida','t-permisos':'Qué puede tocar cada agente',
   't-controles':'Ocho reglas auditables','t-despliegue':'IaC en el tenant del cliente','t-modelos':'Familias, cuota y pruebas','t-observabilidad':'Qué se registra y cómo se consulta',
