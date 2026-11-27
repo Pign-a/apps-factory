@@ -40,3 +40,10 @@ Informes de otros temas que también tocan este:
 - [2026-11-27 · investigacion · telemetria-licencias-y-privacidad](fuentes/2026-11-27_investigacion_telemetria-licencias-y-privacidad.md) (F22).
 - **Recomendación provisional:** emitir OpenTelemetry detrás de la capa propia de atributos hacia un colector que enmascare datos personales, con dos destinos: Langfuse autoalojado para análisis y costos, y almacenamiento inmutable para el registro de auditoría, porque ni Langfuse ni Foundry lo dan solos. Cambiaría si Langfuse cambia de licencia o Foundry sale de preview en contenido sensible. Helicone queda descartada.
 - Agent 365 y Work IQ: ver AUD-005 y AUD-006 en el registro.
+
+## Ronda 9: alternativas de telemetría y registro inmutable
+
+- [2026-11-27 · investigacion · telemetria-alternativas-y-registro-inmutable](fuentes/2026-11-27_investigacion_telemetria-alternativas-y-registro-inmutable.md) (F37).
+- Opik y OpenLIT (Apache-2.0, autoalojables) son alternativas a Langfuse; Datadog es caro y no se autoaloja; ninguna ofrece registro inmutable (AUD-008).
+- Registro inmutable provisional: cuenta separada con otros administradores, almacenamiento con retención bloqueada, un digest firmado por hora que incluya el hash del anterior más un sello RFC 3161 diario, y copia de la cabeza a un tercero (AUD-009, AUD-010).
+- Supresión de datos personales: cifrar el prompt con clave por titular y borrar la clave, sin evidencia de que se acepte en Argentina (AUD-011).

@@ -26,6 +26,8 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 | [Contexto y aislamiento por cliente](temas/contexto-y-aislamiento-por-cliente/README.md) | Plan, contexto para agentes y separación entre clientes de una fábrica compartida. | 1 |
 | [Rol de FDE](temas/rol-de-fde/README.md) | Perfil, costo en Argentina, herramientas y capacidad del FDE. | 1 |
 | [Liberación, retroceso y retiro](temas/liberacion-y-retiro/README.md) | Entrega progresiva, retroceso, respaldos, retiro de apps y entrega al cliente. | 1 |
+| [Consola de operación](temas/consola-de-operacion/README.md) | Protocolos de interfaz, pantallas de aprobación y analista de auditoría para operadores no desarrolladores. | 1 |
+| [IaC y despliegue multinube](temas/iac-y-despliegue-multinube/README.md) | Herramienta de infraestructura como código y modelo de despliegue en AWS, Azure y GCP. | 1 |
 | [Legal y contractual](temas/legal-y-contractual/README.md) | Propiedad intelectual del código generado por IA, términos de los proveedores de modelos, garantías, datos personales y clientes regulados. No es asesoramiento legal. | 1 |
 | [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
 | [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |

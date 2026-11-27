@@ -66,9 +66,18 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Reclutadores: banda en dólares y en pesos de un senior full stack con perfil cliente, de un líder técnico y de un consultor de procesos; qué se paga por exclusividad e inglés; qué modalidad usan las consultoras del medio.
 - [ ] Abogado laboral y contador: modalidad de contratación de un FDE (dependencia, monotributo, contractor en dólares), riesgo de recalificación, RIFL y reforma laboral; consentimiento para grabar entrevistas.
 - [ ] Abogado: conservación contable de diez años frente a destrucción de datos al retirar una app (Ley 25.326, art. 25, y Código Civil y Comercial, art. 328).
-- [ ] Si Azure tiene un equivalente al plan guardado con control de obsolescencia; si Deployment Stacks puede aplicar un what-if guardado.
+- [x] Azure no tiene equivalente documentado al plan guardado: el what-if de un Deployment Stack se guarda de 1 a 3 horas y solo informa (IAC-002).
 - [ ] Qué activo reutilizable vuelve al producto de cada cliente (decisión del equipo, para no caer en la crítica del FDE-washing).
 - [ ] Guías argentinas de baja de aplicaciones y cláusulas de salida para clientes financieros (BCRA).
+
+## Pendientes de la ronda 9
+
+- [ ] Abogado: respuestas de la FAQ de BUSL sobre consultoras; aceptación del borrado de clave como supresión en Argentina (AUD-011); anonimización de tareas de clientes para el conjunto de evaluación.
+- [ ] Pedir a Devin la tarifa por ACU por contrato si se elige; medir en la fábrica tokens por tipo, minutos de revisión y varianza entre corridas.
+- [ ] Probar con los primeros operadores las pantallas de aprobación (qué mostrar, tasa de rechazo) y si el analista inventa cifras en preguntas simples.
+- [ ] Verificar en la práctica que OpenTofu rechaza un plan guardado obsoleto, y si Pulumi y CloudFormation lo hacen.
+- [ ] Precios de S3 Object Lock y GCS retention lock; residencia de datos de Datadog y Braintrust; otras plataformas de telemetría no investigadas (Grafana, Dash0, Logfire, Portkey, HoneyHive, Lunary).
+- [ ] Soporte de MCP Apps en Claude Code y fecha de AG-UI 1.0.
 
 ## Falta investigar
 

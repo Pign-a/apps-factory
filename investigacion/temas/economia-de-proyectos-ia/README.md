@@ -36,3 +36,9 @@ Del más reciente al más antiguo. Los informes no se editan.
 Informes de otros temas que también tocan este:
 
 - [2026-11-26 · validacion · auditoria-observabilidad-costos](../auditoria-y-observabilidad/fuentes/2026-11-26_validacion_auditoria-observabilidad-costos.md) (tema `auditoria-y-observabilidad`)
+
+## Ronda 9: costo real de construir con agentes
+
+- [2026-11-27 · investigacion · costo-real-de-construir-con-agentes](fuentes/2026-11-27_investigacion_costo-real-de-construir-con-agentes.md) (F39).
+- El costo de generación va de unos dólares a unas decenas por tarea o app MVP y hasta USD 122 con equipos de agentes (COS-009). Lo impulsan los tokens de entrada, no los de salida (COS-003). No hay rango defendible del costo total por entrega con revisión y despliegue (COS-010).
+- La fábrica debe medir por su cuenta tokens por tipo, intentos descartados, minutos de revisión, tasa de aceptación sin cambios y varianza entre corridas.
