@@ -685,7 +685,7 @@ body.gated{padding-bottom:20px}
       <section class="vh" id="n-inicio">
         <p class="lab">Vista de negocio</p>
         <h2 class="t">Qué se promete, cómo funciona y qué hay que decidir.</h2>
-        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-casos">Casos de uso</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-oferta">Oferta</a><a href="#n-decidir">Decisiones</a></nav>
+        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-casos">Casos de uso</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-contencion">Contención</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-oferta">Oferta</a><a href="#n-decidir">Decisiones</a></nav>
       </section>
 
       <section class="sec" id="n-promesa">
@@ -799,6 +799,28 @@ body.gated{padding-bottom:20px}
         <span class="nota">cada riesgo tiene un caso real detrás <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
+      <section class="sec" id="n-contencion">
+        <p class="lab">Contención</p>
+        <h2 class="t">Cómo evitamos que un agente se salga de lo pedido.</h2>
+        <p class="lead">Defensa en capas. Lo medido es poco, y lo decimos.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:28%">Riesgo</th><th style="width:40%">Cómo lo frenamos</th><th>Respaldo</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Riesgo">Se va por las ramas</td><td data-l="Cómo lo frenamos" class="m">Alcance declarado y topes de pasos y de gasto</td><td data-l="Respaldo" class="ev2">Medido en parte</td></tr>
+            <tr><td data-l="Riesgo">Ejecuta comandos destructivos</td><td data-l="Cómo lo frenamos" class="m">Entorno aislado, credenciales con vencimiento, apply por una persona</td><td data-l="Respaldo" class="ev2">Recomendado, sin medición de eficacia</td></tr>
+            <tr><td data-l="Riesgo">Agrega features no pedidos</td><td data-l="Cómo lo frenamos" class="m">Cada cambio se revisa contra lo pedido</td><td data-l="Respaldo" class="ev2">Sin evidencia de eficacia</td></tr>
+            <tr><td data-l="Riesgo">Pisa el trabajo de otros agentes</td><td data-l="Cómo lo frenamos" class="m">Un escritor por tarea y una rama por agente</td><td data-l="Respaldo" class="ev2">Sin evidencia de eficacia</td></tr>
+          </tbody></table></div>
+        <div class="kp k4" style="--n:4;margin-top:44px">
+          <div><b><span class="cv" data-to="17.1" data-dec="1">17,1</span> <small>%</small></b><span>Acciones fuera de alcance al quitar el alcance declarado (era 0 %)</span></div>
+          <div><b><span class="cv" data-to="27.7" data-dec="1">27,7</span> <small>%</small></b><span>Máximo en un marco permisivo</span></div>
+          <div><b><span class="cv" data-to="4.5" data-dec="1">4,5</span> <small>%</small></b><span>Máximo en un marco que pide confirmación</span></div>
+          <div><b><span class="cv" data-to="0">0</span></b><span>Controles de alcance o colisión con eficacia medida</span></div>
+        </div>
+        <p class="cap">Preprint con escenarios de prueba, como indicio. No prometemos que el agente no pueda equivocarse.</p>
+        <span class="nota">lo que escribe el agente no es confiable <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
       <section class="sec" id="n-cliente">
         <p class="lab">Entrega al cliente</p>
         <h2 class="t">Tres formas de entregar, según cuánto control quiera el cliente.</h2>
@@ -856,7 +878,7 @@ body.gated{padding-bottom:20px}
       <section class="vh" id="t-inicio">
         <p class="lab">Vista técnica</p>
         <h2 class="t">Arquitectura, permisos, controles y despliegue.</h2>
-        <nav class="idx" aria-label="En esta vista"><a href="#t-arquitectura">Arquitectura</a><a href="#t-proceso">Proceso</a><a href="#t-permisos">Permisos</a><a href="#t-controles">Controles</a><a href="#t-despliegue">Despliegue</a><a href="#t-modelos">Modelos</a><a href="#t-observabilidad">Observabilidad</a><a href="#t-evidencia">Evidencia</a><a href="#t-abierto">Abierto</a></nav>
+        <nav class="idx" aria-label="En esta vista"><a href="#t-arquitectura">Arquitectura</a><a href="#t-proceso">Proceso</a><a href="#t-permisos">Permisos</a><a href="#t-controles">Controles</a><a href="#t-contencion">Contención</a><a href="#t-despliegue">Despliegue</a><a href="#t-modelos">Modelos</a><a href="#t-motores">Motores</a><a href="#t-observabilidad">Observabilidad</a><a href="#t-evidencia">Evidencia</a><a href="#t-abierto">Abierto</a></nav>
       </section>
 
       <section class="sec" id="t-arquitectura">
@@ -915,6 +937,22 @@ body.gated{padding-bottom:20px}
         <p class="cap">Los nombres de eventos son un ejemplo de convención, no un esquema definido.</p>
       </section>
 
+      <section class="sec" id="t-contencion">
+        <p class="lab">Contención</p>
+        <h2 class="t">Cuatro riesgos, cuatro capas.</h2>
+        <p class="lead">El aislamiento va afuera del agente y falla cerrado.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:22%">Riesgo</th><th style="width:34%">Control</th><th style="width:22%">Evidencia</th><th>Brecha</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Riesgo">Ramas</td><td data-l="Control" class="m">Alcance declarado, tope de pasos y de gasto</td><td data-l="Evidencia" class="ev2">Medida (preprint)</td><td data-l="Brecha" class="ev2">Deriva de objetivo</td></tr>
+            <tr><td data-l="Riesgo">Destructivos</td><td data-l="Control" class="m">MicroVM o gVisor, sin red de salida, credenciales fuera, apply por una persona</td><td data-l="Evidencia" class="ev2">Recomendada</td><td data-l="Brecha" class="ev2">Daño contenido sin medir</td></tr>
+            <tr><td data-l="Riesgo">Features no pedidos</td><td data-l="Control" class="m">Diff contra la especificación, límite de archivos</td><td data-l="Evidencia" class="ev2">Sin evidencia</td><td data-l="Brecha" class="ev2">Eficacia sin medir</td></tr>
+            <tr><td data-l="Riesgo">Colisión</td><td data-l="Control" class="m">Un escritor, rama por agente, cola de merge</td><td data-l="Evidencia" class="ev2">Sin evidencia</td><td data-l="Brecha" class="ev2">Eficacia sin medir</td></tr>
+          </tbody></table></div>
+        <p class="cap">Las listas de comandos prohibidos no son un límite de seguridad. Los escapes documentados usaron archivos que otro componente ejecutó después.</p>
+        <span class="nota">medirlo desde el primer cliente <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
       <section class="sec" id="t-despliegue">
         <p class="lab">Despliegue</p>
         <h2 class="t">Infraestructura como código en el tenant del cliente.</h2>
@@ -969,6 +1007,24 @@ body.gated{padding-bottom:20px}
           <li><b>Canario o sombra,</b> con vuelta atrás de unos 30 días.</li>
           <li><b>Repetir</b> tras cada versión y cada cierto tiempo, por la deriva silenciosa.</li>
         </ol>
+      </section>
+
+      <section class="sec" id="t-motores">
+        <p class="lab">Motores</p>
+        <h2 class="t">Qué pieza cubre cada motor.</h2>
+        <p class="lead">Agentes de GitHub frente a Foundry o código propio. Recomendación provisional.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:30%">Pieza</th><th style="width:34%">GitHub</th><th>Foundry o código propio</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Pieza">Implementador de issue a PR</td><td data-l="GitHub" class="m">Sí</td><td data-l="Foundry o propio" class="m">Hay que construirlo</td></tr>
+            <tr><td data-l="Pieza">Verificador distinto</td><td data-l="GitHub" class="m">Primer pase</td><td data-l="Foundry o propio" class="m">Sí, con otro modelo</td></tr>
+            <tr><td data-l="Pieza">Credenciales de nube</td><td data-l="GitHub" class="m">Nunca</td><td data-l="Foundry o propio" class="m">Sí</td></tr>
+            <tr><td data-l="Pieza">Tokens y costo por llamada</td><td data-l="GitHub" class="m">No documentados</td><td data-l="Foundry o propio" class="m">Sí, con nuestra puerta</td></tr>
+            <tr><td data-l="Pieza">Orquestación por API</td><td data-l="GitHub" class="m">Preview, sin tokens de aplicación</td><td data-l="Foundry o propio" class="m">Libre</td></tr>
+            <tr><td data-l="Pieza">Región</td><td data-l="GitHub" class="m">EE. UU. y UE</td><td data-l="Foundry o propio" class="m">Incluye Brazil South</td></tr>
+          </tbody></table></div>
+        <p class="cap">Un orquestador propio con un adaptador por motor y un mismo registro de auditoría. Cambia si GitHub acepta tokens de aplicación.</p>
+        <span class="nota">provisional, sujeta a revalidación <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
       <section class="sec" id="t-observabilidad">
@@ -1409,9 +1465,9 @@ const traces=[...document.querySelectorAll('.trace')];
 traces.forEach(t=>{const h=document.createElement('span');h.className='head';h.setAttribute('aria-hidden','true');t.appendChild(h)});
 const SEC_DESC={contexto:'La idea en una frase',idea:'Del cliente a una app auditable',partida:'Qué se vende y quién opera',lectura:'Negocio o técnica',
   'n-inicio':'Resumen de la vista','n-promesa':'Lo que sí y lo que no','n-proceso':'Cinco pasos, de la conversación a la operación','n-casos':'Siete pasos para elegir qué automatizar','n-oferta':'Entrada, piloto y expansión','n-roles':'Seis roles humanos',
-  'n-costo':'Cuánto cuesta una entrega','n-riesgos':'Qué puede salir mal','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
+  'n-costo':'Cuánto cuesta una entrega','n-riesgos':'Qué puede salir mal','n-contencion':'Cómo contenemos a los agentes','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
   't-inicio':'Resumen de la vista','t-arquitectura':'Capas, puertas y evidencia','t-proceso':'Diez etapas con puerta de salida','t-permisos':'Qué puede tocar cada agente',
-  't-controles':'Ocho reglas auditables','t-despliegue':'IaC en el tenant del cliente','t-modelos':'Familias, cuota y pruebas','t-observabilidad':'Qué se registra y cómo se consulta',
+  't-controles':'Ocho reglas auditables','t-despliegue':'IaC en el tenant del cliente','t-modelos':'Familias, cuota y pruebas','t-contencion':'Cuatro riesgos, cuatro capas','t-motores':'GitHub frente a Foundry','t-observabilidad':'Qué se registra y cómo se consulta',
   't-evidencia':'Datos, calidad y caducidad','t-abierto':'Lo que falta cerrar'};
 const secName=s=>s.dataset.name||(s.querySelector('.lab')?s.querySelector('.lab').textContent:s.id);
 const visSections=()=>[...document.querySelectorAll('[data-g="c"], #view-n > section[id], #view-t > section[id]')].filter(e=>e.offsetParent!==null);

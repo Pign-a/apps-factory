@@ -1,14 +1,14 @@
 # Documento interactivo
 
-`forward-factory.html` es un archivo único y autocontenido. Se abre en el navegador. Es la versión 8 del documento publicado como artefacto en claude.ai (privado, hay que compartirlo desde el menú de compartir para que lo vea la dirección de Datco).
+`forward-factory.html` es un archivo único y autocontenido. Se abre en el navegador. Es la versión 9 del documento publicado como artefacto en claude.ai (privado, hay que compartirlo desde el menú de compartir para que lo vea la dirección de Datco).
 
 ## Qué contiene
 
 - Barra superior con el nombre, un paso anterior y siguiente entre secciones, un mapa del documento y un interruptor entre vista de negocio y vista técnica (teclas `N` y `T`).
 - Contexto compartido: portada, "La idea" y "Punto de partida".
 - Una pantalla dividida, "Elegí tu camino". La página termina ahí hasta que se elige. Los enlaces profundos (`#t-…` y `#n-…`) la saltean.
-- Vista de negocio (9 secciones): promesa, proceso, encontrar el caso, roles, costo, riesgos, entrega al cliente, oferta y decisiones.
-- Vista técnica (9 secciones): arquitectura, proceso, permisos, controles, despliegue, modelos, observabilidad con consola, evidencia y abierto.
+- Vista de negocio (10 secciones): promesa, proceso, encontrar el caso, roles, costo, riesgos, contención, entrega al cliente, oferta y decisiones.
+- Vista técnica (11 secciones): arquitectura, proceso, permisos, controles, contención, despliegue, modelos, motores (GitHub frente a Foundry), observabilidad con consola, evidencia y abierto.
 
 ## Técnica
 
@@ -32,7 +32,7 @@ Semántica: azul para persona, cian para agente, marino o blanco para puerta. Ra
 
 ## Rondas de investigación incorporadas
 
-La vista de negocio incluye dos secciones con la investigación de mercado de noviembre de 2026: "Encontrar el caso" (siete pasos, cifras de adopción y casos medidos por proceso) y "Oferta" (sprint, piloto y expansión, con las cifras de precio, cobro y financiamiento). La vista técnica actualiza los puntos abiertos con la ronda 6 (roles y permisos, telemetría, licencias y legal). El detalle y las fuentes están en [../docs/oferta-y-mercado.md](../docs/oferta-y-mercado.md).
+La vista de negocio incluye dos secciones con la investigación de mercado de noviembre de 2026: "Encontrar el caso" (siete pasos, cifras de adopción y casos medidos por proceso) y "Oferta" (sprint, piloto y expansión, con las cifras de precio, cobro y financiamiento). La vista técnica actualiza los puntos abiertos con la ronda 6 (roles y permisos, telemetría, licencias y legal). La ronda 7 sumó la sección de contención de agentes en las dos vistas y la de motores (GitHub frente a Foundry) en la técnica. El detalle y las fuentes están en [../docs/oferta-y-mercado.md](../docs/oferta-y-mercado.md).
 
 Se mantuvo poco texto a propósito: cada sección usa pasos y cifras, y los matices viven en la documentación.
 
