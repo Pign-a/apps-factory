@@ -50,6 +50,17 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Contactar a Charles Centro Oftalmológico (única mediana argentina identificada con carga de facturas por IA) y a Argontech (duraciones y costos de implementación).
 - [ ] Nota técnica del BID y Braintrust, Datadog, Weave, Opik, OpenLIT y Traceloop (telemetría).
 
+## Pendientes de la ronda 7
+
+- [ ] GitHub y Microsoft: ¿consume un asiento una cuenta técnica que usa la API de tareas del cloud agent? ¿Quién necesita asiento si somos colaboradores externos de un cliente? Retención de logs y prompts del cloud agent, límites de concurrencia de la API, y facturación en pesos e impuestos en Argentina.
+- [ ] Si el streaming de sesiones a Agent 365 o Purview incluye tokens y costo o solo texto.
+- [ ] Tarifa de cómputo de los agentes hospedados de Foundry.
+- [ ] Pedir tres presupuestos con alcance escrito de proveedores argentinos de software a medida, y cotizar mantenimiento con cinco proveedores argentinos.
+- [ ] Precio por app de Power Apps y plazo de facturación del pack de Copilot Studio; pesos e impuestos al contratar Microsoft desde Argentina.
+- [ ] Abrir los PDF de DORA 2025 y de GitClear, y los informes completos de Veracode.
+- [ ] Qué se promete al retirar una app: sin fuente leída.
+- [ ] Verificar con una persona los hallazgos de seguridad de GitHub ("Comment and Control") cuyos primarios no se leyeron.
+
 ## Falta investigar
 
 - [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.
@@ -58,6 +69,9 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Referencia de estilo de Microsoft: sin identificar.
 - [ ] Búsqueda formal de marca de "Forward Factory".
 - [ ] Rangos de costo por etapa independientes de vendors y proporción de esfuerzo en datos e integración.
+- [ ] El rol de FDE: perfil, costo de contratarlo en Argentina y herramientas que usa (sin investigar).
+- [ ] Liberación gradual y retroceso de apps en clientes medianos, y retiro de apps (sin investigar).
+- [ ] Plan y contexto: qué contexto recibe cada agente y cómo se aísla por cliente (sin ronda propia).
 - [ ] Casos de uso medibles en seguros, agro, minería, logística, manufactura y sector público argentinos.
 - [ ] Tasas de conversión de assessment a proyecto y costo de adquisición de clientes de servicios de IA.
 - [ ] Conflicto de canal y margen en servicios de IA con revendedores.

@@ -33,3 +33,10 @@ Del más reciente al más antiguo. Los informes no se editan.
 Informes de otros temas que también tocan este:
 
 - [2026-11-27 · investigacion · captacion-y-oferta-de-entrada](../captacion-y-go-to-market/fuentes/2026-11-27_investigacion_captacion-y-oferta-de-entrada.md) (tema `captacion-y-go-to-market`)
+
+## Ronda 7: app a medida frente a alternativas
+
+- [2026-11-27 · investigacion · app-a-medida-vs-alternativas](fuentes/2026-11-27_investigacion_app-a-medida-vs-alternativas.md) (F30).
+- Power Apps y Power Automate sirven para mejorar procesos sin IA; Copilot Studio es consumo de IA. Empezar por Copilot Studio solo vale si el caso necesita un agente (POS-001).
+- No hay evidencia independiente del costo total de una app a medida frente a comprar (POS-004). Los rangos de una boutique argentina sirven como ancla de conversación, no como precio (POS-005).
+- Propuesta provisional del informe, sin validar: app a medida cuando el proceso es ventaja competitiva o ninguna herramienta lo cubre, hay dueño con nombre, línea base medida y volumen para 2 a 8 meses; low-code o módulo del ERP cuando el proceso es estándar o el cliente ya tiene Microsoft 365 o un ERP; no ofrecer nada cuando no hay dueño ni línea base, los datos son inaccesibles, el volumen es bajo o el éxito se define como "usar IA".

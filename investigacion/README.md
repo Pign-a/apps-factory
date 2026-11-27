@@ -16,15 +16,19 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 |---|---|---|
 | [Auditoría y observabilidad](temas/auditoria-y-observabilidad/README.md) | Qué se registra de cada llamada, cómo se guarda y cómo se consulta: puerta única, registro inmutable, OpenTelemetry, costo por llamada y por app. | 1 |
 | [Captación y go-to-market](temas/captacion-y-go-to-market/README.md) | Cómo se consiguen clientes, qué oferta de entrada funciona y cómo usar el canal y los programas de proveedores. | 1 |
-| [Competencia y ofertas](temas/competencia-y-ofertas/README.md) | Qué venden otros actores de IA y modernización de procesos, cómo cobran, qué financian los proveedores de nube y dónde hay un hueco. | 2 |
+| [Competencia y ofertas](temas/competencia-y-ofertas/README.md) | Qué venden otros actores de IA y modernización de procesos, cómo cobran, qué financian los proveedores de nube y dónde hay un hueco. | 3 |
 | [Descubrimiento de casos de uso](temas/descubrimiento-de-casos-de-uso/README.md) | Cómo se encuentran, miden y priorizan los casos de uso de IA en una empresa cliente. | 1 |
 | [Economía de proyectos de IA](temas/economia-de-proyectos-ia/README.md) | Cuánto cuestan los proyectos de IA, cuándo se recuperan, cuántos fracasan y cómo cotizar sin prometer de más. | 3 |
+| [Seguridad de las apps entregadas](temas/seguridad-de-apps-entregadas/README.md) | Vulnerabilidades del código generado, cadena de suministro, funciones con IA y secretos en lo que se entrega al cliente. | 1 |
+| [Contención de agentes](temas/contencion-de-agentes/README.md) | Cómo evitar que un agente se desvíe, ejecute comandos destructivos, agregue features no pedidos o pise a otros. | 1 |
+| [Agentes de GitHub frente a Foundry](temas/agentes-de-github/README.md) | Qué roles de la fábrica cubrir con agentes de GitHub y cuáles con Foundry o SDK propio. | 1 |
+| [Mantenimiento y soporte](temas/mantenimiento-y-soporte/README.md) | Qué pasa después de entregar: mantenibilidad, soporte, SLA, retiro de modelos y costo recurrente de la IA. | 1 |
 | [Legal y contractual](temas/legal-y-contractual/README.md) | Propiedad intelectual del código generado por IA, términos de los proveedores de modelos, garantías, datos personales y clientes regulados. No es asesoramiento legal. | 1 |
 | [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
 | [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |
 | [Modelos](temas/modelos/README.md) | Qué modelos y familias conviene usar, cuotas, regiones, ciclo de vida de los modelos y cómo probarlos. | 1 |
 | [Plataforma Microsoft](temas/plataforma-microsoft/README.md) | Qué ofrece hoy el stack Microsoft (Agent 365, Entra Agent ID, Foundry, APIM, Purview, Work IQ) y cómo se despliega en el tenant del cliente. | 2 |
-| [Proceso y arquitectura](temas/proceso-y-arquitectura/README.md) | Cómo se organiza el trabajo de la fábrica: etapas, qué hace una persona y qué un agente, cuántos agentes, quién construye y quién verifica. | 3 |
+| [Proceso y arquitectura](temas/proceso-y-arquitectura/README.md) | Cómo se organiza el trabajo de la fábrica: etapas, qué hace una persona y qué un agente, cuántos agentes, quién construye y quién verifica. | 4 |
 | [Pruebas y verificación](temas/pruebas-y-verificacion/README.md) | Cómo se prueba el código que escriben los agentes: tests que sirvan, benchmarks creíbles, verificación determinista y jueces. | 3 |
 
 ## Registros

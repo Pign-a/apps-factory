@@ -102,7 +102,29 @@ Si el cliente contrata el piloto dentro de los 90 días, la tarifa se acredita. 
 
 Los precios de competidores son de lista o de prensa.
 
-## 8. Lo que hay que confirmar con una persona
+## 8. App a medida, low-code o nada
+
+La oferta es mejorar procesos, con o sin IA. Propuesta provisional (sin validar):
+
+| Cuándo | Qué ofrecer |
+|---|---|
+| El proceso es ventaja competitiva o ninguna herramienta lo cubre, hay dueño con nombre, línea base medida y volumen para 2 a 8 meses | App a medida |
+| El proceso es estándar (compras, stock, contabilidad) o el cliente ya tiene Microsoft 365 o un ERP con módulos | Power Apps, Power Automate o un módulo del ERP, cobrando la implementación |
+| No hay dueño ni línea base, los datos son inaccesibles, el volumen es bajo o el éxito se define como "usar IA" | No ofrecer nada |
+
+Precios de lista de Microsoft: Power Apps Premium USD 20 por usuario por mes, Power Automate Premium USD 15, Copilot Studio 25.000 créditos por USD 200 por mes. No hay evidencia independiente del costo total de una app a medida frente a comprar. Los rangos de una boutique argentina (app básica USD 8.000 a 20.000, completa hasta USD 150.000, mantenimiento USD 500 a 2.000 por mes) son ancla de conversación, no benchmark.
+
+## 9. Después de entregar
+
+- **Mantenimiento:** los proveedores publican entre 5 % y 40 % anual del costo de construcción, sin fuente independiente. Se cotiza por alcance. El único SLA argentino leído promete inicio de diagnóstico, no resolución.
+- **Modelos que se retiran:** Anthropic avisa al menos 60 días antes y OpenAI al menos 6 meses. Toda app con IA necesita al menos una migración por año, con un conjunto de pruebas propio.
+- **La inferencia** se cobra aparte, como línea separada.
+- **Seguridad:** se promete un conjunto fijo de controles en cada entrega con la evidencia adjunta. No se promete código libre de vulnerabilidades.
+- **Contención de agentes:** un agente por tarea en entorno aislado, credenciales con vencimiento y apply por una persona sobre un plan guardado. No se promete que el agente no pueda equivocarse.
+
+Detalle y fuentes: [../investigacion/temas/mantenimiento-y-soporte/README.md](../investigacion/temas/mantenimiento-y-soporte/README.md), [../investigacion/temas/seguridad-de-apps-entregadas/README.md](../investigacion/temas/seguridad-de-apps-entregadas/README.md) y [../investigacion/temas/contencion-de-agentes/README.md](../investigacion/temas/contencion-de-agentes/README.md).
+
+## 10. Lo que hay que confirmar con una persona
 
 Está completo en [../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md). Lo principal:
 

@@ -38,3 +38,11 @@ Del más reciente al más antiguo. Los informes no se editan.
 - **Se confirma:** credenciales por tarea y con vencimiento, fuera del modelo; apply de infraestructura fuera del agente con plan guardado; aprobación humana reservada a lo irreversible; aislamiento por cliente.
 - **Se matiza:** quien construye, verifica y aprueba son distintos es un principio de control interno; lo que respalda DORA es un revisor distinto del autor con evidencia registrada, y no hay evidencia de que un aprobador externo adicional mejore la calidad. La aprobación humana por acción sola no basta: conviene atarla al efecto exacto (plan guardado con hash) mostrado por el sistema.
 - **Sin evidencia:** la lista mínima de roles humanos de una fábrica de agentes (los seis roles no tienen respaldo ni refutación) y la eficacia empírica del mínimo privilegio y de la separación entre constructor y verificador en agentes.
+
+## Ronda 7: especificación y aceptación
+
+- [2026-11-27 · validacion · especificacion-y-aceptacion](fuentes/2026-11-27_validacion_especificacion-y-aceptacion.md) (F28).
+- **Se confirma:** los agentes explotan las pruebas visibles (ESP-003), lo que respalda ocultar parte de las pruebas y que el constructor no pueda editarlas.
+- **Se matiza:** especificar mejor no tiene medición independiente que respalde menos defectos (ESP-001). Los practicantes reportan agentes más fiables a costa de más planificación y revisión, y las especificaciones se desactualizan.
+- **Sin evidencia:** BDD, Gherkin, pruebas de aceptación de usuario o demos incrementales para reducir el rechazo en la entrega; disputas de aceptación con agentes; causas de rechazo de apps a medida en medianas (ESP-004).
+- Contención de agentes: ver [contencion-de-agentes](../contencion-de-agentes/README.md).
