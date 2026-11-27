@@ -1,0 +1,1451 @@
+<title>Forward Factory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.classList.add("js")</script>
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Concepto: un documento con contexto compartido y dos vistas (negocio y técnica).
+   Jerarquía fija: etiqueta mono, título, bajada, contenido. Una sola firma visual: la traza.
+   Se mantiene un tema claro a propósito; la consola es la única isla oscura. */
+:root{
+  --navy:#0B1D33; --blue:#365EFF; --cyan:#33C2FF; --cyan-soft:#7DCBFF;
+  --paper:#FDFCFC; --warm:#F5F3F1; --hair:#E4E2DF; --mut:#5B6B82;
+  --ok:#1FA95B; --warn:#B98900; --crit:#D93B2B;
+  --tp:56px; --lx:18px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(900px 520px at 14% 0%,rgba(51,194,255,.22),transparent 70%) no-repeat,radial-gradient(820px 560px at 92% 0%,rgba(54,94,255,.18),transparent 70%) no-repeat,var(--paper);
+  color:var(--navy);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,"Segoe UI",Arial,sans-serif;
+  font-size:16px; line-height:1.55; padding-block:0 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.mono,.lab,.eyebrow,th,.kp span,.ln{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto}
+[id]{scroll-margin-top:92px}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* ---------- Navegación ---------- */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;max-width:1120px;margin:12px auto 0;
+  display:flex;align-items:center;gap:10px;padding:7px 7px 7px 10px;border-radius:999px;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(11,29,51,.1);transition:box-shadow .25s}
+.nav.compact{box-shadow:0 12px 38px rgba(11,29,51,.17)}
+.brand{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:2px 12px 2px 2px;border-radius:999px;flex:0 0 auto}
+.brand:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mark{width:34px;height:34px;flex:0 0 34px;display:block}
+.mark .trk{fill:none;stroke:rgba(11,29,51,.1);stroke-width:2.5}
+.mark .arc{fill:none;stroke:url(#mg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:calc(var(--sp,0) * 94.25) 94.25;transform:rotate(-90deg);transform-origin:50% 50%}
+.mark .gl{fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mark .gd{fill:var(--blue)}
+.bn{font-weight:700;letter-spacing:.08em;font-size:.84rem;white-space:nowrap;max-width:210px;overflow:hidden;transition:max-width .3s,opacity .3s}
+.nav.compact .bn{max-width:0;opacity:0}
+.nav.compact .brand{padding-right:4px}
+.stepper{flex:1;display:flex;justify-content:center;align-items:center;gap:2px;min-width:0}
+.sbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;color:var(--mut);transition:background .2s,color .2s,opacity .2s}
+.sbtn:hover{background:rgba(11,29,51,.07);color:var(--navy)}
+.sbtn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sbtn[disabled]{opacity:.3;pointer-events:none}
+.sbtn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:10px;max-width:100%;min-width:0;padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--navy);transition:background .2s}
+.jb:hover,.jb[aria-expanded="true"]{background:rgba(11,29,51,.06)}
+.jb .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb .sc{font-family:"Geist Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;color:var(--mut);font-weight:500;white-space:nowrap}
+.jb svg{align-self:center;flex:0 0 11px;width:11px;height:11px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.jb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.jb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vs{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:rgba(11,29,51,.07);flex:0 0 auto}
+.vs .th{position:absolute;top:3px;bottom:3px;left:0;width:var(--tw,0px);transform:translateX(var(--tx,3px));border-radius:999px;background:var(--navy);box-shadow:0 2px 8px rgba(11,29,51,.25);transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1)}
+.vs button{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;font-size:.84rem;font-weight:600;color:var(--mut);transition:color .25s}
+.vs button[aria-pressed="true"]{color:#fff}
+.vs kbd{font-family:"Geist Mono",ui-monospace,monospace;font-size:.62rem;font-weight:500;padding:1px 5px;border-radius:5px;border:1px solid currentColor;opacity:.5}
+.vs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Mapa del documento */
+.jm{position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);width:min(410px,calc(100vw - 32px));max-height:min(72vh,580px);overflow:auto;padding:10px;border-radius:24px;background:#fff;border:1px solid var(--hair);box-shadow:0 24px 60px rgba(11,29,51,.2);animation:pop .2s ease-out both}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+.jm h4{margin:12px 10px 4px;font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.jm h4:first-child{margin-top:4px}
+.jm a{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 12px;align-items:start;padding:9px 10px;border-radius:14px;text-decoration:none;color:var(--navy);transition:background .15s}
+.jm a:hover{background:var(--warm)}
+.jm a .mk{grid-row:1/span 2;display:grid;place-items:center;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid var(--hair);transition:background .2s,border-color .2s}
+.jm a .mk svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.jm a b{font-weight:600;font-size:.9rem;line-height:1.3}
+.jm a small{color:var(--mut);font-size:.78rem;line-height:1.3}
+.jm a.seen .mk{background:var(--blue);border-color:var(--blue)}
+.jm a.seen .mk svg{opacity:1}
+.jm a.on .mk{border-color:var(--blue);background:var(--paper);box-shadow:0 0 0 3px rgba(54,94,255,.18)}
+.jm a.on .mk svg{opacity:0}
+.jm .mf{margin:10px 6px 2px;padding:12px 4px 2px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;font-size:.72rem;color:var(--mut)}
+.jm .cp{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--navy);font-size:.74rem;font-weight:600;color:var(--navy);transition:background .2s,color .2s}
+.jm .cp:hover{background:var(--navy);color:#fff}
+.jm .cp:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.jm kbd{font-family:"Geist Mono",ui-monospace,monospace;font-size:.66rem;padding:1px 6px;border:1px solid var(--hair);border-radius:6px;background:#fff;color:var(--navy)}
+
+/* ---------- Jerarquía de texto ---------- */
+.lab{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.lab::after{content:"";flex:1;height:1px;background:var(--hair)}
+h1.d{margin:0;font-weight:600;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.02;letter-spacing:-.04em;max-width:15ch;text-wrap:balance}
+h2.t{margin:0 0 12px;font-weight:600;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
+h3.s{margin:0 0 6px;font-weight:600;font-size:1.15rem;letter-spacing:-.015em;line-height:1.25}
+.lede{margin:22px 0 0;color:var(--mut);font-size:1.15rem;max-width:44ch}
+.lead{margin:0 0 32px;color:var(--mut);font-size:1.05rem;max-width:56ch}
+.sm{font-size:.875rem;color:var(--mut)}
+.cap{margin:12px 0 0;font-size:.8rem;color:var(--mut)}
+.nota{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:Caveat,"Segoe Print",cursive;font-weight:700;font-size:1.4rem;line-height:1.1;color:var(--blue);transform:rotate(-1.2deg)}
+.nota svg{width:34px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 34px}
+
+/* ---------- La traza ---------- */
+.trace{position:relative;padding-left:var(--tp)}
+.trace::before{content:"";position:absolute;left:calc(var(--lx) - 1px);top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--cyan),var(--blue) 55%,var(--navy));border-radius:2px}
+.lab::before{content:"";position:absolute;z-index:2;left:calc(-1*var(--tp) + var(--lx) - 11px);top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;
+  border:3px solid color-mix(in srgb,var(--blue) calc(var(--f,1) * 100%),var(--hair));
+  background:radial-gradient(circle closest-side,var(--blue) calc(var(--f,1) * 100%),var(--paper) calc(var(--f,1) * 100% + .5px));
+  box-shadow:0 0 0 4px var(--paper)}
+.sec{padding-top:88px}
+.hero{padding-top:84px}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:.92rem;font-weight:500}
+.links a{color:var(--navy);text-decoration:none;border-bottom:1.5px solid var(--cyan);padding-bottom:2px}
+.links a:hover{border-color:var(--blue)}
+
+/* ---------- Línea de tiempo narrativa (.tl) ---------- */
+.tl{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
+.it{position:relative;display:flex;flex-direction:column;padding:44px 20px 0 0;min-width:0}
+.it::before{content:"";position:absolute;top:11px;left:12px;right:-12px;height:2px;background:var(--hair)}
+.it:last-child::before{display:none}
+.it i{position:absolute;z-index:1;top:0;left:0;width:24px;height:24px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--hair)}
+.it .n{display:block;margin-bottom:4px;font-family:"Geist Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.12em;color:var(--mut)}
+.it h3{margin:0 0 6px;font-size:1.05rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.it p{margin:0;font-size:.9rem;color:var(--mut);line-height:1.45}
+.it .dc{margin-top:auto;padding-top:14px;font-size:.8rem;line-height:1.4}
+.it .dc b{display:block;font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
+.k-p i{background:var(--blue)} .k-a i{background:var(--cyan)} .k-g i{background:var(--navy)}
+.k-m i{background:conic-gradient(var(--blue) 0 50%,var(--cyan) 0)}
+.k-c i{background:#fff;box-shadow:0 0 0 1.5px var(--mut)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0 0;font-size:.8rem;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:11px;height:11px;border-radius:50%;display:block}
+.legend .k-p{background:var(--blue)} .legend .k-a{background:var(--cyan)} .legend .k-g{background:var(--navy)} .legend .k-m{background:conic-gradient(var(--blue) 0 50%,var(--cyan) 0)}
+
+/* Banda de control (contexto) */
+.band{margin-top:30px;border-radius:16px;padding:18px 22px;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:0 24px;align-items:center}
+.band .ln{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-soft)}
+.band div{font-size:.88rem;line-height:1.35;padding-left:24px;border-left:1px solid rgba(255,255,255,.18)}
+
+/* ---------- Ficha (definición alineada) ---------- */
+.fi{margin:0;border-top:1px solid var(--navy)}
+.fi div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--hair)}
+.fi dt{font-family:"Geist Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:3px}
+.fi dd{margin:0}
+
+/* ---------- Tira de cifras (.kp) ---------- */
+.kp{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 32px}
+.kp>div{border-top:1px solid var(--navy);padding:18px 0 4px}
+.kp b{display:block;font-weight:500;font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.035em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kp b small{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--mut)}
+.kp span{display:block;margin-top:10px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.kp p{margin:6px 0 0;font-size:.88rem;line-height:1.4}
+
+/* ---------- Elección de vista ---------- */
+
+/* ---------- Encabezado de vista ---------- */
+.vh{padding-top:104px}
+.idx{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:6px;font-size:.88rem}
+.idx a{color:var(--mut);text-decoration:none}
+.idx a:hover{color:var(--navy)}
+
+/* ---------- Tablas ---------- */
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem}
+.t th{font-weight:500;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:left;padding:0 20px 12px 0;border-bottom:1px solid var(--navy);vertical-align:bottom}
+.t td{padding:16px 20px 16px 0;border-bottom:1px solid var(--hair);vertical-align:top;line-height:1.45}
+.t td:first-child{font-weight:600}
+.t td.m{color:var(--mut);font-size:.86rem}
+.t .ev2{color:var(--mut);font-size:.84rem}
+.t .num{font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;color:var(--mut);font-weight:500;width:44px}
+.dotq{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.q-s{background:var(--ok)} .q-m{background:#E0A800} .q-w{background:#9AA5B5}
+.mt{display:inline-flex;gap:4px;vertical-align:middle}
+.mt i{width:11px;height:11px;border-radius:50%;background:var(--hair);display:block}
+.mt i.on{background:var(--navy)}
+.rec td:first-child::after{content:"Inicio";margin-left:10px;font-family:"Geist Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:500}
+code.e{font-family:"Geist Mono",ui-monospace,monospace;font-size:.76rem;color:var(--navy);background:var(--warm);padding:2px 7px;border-radius:6px;white-space:nowrap}
+
+/* Matriz de permisos */
+.pm th,.pm td{text-align:center;padding-right:8px;padding-left:8px}
+.pm th:first-child,.pm td:first-child{text-align:left;padding-left:0}
+.pm td{padding-top:10px;padding-bottom:10px;font-size:.82rem}
+.pm td.w{background:#E4EAFF;color:#1F3FD0;font-weight:600}
+.pm td.r{background:#DDF4FF;color:#0B6F99}
+.pm td.a{background:var(--navy);color:#fff;font-weight:600}
+.pm td.x{color:#B4BCC9}
+.pm td+td{border-left:2px solid var(--paper)}
+
+/* ---------- Lo que se promete / no se promete ---------- */
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(4,auto);gap:0 40px}
+.pn ul{display:grid;grid-row:1/span 5;grid-template-rows:subgrid;margin:0;padding:0;list-style:none}
+.pn h3{margin:0;padding-bottom:12px;border-bottom:1px solid var(--navy);font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pn li{padding:16px 0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:.95rem;line-height:1.45}
+.pn li::before{font-weight:700}
+.pn .yes li::before{content:"✓";color:var(--ok)}
+.pn .no li::before{content:"✕";color:var(--crit)}
+.pn li b{font-weight:600}
+
+/* ---------- Barra apilada de costo ---------- */
+.sb{display:flex;gap:2px;height:46px;border-radius:12px;overflow:hidden;margin-bottom:22px}
+.sb i{display:block;height:100%}
+.sw2{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:10px;vertical-align:-1px}
+
+/* ---------- Arquitectura ---------- */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:20px}
+.layer{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--hair);--s:3}
+.layer:first-child{border-top:1px solid var(--navy)}
+.ln{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.layer .ln{padding-top:13px}
+.lc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.lc b{grid-column:span var(--s);display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;border:1px solid var(--hair);border-radius:12px;background:#fff;font-weight:500;font-size:.85rem;line-height:1.25}
+.layer.p{--s:2}.layer.o{--s:4}.layer.a{--s:3}.layer.g{--s:4}.layer.r{--s:3}
+.layer.p .lc b{border-color:rgba(54,94,255,.4);background:rgba(54,94,255,.05)}
+.layer.a .lc b{border-color:rgba(51,194,255,.6);background:rgba(51,194,255,.08)}
+.layer.g .lc b{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ev{display:flex;flex-direction:column;gap:8px;padding:12px 0 12px 18px;border-left:2px dashed var(--cyan);border-top:1px solid var(--navy)}
+.ev .ln{padding:0 0 4px;color:var(--blue)}
+.ev b{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 10px;border:1px solid var(--hair);border-radius:12px;background:#fff;font-weight:500;font-size:.85rem;line-height:1.25}
+
+/* ---------- Proceso interactivo (rieles centrados) ---------- */
+.rail{display:flex;overflow-x:auto;padding:12px 0 10px;margin-bottom:6px}
+.st{all:unset;box-sizing:border-box;flex:1 0 92px;position:relative;text-align:center;padding:36px 4px 8px;min-width:0}
+button.st{cursor:pointer}
+.st::before{content:"";position:absolute;z-index:0;top:11px;left:-50%;right:50%;height:2px;background:var(--hair)}
+.st:first-child::before{display:none}
+.st i{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--hair);transition:box-shadow .2s,transform .2s}
+.st.h i{background:var(--blue)} .st.a i{background:var(--cyan)} .st.g i{background:var(--navy)}
+.st b{display:flex;align-items:flex-end;justify-content:center;min-height:2.5em;font-weight:500;font-size:.84rem;line-height:1.25;color:var(--mut)}
+.st span{display:block;margin-top:2px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+button.st[aria-pressed="true"] b{color:var(--navy);font-weight:700}
+button.st[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--navy);transform:translateX(-50%) scale(1.15)}
+button.st:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.detail{margin-top:16px;border-top:1px solid var(--navy);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:26px;padding-top:22px}
+.detail h3{margin:8px 0 0;font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.kind{font-family:"Geist Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.kind.h{color:#1F3FD0}.kind.a{color:#0B6F99}.kind.g{color:var(--navy)}
+.dl{margin:0;display:grid}
+.dl div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.dl div:first-child{padding-top:0}
+.dl dt{font-family:"Geist Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:3px}
+.dl dd{margin:0}
+
+/* ---------- Lista numerada en tres columnas ---------- */
+.ol3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin:0;padding:0;list-style:none;counter-reset:o}
+.ol3 li{counter-increment:o;border-top:1px solid var(--hair);padding:16px 0 18px;font-size:.92rem;line-height:1.45}
+.ol3 li:nth-child(-n+3){border-top:1px solid var(--navy)}
+.ol3 li::before{content:counter(o,decimal-leading-zero);display:block;margin-bottom:4px;font-family:"Geist Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.12em;color:var(--blue)}
+.ol3 li b{font-weight:600}
+
+/* ---------- Incidente ---------- */
+.inc{margin-top:26px;padding:20px 0;border-top:1px solid var(--navy);border-bottom:1px solid var(--hair);display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline}
+.inc strong{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--crit)}
+.inc p{margin:0;font-size:.95rem}
+
+/* ---------- Acordeón ---------- */
+details.acc{margin-top:26px;border-top:1px solid var(--navy)}
+details.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:600}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-family:"Geist Mono",ui-monospace,monospace;font-size:1.2rem;color:var(--blue);transition:transform .2s}
+details.acc[open] summary::after{content:"–"}
+details.acc .in{padding:4px 0 6px}
+
+/* ---------- Consola (isla oscura) ---------- */
+.con{--c-bg:#070D17;--c-tile:rgba(255,255,255,.035);--c-bd:rgba(255,255,255,.08);--c-hair:rgba(255,255,255,.1);--c-mut:#8D9BB2;--acc:#4C7DFF;--ok:#3CD077;
+  background:radial-gradient(60% 40% at 90% -5%,rgba(54,94,255,.24),transparent 70%),var(--c-bg);color:#E8EEF8;
+  border-radius:28px;padding:26px 26px 28px;border:1px solid var(--c-bd);box-shadow:0 24px 60px rgba(11,29,51,.28)}
+.con-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.con-top h3{margin:0;font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.con-top p{margin:2px 0 0;font-size:.8rem;color:var(--c-mut)}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--c-bd)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--c-tile);border:1px solid var(--c-bd);border-radius:16px;padding:16px 18px 14px;min-width:0}
+.tile .th{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#C5CFDF}
+.delta{white-space:nowrap;padding:2px 8px;border-radius:7px;background:rgba(60,208,119,.14);color:var(--ok);font-size:.72rem;font-weight:600;letter-spacing:0;text-transform:none}
+.tile .v{font-size:2.1rem;font-weight:500;letter-spacing:-.03em;line-height:1.15;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.78rem;color:var(--c-mut)}
+.spark{display:flex;align-items:flex-end;gap:2px;height:28px;margin-top:12px}
+.spark i{flex:1;background:rgba(255,255,255,.22);border-radius:1px;min-height:2px}
+.spark i.l{background:rgba(255,255,255,.55)}
+.sl{display:flex;align-items:center;gap:14px;margin:28px 0 14px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#C5CFDF}
+.sl::after{content:"";flex:1;height:1px;background:var(--c-hair);order:1}
+.sl em{order:2;font-style:normal;text-transform:none;letter-spacing:0;color:var(--c-mut);font-size:.76rem}
+.rt{display:flex;overflow-x:auto;padding:16px 0 6px}
+.rn{flex:1 0 98px;position:relative;text-align:center;padding:36px 8px 0;min-width:0}
+.rn::before{content:"";position:absolute;z-index:0;top:11px;left:-50%;right:50%;height:2px;background:rgba(255,255,255,.18)}
+.rn:first-child::before{display:none}
+.rn i{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:3px solid var(--c-bg);box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+.rn.h i{background:#4C7DFF}.rn.a i{background:var(--cyan)}.rn.g i{background:#fff}
+.rn.wait i{box-shadow:0 0 0 2px #FABB00,0 0 0 7px rgba(250,187,0,.18)}
+.rn b{display:flex;align-items:flex-end;justify-content:center;min-height:2.5em;font-size:.8rem;font-weight:500;line-height:1.25}
+.rn span{display:block;margin-top:3px;font-size:.7rem;color:var(--c-mut);font-variant-numeric:tabular-nums}
+.rn.wait span{color:#FABB00}
+.dbar{display:flex;gap:10px}
+.dax{display:flex;flex-direction:column;justify-content:space-between;flex:0 0 56px;font-size:.74rem;color:var(--c-mut);height:150px;line-height:1.2}
+.dax b{display:block;color:#E8EEF8;font-weight:500}
+.dax .o,.dax .o b{color:var(--acc)}
+.days{flex:1;display:flex;gap:3px;height:150px;align-items:stretch;min-width:0}
+.d{flex:1;display:flex;flex-direction:column;min-width:0}
+.d .up{height:62%;display:flex;align-items:flex-end}
+.d .dn{height:38%;display:flex;align-items:flex-start}
+.d .up i{display:block;width:100%;background:rgba(255,255,255,.2);border-radius:2px 2px 0 0}
+.d .dn i{display:block;width:100%;background:var(--acc);border-radius:0 0 2px 2px}
+.dxl{display:flex;justify-content:space-between;margin:6px 0 0 66px;font-size:.72rem;color:var(--c-mut)}
+.ctb{overflow-x:auto}
+.tr{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(70px,1fr) 62px 62px 60px;gap:10px;align-items:center;padding:7px 0;font-size:.86rem;min-width:420px}
+.tr.hd{font-size:.72rem;color:#5C6A80;padding-bottom:4px}
+.tr .n{display:flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .n i{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.tr .num{text-align:right;color:var(--c-mut);font-variant-numeric:tabular-nums}
+.tr .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.tr .bar b{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.cfoot{margin:20px 0 0;font-size:.7rem;color:#5C6A80}
+
+.end{margin-top:80px;padding-top:22px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.74rem;color:var(--mut)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .it{padding:0 0 28px 46px}
+  .it::before{top:26px;bottom:-2px;left:11px;right:auto;width:2px;height:auto}
+  .it i{top:2px}
+  .band{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px}
+  .band .ln{grid-column:1/-1}
+  .band div{padding-left:14px}
+  .kp.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arch{grid-template-columns:minmax(0,1fr)}
+  .ev{flex-direction:row;flex-wrap:wrap;border-left:0;padding-left:0}
+  .ev .ln{flex:0 0 100%}
+  .ev b{flex:1 1 calc(50% - 8px)}
+  .ol3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ol3 li:nth-child(3){border-top:1px solid var(--hair)}
+  .ol3 li:nth-child(-n+2){border-top:1px solid var(--navy)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  :root{--tp:34px;--lx:10px}
+  .detail{grid-template-columns:minmax(0,1fr);gap:16px}
+  .fi div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kp.k3{grid-template-columns:minmax(0,1fr)}
+  .pn{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:30px 0}
+  .pn ul{grid-row:auto;grid-template-rows:none;display:block}
+  .inc{grid-template-columns:minmax(0,1fr);gap:6px}
+  .layer{grid-template-columns:minmax(0,1fr);gap:6px}
+  .layer .ln{padding-top:0}
+  .layer.p,.layer.a,.layer.r{--s:6}
+  .layer.o,.layer.g{--s:12}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .con{padding:20px 16px 22px}
+  .dxl{margin-left:0}
+  .ol3{grid-template-columns:minmax(0,1fr)}
+  .ol3 li:nth-child(n){border-top:1px solid var(--hair)}
+  .ol3 li:first-child{border-top:1px solid var(--navy)}
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:16px 0;border-bottom:1px solid var(--hair)}
+  table.stack td{border:0;padding:4px 0}
+  table.stack td::before{content:attr(data-l);display:block;font-family:"Geist Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:1px}
+  table.stack td.num{display:none}
+}
+/* ============ Interacciones (todo el contenido queda visible en reposo) ============ */
+.t tbody tr{transition:background .2s}
+.t tbody tr:hover{background:rgba(245,243,241,.7)}
+.pm tbody tr:hover{background:none}
+
+/* La traza viva: la punta avanza y llena cada punto al llegar */
+.trace{isolation:isolate}
+html.js .trace::before{background:var(--hair)}
+.trace::after{content:"";position:absolute;z-index:1;left:calc(var(--lx) - 1px);top:0;bottom:0;width:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(to bottom,var(--cyan),var(--blue) 55%,var(--navy));
+  clip-path:inset(0 0 calc(100% - var(--fill,100%)) 0)}
+.trace .head{position:absolute;z-index:3;left:var(--lx);top:var(--fill,0px);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid var(--blue);
+  box-shadow:0 0 0 4px rgba(51,194,255,.25),0 0 16px 3px rgba(51,194,255,.6);pointer-events:none;opacity:0;transition:opacity .25s}
+.trace.live .head{opacity:1}
+html.js .lab{transition:color .3s}
+html.js .lab.fut{color:var(--mut)}
+html.js .lab:not(.fut){color:var(--navy)}
+html.js .lab.cur::before{animation:ring 1.6s ease-out 1}
+@keyframes ring{0%{box-shadow:0 0 0 4px var(--paper),0 0 0 4px rgba(54,94,255,.5)}100%{box-shadow:0 0 0 4px var(--paper),0 0 0 17px rgba(54,94,255,0)}}
+
+/* Título */
+h1.d{max-width:none;font-size:clamp(2.3rem,6.4vw,4.4rem)}
+h1.d span{display:block}
+h1.d .g2{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.lede{max-width:52ch}
+.links a{display:inline-flex;align-items:center;gap:8px}
+
+/* ---------- Pantalla dividida: elegí tu camino ---------- */
+.split{position:relative;margin:112px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.split .sp-in{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.split .lab::before{display:none}
+.sp{position:relative;display:flex;min-height:clamp(480px,calc(100svh - 215px),860px);margin-top:10px}
+.half{all:unset;box-sizing:border-box;position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;display:block;transition:flex-grow .65s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.half:focus-visible{outline:3px solid var(--blue);outline-offset:-7px}
+.half .h-in{box-sizing:border-box;position:relative;min-width:min(430px,100vw);width:100%;height:100%;display:flex;flex-direction:column;padding:clamp(24px,3.4vw,52px)}
+.half.n{background:radial-gradient(70% 50% at 0% 0%,rgba(51,194,255,.22),transparent 70%),linear-gradient(160deg,#F7F5F3,#E9EDF7);color:var(--navy)}
+.half.t{background:radial-gradient(70% 55% at 100% 0%,rgba(54,94,255,.5),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(51,194,255,.16),transparent 70%),#0B1D33;color:#fff}
+.sp:has(.half:hover) .half:hover,.sp:has(.half:focus-visible) .half:focus-visible{flex-grow:1.45}
+.sp:has(.half:hover) .half:not(:hover),.sp:has(.half:focus-visible) .half:not(:focus-visible){flex-grow:.62}
+.h-tag{font-family:"Geist Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.half[data-cur="1"] .h-tag::after{content:" · vista actual"}
+.h-title{margin:14px 0 12px;font-weight:600;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.02;letter-spacing:-.035em;max-width:9ch}
+.h-desc{margin:0;font-size:1.02rem;max-width:34ch;opacity:.78;line-height:1.5}
+.h-list{display:block;margin:22px 0 0;padding:0;max-width:38ch}
+.h-list>span{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(11,29,51,.14);font-size:.94rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.half.t .h-list>span{border-top-color:rgba(255,255,255,.16)}
+.h-list>span::before{content:"→";font-family:"Geist Mono",ui-monospace,monospace;opacity:.55}
+.half:hover .h-list>span,.half:focus-visible .h-list>span{transform:translateX(8px)}
+.half:hover .h-list>span:nth-child(2){transition-delay:.04s}.half:hover .h-list>span:nth-child(3){transition-delay:.08s}.half:hover .h-list>span:nth-child(4){transition-delay:.12s}
+.h-cta{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:14px;font-weight:600}
+.h-cta i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;transition:transform .35s,background .3s,color .3s,border-color .3s}
+.h-cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.half:hover .h-cta i,.half:focus-visible .h-cta i{transform:translateX(8px)}
+.half.n:hover .h-cta i,.half.n:focus-visible .h-cta i{background:var(--navy);color:#fff;border-color:var(--navy)}
+.half.t:hover .h-cta i,.half.t:focus-visible .h-cta i{background:#fff;color:var(--navy);border-color:#fff}
+.h-vis{position:static;order:-1;margin:0 0 22px;width:176px}
+.vn .vb{display:flex;gap:2px;height:16px;border-radius:6px;overflow:hidden}
+.vn .vb i{display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-origin:bottom}
+.vn .vb i:nth-child(1){background:#C9D1DD}.vn .vb i:nth-child(2){background:#9DAABD}.vn .vb i:nth-child(3){background:#0B1D33}.vn .vb i:nth-child(4){background:#6C7D96}.vn .vb i:nth-child(5){background:#3C506B}
+.half.n:hover .vb i:nth-child(3){transform:scaleY(1.7)}
+.vn .vd{display:flex;justify-content:space-between;margin-top:16px;position:relative}
+.vn .vd::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;background:rgba(11,29,51,.14)}
+.vn .vd i{position:relative;width:13px;height:13px;border-radius:50%;border:2.5px solid #F2F2F6}
+.vn .vd .p{background:var(--blue)}.vn .vd .a{background:var(--cyan)}.vn .vd .m{background:conic-gradient(var(--blue) 0 50%,var(--cyan) 0)}
+.vn .vl{display:block;margin-top:14px;font-family:"Geist Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.06em;opacity:.65}
+.vt{display:grid;gap:7px;position:relative}
+.vt b{display:block;height:16px;border-radius:6px;background:rgba(255,255,255,.12)}
+.vt b.g{background:rgba(51,194,255,.22);box-shadow:inset 0 0 0 1.5px var(--cyan)}
+.vt b.l{background:rgba(54,94,255,.35)}
+.vt .pkt{position:absolute;left:10px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(51,194,255,.35),0 0 12px rgba(51,194,255,.9)}
+.half.t:hover .pkt,.half.t:focus-visible .pkt{animation:travel 2.4s ease-in-out infinite}
+@keyframes travel{0%{top:3px;left:10px}25%{top:3px;left:10px}42%{top:72px;left:80px}58%{top:72px;left:80px}78%{top:95px;left:150px}100%{top:95px;left:150px}}
+.mid{flex:0 0 0;position:relative;z-index:4}
+.mid::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:linear-gradient(to bottom,var(--cyan),var(--blue) 55%,var(--navy))}
+.mid span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;font-family:"Geist Mono",ui-monospace,monospace;font-size:.74rem;color:var(--navy);box-shadow:0 0 0 8px rgba(255,255,255,.4),0 10px 30px rgba(11,29,51,.2)}
+.sp.go-n .half.n,.sp.go-t .half.t{flex-grow:30}
+.sp.go-n .half.t,.sp.go-t .half.n{flex-grow:.0001;opacity:0}
+.sp.go-n .mid,.sp.go-t .mid{opacity:0;transition:opacity .2s}
+
+@media (max-width:760px){
+  .split{margin-top:84px}
+  .sp{flex-direction:column;min-height:0}
+  .half{flex:none}
+  .half .h-in{min-width:0;padding:34px 22px 30px}
+  .sp:has(.half:hover) .half:hover,.sp:has(.half:hover) .half:not(:hover),.sp:has(.half:focus-visible) .half:focus-visible,.sp:has(.half:focus-visible) .half:not(:focus-visible){flex-grow:initial}
+  .h-title{max-width:none}
+  .h-vis{margin:0 0 24px}
+  .mid{flex:0 0 0;height:0}
+  .mid::before{top:-1px;bottom:auto;left:0;right:0;width:auto;height:2px;background:linear-gradient(to right,var(--cyan),var(--blue),var(--navy))}
+  .mid span{left:50%}
+  .h-list{margin-top:22px}
+}
+@media (max-width:640px){
+  .bn{display:none}
+  .brand{padding-right:2px}
+  .stepper .sbtn{display:none}
+  .jb .sc{display:none}
+  .vs button{padding:7px 10px;font-size:.78rem}
+  .jb{padding:7px 8px}
+  .vs kbd{display:none}
+}
+
+.h-tag,.h-title,.h-desc{display:block}
+
+/* Entrada de vista y pulso en líneas de tiempo */
+.vin{animation:vin .35s ease-out both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.it i{transition:transform .2s}
+.it:hover i{transform:scale(1.12)}
+.it h3{transition:color .2s}
+.it:hover h3{color:var(--blue)}
+.it.pls i{animation:dotring .9s ease-out var(--d,0s) 1}
+@keyframes dotring{0%{box-shadow:0 0 0 1.5px var(--hair),0 0 0 0 rgba(54,94,255,.45)}100%{box-shadow:0 0 0 1.5px var(--hair),0 0 0 13px rgba(54,94,255,0)}}
+
+/* Botones de acción */
+.ctlrow{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.ctl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--navy);font-size:.84rem;font-weight:600;color:var(--navy);transition:background .2s,color .2s,transform .1s}
+.ctl:hover{background:var(--navy);color:#fff}
+.ctl:active{transform:scale(.97)}
+.ctl:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ctl[disabled]{opacity:.45;pointer-events:none}
+.ctl.alt{border-color:var(--crit);color:var(--crit)}
+.ctl.alt:hover{background:var(--crit);color:#fff}
+.ctl svg{width:11px;height:11px;fill:currentColor}
+.ctlcap{flex:1 1 280px;min-height:1.5em;font-size:.9rem;color:var(--mut)}
+.ctlcap b{color:var(--navy)}
+
+/* Proceso interactivo */
+.swap{animation:swap .28s ease-out both}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.detail .meta{margin:10px 0 0;font-size:.74rem;letter-spacing:.06em;color:var(--mut)}
+
+/* Arquitectura: simulación */
+.lc b,.ev b{transition:border-color .25s,box-shadow .25s,transform .25s,background .25s,opacity .25s}
+.arch.sim .lc b:not(.on):not(.bad),.arch.sim .ev b:not(.on):not(.bad){opacity:.4}
+.lc b.on,.ev b.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(54,94,255,.16);transform:translateY(-1px)}
+.layer.g .lc b.on{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(51,194,255,.4)}
+.lc b.bad,.ev b.bad{border-color:var(--crit);box-shadow:0 0 0 4px rgba(217,59,43,.18);animation:shake .4s}
+.layer.g .lc b.bad{background:var(--crit)}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* Matriz de permisos: resaltado cruzado */
+.pm td,.pm th{transition:opacity .2s}
+.pm.act td:not(.hr):not(.hc){opacity:.3}
+.pm.act th:not(.hc):not(:first-child){opacity:.4}
+.pm td:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.pm td.hr:first-child{color:var(--blue)}
+.cap#pmcap{min-height:1.4em}
+.cap b{color:var(--navy)}
+
+/* Barra de costo vinculada */
+.sbw{position:relative;margin-bottom:22px}
+.sb{margin-bottom:0}
+.sb .sg{all:unset;box-sizing:border-box;display:block;height:100%;cursor:pointer;min-width:0;transition:opacity .2s}
+.sb .sg:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+.sb.dim .sg:not(.hl){opacity:.3}
+#sbt tr{transition:opacity .2s,background .2s}
+#sbt.dim tbody tr:not(.hl){opacity:.35}
+#sbt tbody tr.hl{background:var(--warm)}
+.tip{position:absolute;top:-10px;transform:translate(-50%,-100%);padding:8px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:.78rem;line-height:1.35;white-space:nowrap;pointer-events:none;z-index:5}
+.tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--navy)}
+
+/* Consola */
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:6px 14px;border-radius:9px;font-size:.8rem;color:var(--c-mut);font-weight:500;transition:background .2s,color .2s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.delta.bad{background:rgba(250,187,0,.14);color:#FABB00}
+.tile{transition:border-color .2s}
+.tile:hover{border-color:rgba(255,255,255,.2)}
+.days{position:relative}
+.d{transition:opacity .15s}
+.days.dim .d:not(.hv){opacity:.4}
+.dtip{position:absolute;top:-6px;transform:translate(-50%,-100%);padding:7px 11px;border-radius:10px;background:#E8EEF8;color:#070D17;font-size:.76rem;line-height:1.35;white-space:nowrap;pointer-events:none;z-index:5}
+.cb{all:unset;box-sizing:border-box;cursor:pointer;order:3;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:.72rem;letter-spacing:0;text-transform:none;font-weight:500;color:#E8EEF8;transition:background .2s}
+.cb:hover{background:rgba(255,255,255,.1)}
+.cb:active{transform:scale(.97)}
+.cb[disabled]{opacity:.4;pointer-events:none}
+.cb:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.cb svg{width:9px;height:9px;fill:currentColor}
+.rt .rn{transition:opacity .3s}
+.rt.playing .rn{opacity:.3}
+.rt.playing .rn.done,.rt.playing .rn.cur{opacity:1}
+.rn.cur i{animation:ring2 1s ease-out infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 1.5px rgba(255,255,255,.25),0 0 0 0 rgba(51,194,255,.55)}100%{box-shadow:0 0 0 1.5px rgba(255,255,255,.25),0 0 0 12px rgba(51,194,255,0)}}
+#rtc{font-variant-numeric:tabular-nums}
+
+
+/* Scroll suave (Lenis) */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+/* Puerta de decisión */
+body.gated{padding-bottom:20px}
+.gatehint{margin:24px 0 0;text-align:center;font-family:"Geist Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.gatehint::before{content:"↑";display:block;margin:0 auto 8px;font-size:1.1rem;color:var(--blue);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sp.nudge .mid span{animation:pulse .6s ease-out 1}
+@keyframes pulse{0%{box-shadow:0 0 0 8px rgba(255,255,255,.4),0 10px 30px rgba(11,29,51,.2)}50%{box-shadow:0 0 0 20px rgba(54,94,255,.35),0 10px 30px rgba(11,29,51,.2)}100%{box-shadow:0 0 0 8px rgba(255,255,255,.4),0 10px 30px rgba(11,29,51,.2)}}
+.jm a.lock{opacity:.65}
+.jm a.lock .mk{border-style:dashed}
+
+/* Pantallas bajas: la decisión se compacta para entrar completa */
+@media (max-height:820px) and (min-width:761px){ .h-vis{display:none} }
+@media (max-height:740px) and (min-width:761px){
+  .h-desc{display:none}
+  .h-list>span{padding:8px 0}
+  .h-title{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+  .h-list{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+
+<nav class="nav" id="nav" aria-label="Navegación">
+  <button type="button" class="brand" id="brand" aria-label="Forward Factory, volver al inicio">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33C2FF"/><stop offset="1" stop-color="#365EFF"/></linearGradient></defs><circle class="trk" cx="17" cy="17" r="15"/><circle class="arc" cx="17" cy="17" r="15"/><path class="gl" d="M10.5 22.5 L16 16.5 L23.5 12"/><circle class="gd" cx="10.5" cy="22.5" r="2"/><circle class="gd" cx="23.5" cy="12" r="2"/></svg>
+    <span class="bn">FORWARD FACTORY</span>
+  </button>
+  <div class="stepper">
+    <button type="button" class="sbtn" id="prev" aria-label="Sección anterior"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4"/></svg></button>
+    <button type="button" class="jb" id="jump" aria-expanded="false" aria-controls="jmenu"><span class="sn" id="jlabel">Inicio</span><span class="sc" id="jcount">1/12</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+    <button type="button" class="sbtn" id="next" aria-label="Sección siguiente"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></button>
+  </div>
+  <div class="vs" role="group" aria-label="Elegir vista"><span class="th" aria-hidden="true"></span>
+    <button type="button" id="b-n" aria-pressed="true">Negocio <kbd>N</kbd></button>
+    <button type="button" id="b-t" aria-pressed="false">Técnica <kbd>T</kbd></button>
+  </div>
+  <div class="jm" id="jmenu" hidden data-lenis-prevent></div>
+</nav>
+
+<div class="wrap">
+  <main class="trace" id="tr1">
+    <!-- ================= CONTEXTO COMPARTIDO ================= -->
+    <section class="hero" id="contexto" data-name="Inicio" data-g="c">
+      <p class="lab">Forward Factory · Propuesta de Ignacio Miste · Noviembre 2026</p>
+      <h1 class="d"><span>Agentes que construyen.</span><span class="g2">Personas que responden.</span></h1>
+      <p class="lede">Forward Factory es la fábrica de apps para nuestros clientes: cada decisión, cada costo y cada cambio queda registrado y se puede auditar.</p>
+      <div class="links"><a href="#idea">Ver la idea</a><a href="#lectura">Elegir cómo leerlo</a></div>
+    </section>
+
+    <section class="sec" id="idea" data-g="c">
+      <p class="lab">La idea</p>
+      <h2 class="t">Del proceso del cliente a una app que se puede auditar.</h2>
+      <p class="lead">Una persona entiende el negocio. Agentes construyen. Una capa de control registra todo lo que ocurre en el camino.</p>
+      <div class="tl" style="--n:5">
+        <div class="it k-c"><i></i><span class="n">01</span><h3>Cliente</h3><p>Tiene un proceso para unificar, mejorar o reemplazar.</p></div>
+        <div class="it k-p"><i></i><span class="n">02</span><h3>FDE</h3><p>De nuestro equipo. Entiende el negocio del cliente y define qué construir.</p></div>
+        <div class="it k-a"><i></i><span class="n">03</span><h3>Fábrica</h3><p>Los agentes construyen y las puertas verifican.</p></div>
+        <div class="it k-g"><i></i><span class="n">04</span><h3>Entrega</h3><p>En nuestro tenant o en el del cliente.</p></div>
+        <div class="it k-a"><i></i><span class="n">05</span><h3>Operación</h3><p>Se mide, se mantiene o se retira.</p></div>
+      </div>
+      <div class="band">
+        <span class="ln">Capa de control</span>
+        <div>¿Qué se produce y en qué estado está?</div>
+        <div>¿Quién o qué hizo qué, y por qué?</div>
+        <div>¿Con qué evidencia se aprobó?</div>
+        <div>¿Qué corre hoy y de dónde vino?</div>
+      </div>
+    </section>
+
+    <section class="sec" id="partida" data-g="c">
+      <p class="lab">Punto de partida</p>
+      <h2 class="t">Qué se vende, quién lo pide y quién lo opera.</h2>
+      <p class="lead">Cinco hechos que condicionan todo lo demás.</p>
+      <dl class="fi">
+        <div><dt>Qué se vende</dt><dd>Apps a medida para clientes de Latinoamérica, por solicitud.</dd></div>
+        <div><dt>Quién las pide</dt><dd>Un FDE de nuestro equipo, que trabaja con los referentes del cliente y mapea su proceso.</dd></div>
+        <div><dt>Quién opera</dt><dd>Técnicos de infraestructura y de IA, no desarrolladores.</dd></div>
+        <div><dt>Cómo se construye</dt><dd>Agentes de varias familias de modelos, con personas en lo irreversible.</dd></div>
+        <div><dt>Dónde corre</dt><dd>En nuestro tenant o en el del cliente, con infraestructura como código.</dd></div>
+      </dl>
+      <div class="kp k3" style="--n:3;margin-top:36px">
+        <div><b><span class="cv" data-to="3">3</span></b><span>Rondas de validación</span><p>Con fuentes, buscando evidencia a favor y en contra.</p></div>
+        <div><b><span class="cv" data-to="11">11</span></b><span>Informes de agentes</span><p>Cada afirmación con veredicto, fuente y calidad.</p></div>
+        <div><b>2026</b><span>Evidencia priorizada</span><p>Lo que se mide sobre modelos caduca en meses.</p></div>
+      </div>
+    </section>
+
+    </main>
+  </div>
+
+  <!-- ================= ELEGIR CAMINO (pantalla dividida) ================= -->
+  <section class="split" id="lectura" data-g="c" data-name="Elegí tu camino" aria-label="Elegí tu camino">
+    <div class="sp-in">
+      <p class="lab">Cómo leerlo</p>
+      <h2 class="t">Elegí tu camino.</h2>
+      <p class="lead">Mismo proyecto, dos lecturas. Podés cambiar en cualquier momento desde la barra.</p>
+    </div>
+    <div class="sp" id="sp">
+      <button type="button" class="half n" data-go="n" data-cur="0">
+        <span class="h-in">
+          <span class="h-tag">Dirección y comercial</span>
+          <span class="h-title">Vista de negocio</span>
+          <span class="h-desc">Qué se promete, cuánto cuesta y qué hay que decidir.</span>
+          <span class="h-list"><span>Qué se promete y qué no</span><span>Cinco pasos, de la idea a la operación</span><span>Cuánto cuesta una entrega</span><span>Riesgos y decisiones</span></span>
+          <span class="h-cta"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Leer en clave de negocio</span>
+          <span class="h-vis vn" aria-hidden="true"><span class="vb"><i style="flex:12"></i><i style="flex:28"></i><i style="flex:293"></i><i style="flex:34"></i><i style="flex:45"></i></span><span class="vd"><i class="p"></i><i class="p"></i><i class="a"></i><i class="m"></i><i class="m"></i></span><span class="vl">USD 412 por entrega</span></span>
+        </span>
+      </button>
+      <span class="mid" aria-hidden="true"><span>o</span></span>
+      <button type="button" class="half t" data-go="t" data-cur="0">
+        <span class="h-in">
+          <span class="h-tag">Infraestructura, IA y seguridad</span>
+          <span class="h-title">Vista técnica</span>
+          <span class="h-desc">Cómo está armado, qué puede tocar cada agente y cómo se audita.</span>
+          <span class="h-list"><span>Arquitectura y puertas</span><span>Permisos por agente</span><span>Despliegue en tenants e IaC</span><span>Modelos y observabilidad</span></span>
+          <span class="h-cta"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i>Leer en clave técnica</span>
+          <span class="h-vis vt" aria-hidden="true"><b></b><b></b><b></b><b class="g"></b><b class="l"></b><i class="pkt"></i></span>
+        </span>
+      </button>
+    </div>
+    <p class="gatehint" id="gatehint">Elegí una mitad para seguir leyendo</p>
+  </section>
+
+  <div class="wrap" id="after" hidden>
+  <main class="trace" id="tr2">
+
+    <!-- ================= VISTA DE NEGOCIO ================= -->
+    <div id="view-n">
+      <section class="vh" id="n-inicio">
+        <p class="lab">Vista de negocio</p>
+        <h2 class="t">Qué se promete, cómo funciona y qué hay que decidir.</h2>
+        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-decidir">Decisiones</a></nav>
+      </section>
+
+      <section class="sec" id="n-promesa">
+        <p class="lab">Promesa</p>
+        <h2 class="t">Lo que sí se promete y lo que no.</h2>
+        <p class="lead">Dicho de frente, antes de entrar en detalle.</p>
+        <div class="pn">
+          <ul class="yes"><h3>Se promete</h3>
+            <li><span><b>Evidencia en cada entrega.</b> Qué se hizo, quién o qué lo hizo y por qué.</span></li>
+            <li><span><b>Costo por entrega medido,</b> con un tope que corta la ejecución.</span></li>
+            <li><span><b>Una persona aprueba lo irreversible,</b> antes de que ocurra.</span></li>
+            <li><span><b>Cada cliente aislado</b> de los demás, en datos y en registros.</span></li>
+          </ul>
+          <ul class="no"><h3>No se promete</h3>
+            <li><span><b>Una aceleración fija.</b> La mejor medición disponible se califica de evidencia muy débil.</span></li>
+            <li><span><b>Cero intervención humana.</b> No hay casos verificables sin personas revisando.</span></li>
+            <li><span><b>Costos conocidos desde el día uno.</b> No hay referencia pública de costo por entrega.</span></li>
+            <li><span><b>Evidencia que no caduca.</b> Lo medido sobre modelos se revisa cada pocos meses.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="n-proceso">
+        <p class="lab">Cómo trabaja</p>
+        <h2 class="t">De la conversación con el cliente a la app en operación.</h2>
+        <p class="lead">Las personas deciden. Los agentes ejecutan. Las puertas verifican.</p>
+        <div class="tl" style="--n:5">
+          <div class="it k-p"><i></i><span class="n">01</span><h3>Entender al cliente</h3><p>Se mapea el proceso actual y el deseado, con una hipótesis y una métrica de éxito.</p><div class="dc"><b>Decide</b>FDE, con el referente del cliente</div></div>
+          <div class="it k-p"><i></i><span class="n">02</span><h3>Acordar qué se construye</h3><p>Una especificación con criterios de aceptación medibles, sin ambigüedad.</p><div class="dc"><b>Decide</b>FDE aprueba</div></div>
+          <div class="it k-a"><i></i><span class="n">03</span><h3>Construir y verificar</h3><p>Pruebas independientes, construcción aislada y verificación automática.</p><div class="dc"><b>Decide</b>Puertas automáticas</div></div>
+          <div class="it k-m"><i></i><span class="n">04</span><h3>Aceptar y liberar</h3><p>El cliente acepta contra lo acordado. La liberación es gradual y reversible.</p><div class="dc"><b>Decide</b>Cliente y operador</div></div>
+          <div class="it k-m"><i></i><span class="n">05</span><h3>Operar y medir</h3><p>Costo, adopción a 30, 60 y 90 días e incidentes. Se promueve o se retira.</p><div class="dc"><b>Decide</b>Dueño de la app</div></div>
+        </div>
+        <div class="legend"><span><i class="k-p"></i>Decide una persona</span><span><i class="k-a"></i>Ejecutan agentes</span><span><i class="k-m"></i>Ambos</span></div>
+        <span class="nota">las personas deciden lo irreversible <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="n-roles">
+        <p class="lab">Quién interviene</p>
+        <h2 class="t">Seis roles humanos, cada uno con su decisión.</h2>
+        <p class="lead">Cinco son de nuestro equipo y uno es del cliente. El resto del trabajo lo hacen agentes, con límites definidos.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:28%">Rol</th><th style="width:26%">Interviene en</th><th>Decide</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Rol">FDE de nuestro equipo</td><td data-l="Interviene en" class="m">Entender al cliente y acordar</td><td data-l="Decide">Aprueba el ingreso y la especificación. Define la hipótesis y la métrica.</td></tr>
+            <tr><td data-l="Rol">Referente del cliente (externo)</td><td data-l="Interviene en" class="m">Aceptar</td><td data-l="Decide">Acepta la entrega contra los criterios acordados.</td></tr>
+            <tr><td data-l="Rol">Operador de infraestructura</td><td data-l="Interviene en" class="m">Aceptar y liberar</td><td data-l="Decide">Aprueba planes de infraestructura y liberaciones de riesgo alto. Gestiona cuota e identidades.</td></tr>
+            <tr><td data-l="Rol">Operador de IA</td><td data-l="Interviene en" class="m">Todo el proceso</td><td data-l="Decide">Gestiona agentes, modelos, evaluaciones y versiones.</td></tr>
+            <tr><td data-l="Rol">Administrador y auditor</td><td data-l="Interviene en" class="m">Todo el proceso</td><td data-l="Decide">Consulta cualquier decisión y cambia las políticas.</td></tr>
+            <tr><td data-l="Rol">Dueño de la app</td><td data-l="Interviene en" class="m">Operar y medir</td><td data-l="Decide">Responde por operación, medición y retiro. Siempre con nombre.</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <section class="sec" id="n-costo">
+        <p class="lab">Costo</p>
+        <h2 class="t">Cuánto cuesta una entrega y dónde se va.</h2>
+        <p class="lead">Ejemplo con datos ilustrativos. La plataforma mide el costo real de cada entrega.</p>
+        <div class="sbw" id="sbw"><div class="sb" id="sb" role="group" aria-label="Composición del costo de una entrega de ejemplo. Pasá el cursor por un tramo para ver el detalle."></div><div class="tip" id="sbtip" hidden></div></div>
+        <div class="tw"><table class="t" id="sbt"></table></div>
+        <div class="kp k4" style="--n:4;margin-top:40px">
+          <div><b><span class="cv" data-to="412" data-pre="USD ">USD 412</span></b><span>Costo por entrega</span></div>
+          <div><b><span class="cv" data-to="14">14</span> <small>%</small></b><span>Intervención humana</span></div>
+          <div><b><span class="cv" data-to="3.2" data-dec="1">3,2</span> <small>h</small></b><span>Espera humana media</span></div>
+          <div><b>30·60·90</b><span>Días de adopción medidos</span></div>
+        </div>
+      </section>
+
+      <section class="sec" id="n-riesgos">
+        <p class="lab">Riesgos</p>
+        <h2 class="t">Qué puede salir mal y qué lo frena.</h2>
+        <p class="lead">Cada control tiene un caso real o un dato detrás.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:26%">Riesgo</th><th style="width:37%">Cómo se controla</th><th>Evidencia</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Riesgo">Que un agente borre o rompa datos del cliente</td><td data-l="Cómo se controla">Una persona aprueba el plan antes de aplicarlo. Credenciales temporales y limitadas.</td><td data-l="Evidencia" class="ev2">Feb 2026: un agente ejecutó un destroy sobre producción y se perdió la base. Fuente primaria del operador.</td></tr>
+            <tr><td data-l="Riesgo">Que se mezcle información entre clientes</td><td data-l="Cómo se controla">Contexto, memoria y registros separados por cliente.</td><td data-l="Evidencia" class="ev2">Jun 2025: un error en un servidor MCP expuso datos entre organizaciones (~1.000 clientes). Prensa.</td></tr>
+            <tr><td data-l="Riesgo">Que el costo se dispare</td><td data-l="Cómo se controla">Tope duro por entrega y por etapa, con corte automático.</td><td data-l="Evidencia" class="ev2">El costo varía hasta 30 veces entre corridas de la misma tarea. Preprint, abr 2026.</td></tr>
+            <tr><td data-l="Riesgo">Que se entregue algo que no sirve</td><td data-l="Cómo se controla">Hipótesis y métrica antes de construir. Aceptación del cliente. Promoción solo con uso real.</td><td data-l="Evidencia" class="ev2">Menos de un tercio de las ideas mejora la métrica objetivo. Bing y Microsoft, fuente primaria.</td></tr>
+            <tr><td data-l="Riesgo">Depender de un solo proveedor de IA</td><td data-l="Cómo se controla">Varias familias de modelos, con evaluación propia e inventario con fecha de retiro.</td><td data-l="Evidencia" class="ev2">81 % de las grandes empresas usa tres o más familias. a16z, ene 2026, muestra no aleatoria.</td></tr>
+          </tbody></table></div>
+        <span class="nota">cada riesgo tiene un caso real detrás <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="n-cliente">
+        <p class="lab">Entrega al cliente</p>
+        <h2 class="t">Tres formas de entregar, según cuánto control quiera el cliente.</h2>
+        <p class="lead">Más control para el cliente significa más esfuerzo de su lado.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:23%">Opción</th><th style="width:29%">Qué significa</th><th style="width:15%">Control del cliente</th><th style="width:15%">Esfuerzo del cliente</th><th>Cuándo conviene</th></tr></thead>
+          <tbody>
+            <tr class="rec"><td data-l="Opción">Alojada por nosotros</td><td data-l="Qué significa" class="m">El cliente usa el servicio final.</td><td data-l="Control del cliente"><span class="mt"><i class="on"></i><i class="on"></i><i></i></span></td><td data-l="Esfuerzo del cliente"><span class="mt"><i class="on"></i><i></i><i></i></span></td><td data-l="Cuándo conviene" class="m">Prototipos y clientes que no exigen control.</td></tr>
+            <tr><td data-l="Opción">Gestionada en su nube</td><td data-l="Qué significa" class="m">Corre en la cuenta del cliente y la operamos nosotros.</td><td data-l="Control del cliente"><span class="mt"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td data-l="Esfuerzo del cliente"><span class="mt"><i class="on"></i><i class="on"></i><i></i></span></td><td data-l="Cuándo conviene" class="m">Clientes que quieren los datos en su entorno.</td></tr>
+            <tr><td data-l="Opción">Operada por el cliente</td><td data-l="Qué significa" class="m">Entregamos la infraestructura y la aplica el cliente.</td><td data-l="Control del cliente"><span class="mt"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td data-l="Esfuerzo del cliente"><span class="mt"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td data-l="Cuándo conviene" class="m">Clientes regulados o de baja confianza.</td></tr>
+          </tbody></table></div>
+        <p class="cap">Lectura propia sobre documentación oficial. Propuesta: empezar alojado y ofrecer más control a quien lo exija.</p>
+      </section>
+
+      <section class="sec" id="n-decidir">
+        <p class="lab">Decisiones</p>
+        <h2 class="t">Cinco decisiones para avanzar.</h2>
+        <p class="lead">La última define el primer paso concreto.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:44px"></th><th style="width:34%">Decisión</th><th style="width:18%">Qué se necesita</th><th>Detalle</th></tr></thead>
+          <tbody>
+            <tr><td class="num">01</td><td data-l="Decisión">Cómo llega la app a cada tipo de cliente</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Alojada, gestionada en su nube u operada por el cliente.</td></tr>
+            <tr><td class="num">02</td><td data-l="Decisión">Dónde vive la telemetría</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Foundry de Microsoft o Langfuse. Con un estándar común, queda intercambiable.</td></tr>
+            <tr><td class="num">03</td><td data-l="Decisión">Licencias y cuota</td><td data-l="Qué se necesita" class="m">Consultar a Microsoft</td><td data-l="Detalle" class="m">Cómo cuentan los agentes en las licencias y qué cuota se puede obtener.</td></tr>
+            <tr><td class="num">04</td><td data-l="Decisión">Niveles de riesgo</td><td data-l="Qué se necesita" class="m">Confirmar</td><td data-l="Detalle" class="m">Bajo, medio y alto, y qué exige una persona en cada uno.</td></tr>
+            <tr><td class="num">05</td><td data-l="Decisión">Primer piloto</td><td data-l="Qué se necesita" class="m">Elegir</td><td data-l="Detalle" class="m">Una app, un cliente y una métrica de éxito.</td></tr>
+          </tbody></table></div>
+        <span class="nota">empezar chico, medir todo <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+    </div>
+
+    <!-- ================= VISTA TÉCNICA ================= -->
+    <div id="view-t" hidden>
+      <section class="vh" id="t-inicio">
+        <p class="lab">Vista técnica</p>
+        <h2 class="t">Arquitectura, permisos, controles y despliegue.</h2>
+        <nav class="idx" aria-label="En esta vista"><a href="#t-arquitectura">Arquitectura</a><a href="#t-proceso">Proceso</a><a href="#t-permisos">Permisos</a><a href="#t-controles">Controles</a><a href="#t-despliegue">Despliegue</a><a href="#t-modelos">Modelos</a><a href="#t-observabilidad">Observabilidad</a><a href="#t-evidencia">Evidencia</a><a href="#t-abierto">Abierto</a></nav>
+      </section>
+
+      <section class="sec" id="t-arquitectura">
+        <p class="lab">Arquitectura</p>
+        <h2 class="t">Cinco capas y una columna de evidencia.</h2>
+        <p class="lead">Ningún agente llega a un modelo o a una herramienta sin pasar por una puerta. La evidencia se registra en cada paso.</p>
+        <div class="ctlrow"><button class="ctl" id="sim1" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg> Simular una llamada</button><button class="ctl alt" id="sim2" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg> Simular una llamada directa</button><span class="ctlcap" id="simcap" aria-live="polite">Mirá cómo viaja una llamada por las capas y qué queda registrado.</span></div>
+        <div class="arch">
+          <div>
+            <div class="layer p"><span class="ln">Personas</span><div class="lc"><b>FDE</b><b>Referente del cliente</b><b>Operador de infraestructura</b><b>Operador de IA</b><b>Auditor</b><b>Dueño de la app</b></div></div>
+            <div class="layer o"><span class="ln">Orquestación</span><div class="lc"><b data-n="flow">Flujo determinista</b><b data-n="router">Router por reglas</b><b data-n="topes">Topes de costo, rondas y tiempo</b></div></div>
+            <div class="layer a"><span class="ln">Agentes</span><div class="lc"><b>Especificación</b><b>Pruebas</b><b data-n="impl">Implementador</b><b>IaC</b><b>Verificador</b><b>Liberación</b><b>Operación</b><b>Analista</b></div></div>
+            <div class="layer g"><span class="ln">Puertas</span><div class="lc"><b data-n="gm">Puerta de modelos</b><b data-n="gt">Puerta de herramientas</b><b data-n="egress">Salida a internet denegada</b></div></div>
+            <div class="layer r"><span class="ln">Recursos</span><div class="lc"><b data-n="mod">Modelos de varias familias</b><b>Herramientas y MCP</b><b>Tenant propio</b><b>Tenant del cliente</b></div></div>
+          </div>
+          <aside class="ev"><span class="ln">Evidencia</span><b data-n="ledger">Bitácora inmutable</b><b>OpenTelemetry</b><b>Telemetría</b><b>Consola</b><b>Analista de solo lectura</b></aside>
+        </div>
+      </section>
+
+      <section class="sec" id="t-proceso">
+        <p class="lab">Proceso</p>
+        <h2 class="t">Diez etapas, con puerta de salida y evidencia.</h2>
+        <p class="lead">Tocá una etapa para ver quién actúa, qué hace, con qué sale y cuál es la puerta.</p>
+        <div class="ctlrow"><button class="ctl" id="play" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg> Recorrer el proceso</button><span class="ctlcap">Cada etapa se ilumina en orden. También podés usar las flechas del teclado.</span></div>
+        <div class="rail" id="rail" role="group" aria-label="Etapas del proceso"></div>
+        <div class="legend"><span><i class="k-p"></i>Persona</span><span><i class="k-a"></i>Agente</span><span><i class="k-g"></i>Puerta</span></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </section>
+
+      <section class="sec" id="t-permisos">
+        <p class="lab">Permisos</p>
+        <h2 class="t">Qué puede tocar cada agente.</h2>
+        <p class="lead">Mínimo privilegio, con una identidad propia por agente. El implementador no ve las pruebas.</p>
+        <div class="tw"><table class="t pm" id="pm"></table></div>
+        <p class="cap" id="pmcap">Pasá el cursor por una celda o una fila para ver el detalle.</p>
+        <div class="legend"><span><i style="background:#365EFF"></i>Escribe</span><span><i style="background:#33C2FF"></i>Lee</span><span><i style="background:#0B1D33"></i>Aplica o usa</span><span><i style="background:#D9DDE4"></i>Sin acceso</span></div>
+        <span class="nota">propuesta, todavía sin validar <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="t-controles">
+        <p class="lab">Controles</p>
+        <h2 class="t">Ocho reglas que no dependen del modelo.</h2>
+        <p class="lead">Se hacen cumplir con permisos y puertas, no con instrucciones. Cada una deja un evento auditable.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:26%">Regla</th><th style="width:46%">Cómo se hace cumplir</th><th>Evento</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Regla">Un solo escritor por tarea</td><td data-l="Cómo se hace cumplir" class="m">El orquestador asigna un bloqueo de escritura. Los demás agentes lo leen.</td><td data-l="Evento"><code class="e">task.write_lock</code></td></tr>
+            <tr><td data-l="Regla">Pruebas protegidas y ocultas</td><td data-l="Cómo se hace cumplir" class="m">Ruta de solo lectura, bloqueo de ediciones y alerta ante cambios en pruebas o en CI.</td><td data-l="Evento"><code class="e">test.edit_blocked</code></td></tr>
+            <tr><td data-l="Regla">Apply fuera del agente</td><td data-l="Cómo se hace cumplir" class="m">Plan guardado, aprobación humana y aplicación solo de ese plan.</td><td data-l="Evento"><code class="e">plan.approved</code></td></tr>
+            <tr><td data-l="Regla">Credenciales por tarea y tiempo</td><td data-l="Cómo se hace cumplir" class="m">Identidad por agente, federación sin secretos, cliente atado a la credencial fuera del modelo.</td><td data-l="Evento"><code class="e">cred.issued</code></td></tr>
+            <tr><td data-l="Regla">Un cliente, un aislamiento</td><td data-l="Cómo se hace cumplir" class="m">Contexto, memoria y registros por cliente. Filtro de cliente aplicado antes del modelo.</td><td data-l="Evento"><code class="e">tenant.scope_set</code></td></tr>
+            <tr><td data-l="Regla">Topes duros</td><td data-l="Cómo se hace cumplir" class="m">Corte en la puerta por costo, tokens, rondas y tiempo. Una alerta no es un tope.</td><td data-l="Evento"><code class="e">budget.cut</code></td></tr>
+            <tr><td data-l="Regla">Puerta única</td><td data-l="Cómo se hace cumplir" class="m">Toda llamada a modelo o herramienta pasa por la puerta, con salida a internet denegada.</td><td data-l="Evento"><code class="e">call.logged</code></td></tr>
+            <tr><td data-l="Regla">Bitácora inmutable</td><td data-l="Cómo se hace cumplir" class="m">Registro solo de agregado, con verificación de integridad. Contenido sensible por referencia.</td><td data-l="Evento"><code class="e">ledger.sealed</code></td></tr>
+          </tbody></table></div>
+        <p class="cap">Los nombres de eventos son un ejemplo de convención, no un esquema definido.</p>
+      </section>
+
+      <section class="sec" id="t-despliegue">
+        <p class="lab">Despliegue</p>
+        <h2 class="t">Infraestructura como código en el tenant del cliente.</h2>
+        <p class="lead">El IaC generado por modelos se trata como no confiable. Pasa por una cadena de controles y lo aplica una persona.</p>
+        <div class="rail" aria-label="Cadena de despliegue">
+          <div class="st a"><i></i><b>Generar</b><span class="mono">Agente</span></div>
+          <div class="st g"><i></i><b>Validar</b><span class="mono">Automático</span></div>
+          <div class="st g"><i></i><b>Escanear seguridad</b><span class="mono">Automático</span></div>
+          <div class="st g"><i></i><b>Política</b><span class="mono">Automático</span></div>
+          <div class="st g"><i></i><b>Plan guardado</b><span class="mono">Automático</span></div>
+          <div class="st h"><i></i><b>Aprobar</b><span class="mono">Persona</span></div>
+          <div class="st a"><i></i><b>Aplicar</b><span class="mono">Agente</span></div>
+          <div class="st g"><i></i><b>Detectar deriva</b><span class="mono">Automático</span></div>
+        </div>
+        <div class="tw" style="margin-top:30px"><table class="t stack">
+          <thead><tr><th style="width:22%">Modelo</th><th style="width:40%">Privilegio y límites</th><th style="width:24%">Auditoría</th><th>Nubes</th></tr></thead>
+          <tbody>
+            <tr class="rec"><td data-l="Modelo">Alojado en nuestro tenant</td><td data-l="Privilegio y límites" class="m">Sin privilegio sobre el cliente. Aislar por suscripción y por réplica.</td><td data-l="Auditoría" class="m">Todo en nuestro registro</td><td data-l="Nubes" class="m">Cualquiera</td></tr>
+            <tr><td data-l="Modelo">Managed Application</td><td data-l="Privilegio y límites" class="m">Owner o Contributor sobre un grupo de recursos gestionado. Acceso JIT con aprobación automática de 8 h por defecto: pasarlo a manual. Plantilla ARM.</td><td data-l="Auditoría" class="m">Clara para el cliente</td><td data-l="Nubes" class="m">Azure</td></tr>
+            <tr><td data-l="Modelo">Lighthouse con IaC</td><td data-l="Privilegio y límites" class="m">Sin Owner ni asignación de roles: el IaC debe pasar los roles al cliente. El acceso condicional del cliente no aplica a nuestros usuarios.</td><td data-l="Auditoría" class="m">Registro de actividad del cliente, 90 días, sin tenant ni rol de quien actuó</td><td data-l="Nubes" class="m">Azure</td></tr>
+            <tr><td data-l="Modelo">App multi-tenant federada</td><td data-l="Privilegio y límites" class="m">Roles que otorga el cliente. Credencial federada sin secretos, máximo 20 por app. Un error se detecta recién al canjear el token.</td><td data-l="Auditoría" class="m">Inicios de sesión y cambios en el directorio del cliente</td><td data-l="Nubes" class="m">Azure. AWS y GCP por federación</td></tr>
+            <tr><td data-l="Modelo">El cliente ejecuta el pipeline</td><td data-l="Privilegio y límites" class="m">Mínimo privilegio nuestro. Mayor fricción.</td><td data-l="Auditoría" class="m">Máxima visibilidad para el cliente</td><td data-l="Nubes" class="m">Cualquiera</td></tr>
+          </tbody></table></div>
+        <p class="cap">AWS: rol entre cuentas con un identificador externo único por cliente. GCP: federación con suplantación y registros de acceso a datos activados.</p>
+        <div class="inc"><strong>Feb 2026</strong><p>Un agente reemplazó el estado de Terraform por uno viejo y luego ejecutó un destroy. Se perdieron la base y los snapshots, recuperados en unas 24 horas. Por eso el estado es un activo crítico y el apply lo aprueba una persona.</p></div>
+        <span class="nota">el IaC generado es no confiable <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="t-modelos">
+        <p class="lab">Modelos</p>
+        <h2 class="t">Varias familias, con evaluación propia.</h2>
+        <p class="lead">Los benchmarks públicos de código no sirven como puerta. Cada modelo es un activo con fecha de retiro.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:16%">Tema</th><th style="width:48%">Dato</th><th>Qué implica</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Tema">Cuota</td><td data-l="Dato" class="m">Por suscripción desde el 7 de mayo de 2026. El despliegue global es un pool entre regiones. No hay zona de datos de LATAM.</td><td data-l="Qué implica" class="m">Elegir región no consigue más cuota.</td></tr>
+            <tr><td data-l="Tema">Disponibilidad</td><td data-l="Dato" class="m">Claude no está en Brazil South; sí en East US 2 y otras de EE.UU. Los modelos nuevos de otras familias sí están en Brazil South, en modo global.</td><td data-l="Qué implica" class="m">Región base propuesta: East US 2, de catálogo más amplio.</td></tr>
+            <tr><td data-l="Tema">Ciclo de vida</td><td data-l="Dato" class="m">De 12 a 18 meses, con aviso mínimo de 60 días y sin prórrogas.</td><td data-l="Qué implica" class="m">Inventario propio, sin actualización automática en los modelos evaluados.</td></tr>
+            <tr><td data-l="Tema">Puerta</td><td data-l="Dato" class="m">La API unificada de API Management traduce solo dos formatos. LiteLLM sufrió compromisos de cadena de suministro en marzo y octubre de 2026.</td><td data-l="Qué implica" class="m">Puerta administrada o con versiones y hashes fijados. Esquemas de herramientas por modelo.</td></tr>
+            <tr><td data-l="Tema">Modelos abiertos</td><td data-l="Dato" class="m">Brecha de unos 6 puntos con los cerrados en un índice independiente (abr 2026). El mismo modelo rinde distinto según el proveedor que lo sirve.</td><td data-l="Qué implica" class="m">Evaluar modelo y proveedor como un conjunto.</td></tr>
+          </tbody></table></div>
+        <h3 class="s" style="margin-top:44px">Plan de pruebas para adoptar o cambiar un modelo</h3>
+        <p class="sm" style="margin:0 0 20px">Nueve pasos, de la línea base a la vigilancia continua.</p>
+        <ol class="ol3">
+          <li><b>Conjunto propio congelado</b> con tareas reales. Capturar trazas desde ya.</li>
+          <li><b>Repetir sin cambios</b> para fijar la línea base, y recién después ajustar.</li>
+          <li><b>Uso de herramientas:</b> validez de argumentos y consistencia con repeticiones.</li>
+          <li><b>Verificación determinista</b> como juez principal. El juez de otra familia, como complemento.</li>
+          <li><b>Tareas largas,</b> con costo y latencia por tarea resuelta.</li>
+          <li><b>Seguridad:</b> inyección y secuestro, probando también los modelos de respaldo.</li>
+          <li><b>Términos de datos</b> y fecha de retiro, con alertas.</li>
+          <li><b>Canario o sombra,</b> con vuelta atrás de unos 30 días.</li>
+          <li><b>Repetir</b> tras cada versión y cada cierto tiempo, por la deriva silenciosa.</li>
+        </ol>
+      </section>
+
+      <section class="sec" id="t-observabilidad">
+        <p class="lab">Observabilidad</p>
+        <h2 class="t">Qué se registra y cómo se consulta.</h2>
+        <p class="lead">El registro es la fuente. Un agente de solo lectura responde preguntas sobre él.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:30%">Pregunta</th><th>Qué se registra</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Pregunta">¿A qué llamó?</td><td data-l="Qué se registra" class="m">Cada llamada a un modelo, herramienta o agente, con argumentos y resultado.</td></tr>
+            <tr><td data-l="Pregunta">¿Cuánto tardó?</td><td data-l="Qué se registra" class="m">Cola, ejecución y espera humana, por separado.</td></tr>
+            <tr><td data-l="Pregunta">¿Cuánto consumió y gastó?</td><td data-l="Qué se registra" class="m">Tokens y costo por llamada, sumados a corrida, tarea, app y cliente.</td></tr>
+            <tr><td data-l="Pregunta">¿Por qué lo hizo?</td><td data-l="Qué se registra" class="m">Un registro de decisión declarado por el agente, contrastado con evidencia externa.</td></tr>
+            <tr><td data-l="Pregunta">¿Por qué no hizo otra cosa?</td><td data-l="Qué se registra" class="m">No estaba permitido, no estaba disponible, no lo eligió o el flujo no llegó.</td></tr>
+            <tr><td data-l="Pregunta">¿Qué vio el agente?</td><td data-l="Qué se registra" class="m">El contexto exacto de cada decisión, con el contenido sensible por referencia.</td></tr>
+          </tbody></table></div>
+        <p class="cap">OpenTelemetry GenAI está en estado de desarrollo: se usa detrás de una capa propia de atributos. El razonamiento interno de un modelo no se puede auditar por completo.</p>
+        <div class="con" style="margin-top:36px">
+          <div class="con-top"><div><h3>Actividad de la fábrica</h3><p id="csub">23 oct – hoy · concepto</p></div><div class="seg" role="group" aria-label="Rango de fechas"><button type="button" data-r="7" aria-pressed="false">7 días</button><button type="button" data-r="30" aria-pressed="true">30 días</button><button type="button" data-r="90" aria-pressed="false">90 días</button><button type="button" data-r="all" aria-pressed="false">Todo</button></div></div>
+          <div class="kpis" id="kpis"></div>
+          <p class="sl">Traza de una entrega<em id="rtc">USD 412 en total · ejemplo</em><button type="button" class="cb" id="runp"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Reproducir</button></p>
+          <div class="rt" id="rt"></div>
+          <p class="sl">Tokens por día<em id="dsub">29 de 30 días con agentes</em></p>
+          <div class="dbar"><div class="dax"><span><b>1,3 B</b>entrada</span><span class="o"><b>6,2 M</b>salida</span></div><div class="days" id="days" role="img" aria-label="Tokens de entrada y salida por día, últimos 30 días"></div></div>
+          <div class="dxl" id="dxl"></div>
+          <p class="sl">Modelos<em>por familia</em></p>
+          <div class="ctb" id="models"></div>
+          <p class="cfoot">Datos de ejemplo. Los nombres de modelos son genéricos.</p>
+        </div>
+        <span class="nota">lo que no pasa por la puerta no está permitido <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="t-evidencia">
+        <p class="lab">Evidencia</p>
+        <h2 class="t">Qué dicen los datos y qué cambia en el diseño.</h2>
+        <p class="lead">Cada dato lleva su fuente y su calidad. Lo que se mide sobre modelos caduca en meses.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:34%">Dato</th><th style="width:26%">Fuente</th><th style="width:15%">Calidad</th><th>Qué cambia</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Dato">59,4 % de problemas auditados de un benchmark de código con pruebas o enunciados defectuosos</td><td data-l="Fuente" class="m">OpenAI, feb 2026</td><td data-l="Calidad" class="m"><span class="dotq q-s"></span>Primaria</td><td data-l="Qué cambia" class="m">Ningún puntaje público como puerta</td></tr>
+            <tr><td data-l="Dato">~24 puntos menos de PRs se integrarían de lo que da el benchmark</td><td data-l="Fuente" class="m">METR, mar 2026, modelos de 2025</td><td data-l="Calidad" class="m"><span class="dotq q-s"></span>Independiente</td><td data-l="Qué cambia" class="m">Se mide si una persona lo integraría</td></tr>
+            <tr><td data-l="Dato">+49 % de tiempo hasta integrar un PR, sin efecto medible en issues resueltos</td><td data-l="Fuente" class="m">Harvard, 718 firmas</td><td data-l="Calidad" class="m"><span class="dotq q-m"></span>Sin revisión por pares</td><td data-l="Qué cambia" class="m">La revisión es un recurso presupuestado</td></tr>
+            <tr><td data-l="Dato">3,2 a 3,9 veces más vulnerabilidades por artefacto en IaC generado</td><td data-l="Fuente" class="m">Preprint, ago 2026. Casi todo Terraform y AWS</td><td data-l="Calidad" class="m"><span class="dotq q-w"></span>Preprint</td><td data-l="Qué cambia" class="m">El IaC se trata como no confiable</td></tr>
+            <tr><td data-l="Dato">30 veces de variación de costo entre corridas de la misma tarea</td><td data-l="Fuente" class="m">Preprint, abr 2026, modelos de 2025</td><td data-l="Calidad" class="m"><span class="dotq q-w"></span>Preprint</td><td data-l="Qué cambia" class="m">Tope por corrida y costo con distribución</td></tr>
+            <tr><td data-l="Dato">Hasta 54,6 % de éxito de un atacante adaptativo en tareas de código, por el modelo de respaldo</td><td data-l="Fuente" class="m">Ficha del modelo, 2026</td><td data-l="Calidad" class="m"><span class="dotq q-m"></span>Autoinforme del vendor</td><td data-l="Qué cambia" class="m">Se prueba cada modelo del router, incluidos los de respaldo</td></tr>
+          </tbody></table></div>
+        <details class="acc"><summary>Registro de decisiones completo, con su caducidad</summary><div class="in"><div class="tw"><table class="t stack">
+          <thead><tr><th style="width:44%">Decisión</th><th style="width:16%">Tipo</th><th>Se revisa cuando</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Decisión">Un solo escritor, roles separados, aprobador independiente</td><td data-l="Tipo" class="m">Estructural</td><td data-l="Se revisa cuando" class="m">Cambie la arquitectura</td></tr>
+            <tr><td data-l="Decisión">Pruebas protegidas y ocultas, apply fuera del agente</td><td data-l="Tipo" class="m">Estructural</td><td data-l="Se revisa cuando" class="m">Cambie la arquitectura</td></tr>
+            <tr><td data-l="Decisión">Credenciales por tarea, aislamiento por cliente, topes duros</td><td data-l="Tipo" class="m">Estructural</td><td data-l="Se revisa cuando" class="m">Cambie la arquitectura</td></tr>
+            <tr><td data-l="Decisión">Puerta única, bitácora inmutable, salida a internet denegada</td><td data-l="Tipo" class="m">Estructural</td><td data-l="Se revisa cuando" class="m">Cambie la arquitectura</td></tr>
+            <tr><td data-l="Decisión">Juez de otra familia como complemento, medido por par</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Haya una réplica o cambie la generación de modelos</td></tr>
+            <tr><td data-l="Decisión">El razonamiento declarado es una señal, no una explicación causal</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Los vendors publiquen reportes estandarizados</td></tr>
+            <tr><td data-l="Decisión">Multiagente solo para revisión, escalamiento o descomposición verificable</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada generación de modelos</td></tr>
+            <tr><td data-l="Decisión">Router por reglas, con evaluación propia contra un modelo único</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada seis meses</td></tr>
+            <tr><td data-l="Decisión">Especificaciones ligeras y pruebas como sensor</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Aparezca un ensayo controlado</td></tr>
+            <tr><td data-l="Decisión">Modelos abiertos solo con evaluación propia, por modelo y proveedor</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada trimestre</td></tr>
+            <tr><td data-l="Decisión">Cuota, retiros de modelos, licencias, funciones en preview</td><td data-l="Tipo" class="m">De producto</td><td data-l="Se revisa cuando" class="m">Al decidir</td></tr>
+          </tbody></table></div></div></details>
+      </section>
+
+      <section class="sec" id="t-abierto">
+        <p class="lab">Abierto</p>
+        <h2 class="t">Lo que falta cerrar antes de construir.</h2>
+        <p class="lead">Cinco puntos técnicos, ordenados por dependencia.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:44px"></th><th style="width:36%">Punto</th><th>Por qué importa</th></tr></thead>
+          <tbody>
+            <tr><td class="num">01</td><td data-l="Punto">Validar roles y permisos</td><td data-l="Por qué importa" class="m">Todavía no pasaron por una ronda de validación con fuentes.</td></tr>
+            <tr><td class="num">02</td><td data-l="Punto">Elegir dónde vive la telemetría</td><td data-l="Por qué importa" class="m">Foundry tiene el rastreo disponible, pero varias funciones de flota y costo están en preview.</td></tr>
+            <tr><td class="num">03</td><td data-l="Punto">Definir el conjunto propio de evaluación</td><td data-l="Por qué importa" class="m">Es la defensa principal contra la caducidad de la evidencia.</td></tr>
+            <tr><td class="num">04</td><td data-l="Punto">Aclarar licencias y cuota con Microsoft</td><td data-l="Por qué importa" class="m">No hay datos oficiales de tiempos ni de precios por región.</td></tr>
+            <tr><td class="num">05</td><td data-l="Punto">Medir el costo real por entrega</td><td data-l="Por qué importa" class="m">No hay referencia pública: los datos propios serán la referencia.</td></tr>
+          </tbody></table></div>
+      </section>
+    </div>
+
+    <div class="end"><span class="mono">Basado en tres rondas de validación con fuentes. Evidencia de 2026 marcada por calidad.</span><span class="mono">Noviembre 2026</span></div>
+  </main>
+</div>
+
+<script>
+function rng(seed){return function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
+const R=rng(20261126);
+const $=id=>document.getElementById(id);
+
+/* ---------- Vistas ---------- */
+const vn=$('view-n'), vt=$('view-t'), bn=$('b-n'), bt=$('b-t');
+function setView(v,scroll){
+  const t=v==='t', el=t?vt:vn;
+  vn.hidden=t; vt.hidden=!t;
+  bn.setAttribute('aria-pressed',t?'false':'true');
+  bt.setAttribute('aria-pressed',t?'true':'false');
+  try{ if(scroll) history.replaceState(null,'','#'+(t?'tecnica':'negocio')); }catch(e){}
+  if(scroll){
+    el.classList.remove('vin'); void el.offsetWidth; el.classList.add('vin');
+    goTo($(t?'t-inicio':'n-inicio'));
+  }
+  if(window.__sync) window.__sync();
+  requestAnimationFrame(()=>{ if(window.__update) window.__update(); });
+}
+bn.addEventListener('click',()=>choose('n'));
+bt.addEventListener('click',()=>choose('t'));
+function fromHash(){
+  const h=location.hash.slice(1);
+  const v=(h==='tecnica'||h.startsWith('t-'))?'t':(h==='negocio'||h.startsWith('n-'))?'n':null;
+  if(!v) return;
+  if($('after').hidden) openAfter();
+  setView(v,false);
+  if(h!=='tecnica'&&h!=='negocio') setTimeout(()=>{const el=document.getElementById(h); if(el) el.scrollIntoView()},60);
+}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- Costo (negocio): barra y tabla vinculadas ---------- */
+const seg=[['Entender al cliente',12,'#C9D1DD'],['Acordar qué se construye',28,'#9DAABD'],['Construir y verificar',293,'#0B1D33'],['Aceptar y liberar',34,'#6C7D96'],['Operar y medir',45,'#3C506B']];
+const tot=seg.reduce((a,s)=>a+s[1],0);
+const pct=v=>(v/tot*100).toFixed(1).replace('.',',')+' %';
+const sbw=$('sbw'), sb=$('sb'), sbt=$('sbt'), tip=$('sbtip');
+sb.innerHTML=seg.map((s,i)=>`<button type="button" class="sg" data-i="${i}" style="flex:${s[1]};background:${s[2]}" aria-label="${s[0]}: USD ${s[1]}, ${pct(s[1])}"></button>`).join('');
+sbt.innerHTML=`<thead><tr><th>Paso</th><th style="text-align:right;width:110px">USD</th><th style="text-align:right;width:110px">Del total</th></tr></thead><tbody>`+
+  seg.map((s,i)=>`<tr data-i="${i}"><td><span class="sw2" style="background:${s[2]}"></span>${s[0]}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${s[1]}</td><td style="text-align:right;font-variant-numeric:tabular-nums">${pct(s[1])}</td></tr>`).join('')+
+  `<tr><td style="border-bottom:1px solid var(--navy)">Total por entrega</td><td style="text-align:right;border-bottom:1px solid var(--navy);font-variant-numeric:tabular-nums">${tot}</td><td style="text-align:right;border-bottom:1px solid var(--navy)">100 %</td></tr></tbody>`;
+function hl(i){
+  const on=i!==null;
+  sb.classList.toggle('dim',on); sbt.classList.toggle('dim',on);
+  sb.querySelectorAll('.sg').forEach((e,j)=>e.classList.toggle('hl',j===i));
+  sbt.querySelectorAll('tbody tr[data-i]').forEach(r=>r.classList.toggle('hl',+r.dataset.i===i));
+  if(!on){tip.hidden=true;return}
+  const r=sb.querySelectorAll('.sg')[i].getBoundingClientRect(), w=sbw.getBoundingClientRect();
+  tip.innerHTML='<b>'+seg[i][0]+'</b><br>USD '+seg[i][1]+' · '+pct(seg[i][1]);
+  tip.hidden=false;
+  tip.style.left=Math.min(Math.max(r.left-w.left+r.width/2,90),w.width-90)+'px';
+}
+sb.querySelectorAll('.sg').forEach((e,i)=>{
+  e.addEventListener('mouseenter',()=>hl(i)); e.addEventListener('focus',()=>hl(i));
+  e.addEventListener('mouseleave',()=>hl(null)); e.addEventListener('blur',()=>hl(null));
+});
+sbt.querySelectorAll('tbody tr[data-i]').forEach(r=>{
+  const i=+r.dataset.i; r.addEventListener('mouseenter',()=>hl(i)); r.addEventListener('mouseleave',()=>hl(null));
+});
+
+/* ---------- Etapas (técnica) ---------- */
+const stages=[
+  {t:'Discovery',k:'h',kd:'Persona',q:'FDE de nuestro equipo, con los referentes del cliente',h:'Mapea el proceso actual y el deseado. Define hipótesis y métrica de éxito.',s:'Hipótesis, métrica, dueño con nombre, caducidad, presupuesto, nivel de riesgo y tipo (prototipo o producto).',g:'Aprobación de una persona',c:12,d:'6 h'},
+  {t:'Especificación',k:'h',kd:'Persona',q:'Agente de especificación redacta. El FDE aprueba.',h:'Convierte el ingreso en criterios de aceptación ejecutables, sin ambigüedad.',s:'Especificación versionada.',g:'Aprobación del FDE',c:28,d:'1,5 h'},
+  {t:'Pruebas',k:'a',kd:'Agente',q:'Agente de pruebas, independiente del implementador',h:'Escribe pruebas y escenarios, algunos ocultos. La plataforma verifica que fallen antes de construir.',s:'Pruebas de aceptación protegidas.',g:'Rojo verificado por la plataforma',c:25,d:'0,8 h'},
+  {t:'Plan y contexto',k:'a',kd:'Agente',q:'Orquestador y agente de IaC',h:'Define stack aprobado, paquete de contexto aislado del cliente, topes de costo y rondas, y el plan de infraestructura.',s:'Plan y costo estimado.',g:'Topes definidos',c:18,d:'0,4 h'},
+  {t:'Construcción',k:'a',kd:'Agente',q:'Implementador, único escritor',h:'Escribe el código en un entorno aislado.',s:'Cambios y registro de corridas.',g:'Sin acceso a pruebas, producción ni credenciales del cliente',c:190,d:'4,6 h'},
+  {t:'Verificación',k:'g',kd:'Puerta',q:'Verificador, sin permiso de edición',h:'Pruebas, mutación sobre el cambio, escaneos de seguridad y políticas del IaC. Un juez de otra familia como complemento.',s:'Reporte de evidencia.',g:'Automática. Falla cerrada.',c:60,d:'0,9 h'},
+  {t:'Aceptación',k:'h',kd:'Persona',q:'Referente del cliente',h:'Valida contra los criterios acordados.',s:'Aceptación firmada.',g:'Aprobación del cliente',c:4,d:'espera 26 h'},
+  {t:'Liberación',k:'g',kd:'Puerta',q:'Agente de liberación, con aprobación según riesgo',h:'Aplica solo el plan guardado y aprobado. Gradual, con vuelta atrás.',s:'Liberación registrada.',g:'Una persona aprueba el plan en riesgo medio y alto',c:30,d:'0,3 h'},
+  {t:'Operación',k:'a',kd:'Agente',q:'Agente de operación',h:'Monitorea, mide las 5 métricas DORA y la adopción a 30, 60 y 90 días.',s:'Incidentes enlazados a la entrega que los originó.',g:'Umbrales de salud',c:37,d:'continuo'},
+  {t:'Promoción o retiro',k:'h',kd:'Persona',q:'Dueño de la app',h:'Promueve un prototipo a producto solo con evidencia de uso real. Retira lo que no se usa.',s:'Decisión registrada.',g:'Decisión del dueño',c:8,d:'—'}
+];
+const rail=$('rail'), detail=$('detail'), playBtn=$('play');
+const ICO_PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+const ICO_PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+let cur=4, timer=null;
+function show(i,anim){
+  cur=i; const s=stages[i];
+  rail.querySelectorAll('.st').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+  detail.innerHTML=`<div><span class="kind ${s.k}">${s.kd}</span><h3>${i+1}. ${s.t}</h3><p class="meta mono">Etapa ${i+1} de ${stages.length} · USD ${s.c} · ${s.d}</p></div>
+  <dl class="dl"><div><dt>Quién</dt><dd>${s.q}</dd></div><div><dt>Hace</dt><dd>${s.h}</dd></div><div><dt>Sale con</dt><dd>${s.s}</dd></div><div><dt>Puerta</dt><dd>${s.g}</dd></div></dl>`;
+  if(anim){detail.classList.remove('swap');void detail.offsetWidth;detail.classList.add('swap')}
+}
+function stopPlay(){ if(timer){clearInterval(timer);timer=null} playBtn.innerHTML=ICO_PLAY+' Recorrer el proceso'; }
+rail.innerHTML=stages.map(s=>`<button class="st ${s.k}" type="button" aria-pressed="false"><i></i><b>${s.t}</b><span class="mono">${s.kd}</span></button>`).join('');
+rail.querySelectorAll('.st').forEach((b,i)=>{
+  b.addEventListener('click',()=>{stopPlay();show(i,true)});
+  b.addEventListener('keydown',e=>{
+    let j=null;
+    if(e.key==='ArrowRight')j=Math.min(i+1,stages.length-1);
+    else if(e.key==='ArrowLeft')j=Math.max(i-1,0);
+    else if(e.key==='Home')j=0;
+    else if(e.key==='End')j=stages.length-1;
+    if(j!==null){e.preventDefault();stopPlay();show(j,true);rail.children[j].focus();}
+  });
+});
+playBtn.addEventListener('click',()=>{
+  if(timer){stopPlay();return}
+  show(0,true); playBtn.innerHTML=ICO_PAUSE+' Pausar';
+  rail.children[0].scrollIntoView({inline:'center',block:'nearest'});
+  timer=setInterval(()=>{
+    if(cur>=stages.length-1){stopPlay();return}
+    show(cur+1,true);
+    rail.children[cur].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  },2600);
+});
+show(4,false);
+
+/* ---------- Permisos (técnica) ---------- */
+const cols=['Especificación','Código','Pruebas','Plan de IaC','Producción y estado','Credenciales del cliente','Telemetría'];
+const perm=[
+  ['Orquestador',['—','—','—','—','—','—','Lee']],
+  ['Especificación',['Escribe','—','—','—','—','—','—']],
+  ['Pruebas',['Lee','—','Escribe','—','—','—','—']],
+  ['Implementador',['Lee','Escribe','—','—','—','—','—']],
+  ['IaC',['Lee','Lee','—','Escribe','—','—','—']],
+  ['Verificador',['Lee','Lee','Lee','Lee','—','—','Lee']],
+  ['Liberación',['—','—','—','Aplica','Aplica','Usa','—']],
+  ['Operación',['—','—','—','—','Lee','—','Lee']],
+  ['Analista',['—','—','—','—','—','—','Lee']]
+];
+const cls=v=>v==='Escribe'?'w':v==='Lee'?'r':(v==='Aplica'||v==='Usa')?'a':'x';
+$('pm').innerHTML=`<thead><tr><th style="width:15%">Agente</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
+  perm.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="${cls(v)}">${v}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+
+/* ---------- Utilidades de animación ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtNum=(v,dec)=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:dec,maximumFractionDigits:dec}).format(v);
+const sleep=ms=>new Promise(r=>setTimeout(r,REDUCED?Math.min(ms,250):ms));
+function tween(from,to,ms,cb){
+  return new Promise(res=>{
+    const t0=performance.now(), D=REDUCED?1:ms;
+    (function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);cb(from+(to-from)*e);if(p<1)requestAnimationFrame(f);else res()})(t0);
+  });
+}
+function countUp(el){
+  if(REDUCED) return;
+  const to=+el.dataset.to, dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+  tween(0,to,900,v=>{el.textContent=pre+fmtNum(v,dec)+suf});
+}
+/* Las cifras cuentan al aparecer. En reposo muestran su valor final. */
+const ioCV=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ioCV.unobserve(en.target);countUp(en.target)} }),{threshold:.6});
+/* Las líneas de tiempo hacen un pulso en cadena al entrar. */
+const ioTL=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return; ioTL.unobserve(en.target);
+  en.target.querySelectorAll('.it').forEach((it,i)=>{it.style.setProperty('--d',(i*0.18)+'s');it.classList.add('pls')});
+}),{threshold:.2});
+document.querySelectorAll('.cv').forEach(e=>ioCV.observe(e));
+document.querySelectorAll('.tl').forEach(e=>ioTL.observe(e));
+
+/* ---------- Permisos: resaltado cruzado ---------- */
+const agentNote={
+  'Orquestador':'solo asigna trabajo y aplica topes.',
+  'Especificación':'redacta la especificación. No aprueba.',
+  'Pruebas':'escribe pruebas y escenarios ocultos. No ve la implementación.',
+  'Implementador':'único escritor. No ve las pruebas ni toca producción.',
+  'IaC':'genera la infraestructura. No la aplica.',
+  'Verificador':'lee lo que verifica. No edita.',
+  'Liberación':'aplica solo el plan guardado y aprobado.',
+  'Operación':'monitorea. No cambia producción sin puerta.',
+  'Analista':'responde preguntas sobre la telemetría. Solo lectura.'
+};
+const pmEl=$('pm'), pmcap=$('pmcap'), pmDefault=pmcap.textContent;
+pmEl.querySelectorAll('tbody td').forEach(td=>{td.tabIndex=0});
+function pmFocus(td){
+  const tr=td.parentElement, ci=td.cellIndex, rows=[...pmEl.tBodies[0].rows];
+  pmEl.classList.add('act');
+  pmEl.querySelectorAll('.hr,.hc').forEach(e=>e.classList.remove('hr','hc'));
+  [...tr.cells].forEach(c=>c.classList.add('hr'));
+  if(ci>0){ rows.forEach(r=>r.cells[ci].classList.add('hc')); pmEl.tHead.rows[0].cells[ci].classList.add('hc'); }
+  const a=perm[tr.rowIndex-1];
+  pmcap.innerHTML=ci>0
+    ? '<b>'+a[0]+'</b> · '+cols[ci-1]+': '+(a[1][ci-1]==='—'?'sin acceso':a[1][ci-1].toLowerCase())+'.'
+    : '<b>'+a[0]+'</b>: '+agentNote[a[0]];
+}
+function pmClear(){
+  pmEl.classList.remove('act');
+  pmEl.querySelectorAll('.hr,.hc').forEach(e=>e.classList.remove('hr','hc'));
+  pmcap.textContent=pmDefault;
+}
+pmEl.addEventListener('mouseover',e=>{const td=e.target.closest('tbody td'); if(td) pmFocus(td)});
+pmEl.addEventListener('mouseleave',pmClear);
+pmEl.addEventListener('focusin',e=>{const td=e.target.closest('tbody td'); if(td) pmFocus(td)});
+pmEl.addEventListener('focusout',pmClear);
+
+/* ---------- Arquitectura: simular una llamada ---------- */
+const arch=document.querySelector('.arch'), simcap=$('simcap'), s1=$('sim1'), s2=$('sim2');
+const qn=n=>arch.querySelector('[data-n="'+n+'"]');
+const simDefault=simcap.innerHTML;
+function clearSim(){arch.querySelectorAll('.on,.bad').forEach(e=>e.classList.remove('on','bad'))}
+async function runSim(steps,final){
+  s1.disabled=s2.disabled=true; arch.classList.add('sim');
+  for(const st of steps){
+    clearSim();
+    (st.on||[]).forEach(n=>qn(n).classList.add('on'));
+    (st.bad||[]).forEach(n=>qn(n).classList.add('bad'));
+    simcap.innerHTML=st.t;
+    await sleep(st.ms||1600);
+  }
+  arch.classList.remove('sim'); clearSim(); simcap.innerHTML=final;
+  s1.disabled=s2.disabled=false;
+}
+s1.addEventListener('click',()=>runSim([
+  {on:['flow','topes'],t:'<b>1.</b> El orquestador asigna la tarea y fija los topes de costo, rondas y tiempo.'},
+  {on:['impl'],t:'<b>2.</b> El implementador pide una respuesta a un modelo.'},
+  {on:['gm','ledger'],t:'<b>3.</b> La puerta de modelos aplica los topes y registra la llamada en la bitácora.'},
+  {on:['router','mod'],t:'<b>4.</b> Las reglas del router eligen el modelo y la llamada llega a él.'},
+  {on:['gm','ledger'],t:'<b>5.</b> La respuesta vuelve por la misma puerta y queda registrada, con su costo.'}
+],'<b>Toda llamada pasa por la puerta y deja evidencia.</b>'));
+s2.addEventListener('click',()=>runSim([
+  {on:['impl'],t:'<b>1.</b> Un agente intenta llamar a internet sin pasar por la puerta.'},
+  {bad:['egress'],on:['ledger'],t:'<b>2.</b> La salida a internet está denegada: la llamada se bloquea y el intento queda registrado.',ms:2200}
+],'<b>Lo que no pasa por la puerta, no está permitido.</b>'));
+
+/* ---------- Consola ---------- */
+const RANGES={
+  '7':{n:7,gaps:0,sub:'20 nov – hoy · concepto',lab:['20 nov','23 nov','hoy'],k:[
+    ['Tareas',238,0,'','','+12 %','612 corridas',1],['Tiempo de agente',71,0,'',' h','+9 %','hasta 8 a la vez',1],
+    ['Costo',3.9,1,'USD ',' k','−2 %','USD 398 por entrega',1],['Intervención humana',15,0,'',' %','+1 pt','espera media 3,6 h',0]]},
+  '30':{n:30,gaps:1,sub:'23 oct – hoy · concepto',lab:['23 oct','7 nov','hoy'],k:[
+    ['Tareas',1110,0,'','','+38 %','2.674 corridas',1],['Tiempo de agente',347,0,'',' h','+57 %','hasta 10 a la vez',1],
+    ['Costo',18.4,1,'USD ',' k','−8 %','USD 412 por entrega',1],['Intervención humana',14,0,'',' %','−3 pts','espera media 3,2 h',1]]},
+  '90':{n:90,gaps:4,sub:'25 ago – hoy · concepto',lab:['25 ago','10 oct','hoy'],k:[
+    ['Tareas',2980,0,'','','+21 %','7.120 corridas',1],['Tiempo de agente',905,0,'',' h','+34 %','hasta 10 a la vez',1],
+    ['Costo',49.7,1,'USD ',' k','−5 %','USD 405 por entrega',1],['Intervención humana',17,0,'',' %','−5 pts','espera media 3,4 h',1]]},
+  'all':{n:120,gaps:8,sub:'Desde el inicio · concepto',lab:['jul','sep','hoy'],k:[
+    ['Tareas',4310,0,'','','+64 %','10.340 corridas',1],['Tiempo de agente',1320,0,'',' h','+58 %','hasta 10 a la vez',1],
+    ['Costo',71.2,1,'USD ',' k','−6 %','USD 409 por entrega',1],['Intervención humana',18,0,'',' %','−4 pts','espera media 3,3 h',1]]}
+};
+function spark(n,base){let h='';for(let i=0;i<n;i++){const v=Math.max(.08,base*(0.25+R()*0.9)*(i%7>4?.35:1));h+='<i class="'+(i>n-5?'l':'')+'" style="height:'+Math.min(100,v*100).toFixed(0)+'%"></i>'}return h}
+function renderKpis(key,animate){
+  const r=RANGES[key];
+  $('kpis').innerHTML=r.k.map(k=>`<div class="tile"><div class="th"><span>${k[0]}</span><span class="delta${k[7]?'':' bad'}">${k[5]}</span></div><div class="v"><span class="cv" data-to="${k[1]}" data-dec="${k[2]}" data-pre="${k[3]}" data-suf="${k[4]}">${k[3]}${fmtNum(k[1],k[2])}${k[4]}</span></div><div class="s">${k[6]}</div><div class="spark">${spark(30,.9)}</div></div>`).join('');
+  $('kpis').querySelectorAll('.cv').forEach(el=>animate?countUp(el):ioCV.observe(el));
+}
+let dayData=[];
+function renderDays(key){
+  const r=RANGES[key], n=r.n; dayData=[]; let h='';
+  const gapSet=new Set(); while(gapSet.size<r.gaps) gapSet.add(Math.floor(R()*(n-2))+1);
+  for(let i=0;i<n;i++){
+    const wk=(i%7>4)?.45:1, gap=gapSet.has(i)?0:1;
+    const inp=Math.max(.04,(.25+R()*.75)*wk*gap), out=Math.max(.04,inp*(.45+R()*.4));
+    dayData.push([inp,out,gap]);
+    h+='<div class="d" data-i="'+i+'"><div class="up"><i style="height:'+(inp*100).toFixed(0)+'%"></i></div><div class="dn"><i style="height:'+(out*100).toFixed(0)+'%"></i></div></div>';
+  }
+  $('days').innerHTML=h+'<div class="dtip" id="dtip" hidden></div>';
+  $('dsub').textContent=(n-r.gaps)+' de '+n+' días con agentes';
+  $('dxl').innerHTML=r.lab.map(l=>'<span>'+l+'</span>').join('');
+  $('csub').textContent=r.sub;
+}
+const daysEl=$('days');
+function hideTip(){const t=$('dtip'); if(t) t.hidden=true; daysEl.classList.remove('dim'); daysEl.querySelectorAll('.hv').forEach(e=>e.classList.remove('hv'))}
+daysEl.addEventListener('mouseover',e=>{
+  const d=e.target.closest('.d'); if(!d) return;
+  const i=+d.dataset.i, v=dayData[i], n=dayData.length, ago=n-1-i, tp=$('dtip');
+  const label=ago===0?'Hoy':'Hace '+ago+' día'+(ago>1?'s':'');
+  tp.innerHTML='<b>'+label+'</b><br>'+(v[2]?'entrada '+fmtNum(v[0]*1.3,2)+' B · salida '+fmtNum(v[1]*7,1)+' M':'sin actividad de agentes');
+  tp.hidden=false;
+  tp.style.left=Math.min(Math.max(d.offsetLeft+d.offsetWidth/2,90),daysEl.clientWidth-90)+'px';
+  daysEl.querySelectorAll('.hv').forEach(x=>x.classList.remove('hv')); d.classList.add('hv'); daysEl.classList.add('dim');
+});
+daysEl.addEventListener('mouseleave',hideTip);
+document.querySelectorAll('.seg [data-r]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg [data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  renderKpis(b.dataset.r,true); renderDays(b.dataset.r);
+}));
+renderKpis('30',false); renderDays('30');
+
+/* Traza de una entrega, con reproducción */
+$('rt').innerHTML=stages.map(s=>`<div class="rn ${s.k}${s.d.startsWith('espera')?' wait':''}"><i></i><b>${s.t}</b><span>${s.d}<br>USD ${s.c}</span></div>`).join('');
+const runp=$('runp'), rtc=$('rtc'), rtEl=$('rt'), rtDefault=rtc.textContent;
+runp.addEventListener('click',async()=>{
+  runp.disabled=true; rtEl.classList.add('playing');
+  const nodes=[...rtEl.querySelectorAll('.rn')]; nodes.forEach(n=>n.classList.remove('done','cur'));
+  let acc=0;
+  for(let i=0;i<nodes.length;i++){
+    const s=stages[i], n=nodes[i];
+    n.classList.add('cur');
+    rtc.textContent='USD '+acc+' acumulados · '+s.t;
+    await tween(acc,acc+s.c,s.c>100?900:450,v=>{rtc.textContent='USD '+Math.round(v)+' acumulados · '+s.t});
+    acc+=s.c;
+    if(s.d.startsWith('espera')){ rtc.textContent='USD '+acc+' acumulados · espera humana de 26 h'; await sleep(1500); }
+    else await sleep(300);
+    n.classList.remove('cur'); n.classList.add('done');
+  }
+  rtc.textContent=rtDefault; rtEl.classList.remove('playing'); nodes.forEach(n=>n.classList.remove('done'));
+  runp.disabled=false;
+});
+
+/* Modelos */
+const fam=[['Familia A · razonamiento','#4C7DFF',10000,50.5,744,92],['Familia B · razonamiento','#33C2FF',592,4.5,80,22],['Familia C · rápido','#7DCBFF',431,2.7,40,16],['Abierto · alojado propio','#3CD077',349,0.96,34,13],['Familia D','#C5CFDF',67,0.33,20,5]];
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' B':n+' M';
+$('models').innerHTML=
+  `<div class="tr hd"><span></span><span></span><span class="num">entrada</span><span class="num">salida</span><span class="num">tareas</span></div>`+
+  fam.map(f=>`<div class="tr"><span class="n"><i style="background:${f[1]}"></i>${f[0]}</span><span class="bar"><b style="width:${f[5]}%;background:${f[1]}"></b></span><span class="num">${fmt(f[2])}</span><span class="num">${String(f[3]).replace('.',',')} M</span><span class="num">${f[4]}</span></div>`).join('');
+
+/* ---------- Scroll suave (Lenis) ---------- */
+let lenis=null;
+if(!REDUCED && typeof Lenis!=='undefined'){
+  lenis=new Lenis({duration:1.25,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:.9});
+  (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now());
+}
+const NAVH=92;
+function goTo(el,o){
+  if(!el) return;
+  const off=(o&&o.offset!=null)?o.offset:-NAVH;
+  if(lenis) lenis.scrollTo(el,{offset:off,duration:(o&&o.duration)||1.4});
+  else window.scrollTo({top:el.getBoundingClientRect().top+scrollY+off,behavior:REDUCED?'auto':'smooth'});
+}
+
+/* ---------- Puerta de decisión: la página termina en "Elegí tu camino" hasta elegir ---------- */
+const after=$('after'), spEl=$('sp'), hint=$('gatehint');
+document.body.classList.add('gated');
+let chosen=false, snapArmed=true, lastY=scrollY;
+function openAfter(){
+  after.hidden=false; chosen=true; document.body.classList.remove('gated');
+  if(hint) hint.hidden=true;
+  if(lenis) lenis.resize();
+  if(window.__sync) window.__sync();
+}
+function nudge(){ spEl.classList.remove('nudge'); void spEl.offsetWidth; spEl.classList.add('nudge'); setTimeout(()=>spEl.classList.remove('nudge'),700); }
+/* Al llegar a la decisión, la pantalla se acomoda sola para que se vea completa. */
+function gateSnap(){
+  if(chosen){ lastY=scrollY; return; }
+  const r=spEl.getBoundingClientRect(), down=scrollY>lastY+1; lastY=scrollY;
+  if(r.top>innerHeight*0.95) snapArmed=true;
+  if(snapArmed && down && r.top<innerHeight*0.72 && r.top>innerHeight*0.2){ snapArmed=false; goTo(spEl,{offset:-NAVH-6,duration:1.0}); }
+}
+/* Enlaces internos con scroll suave. Los que apuntan más allá de la puerta vuelven a la decisión. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute('href').slice(1); if(!id) return;
+  const el=document.getElementById(id); if(!el) return;
+  e.preventDefault();
+  if(after.hidden && after.contains(el)){ nudge(); goTo(spEl,{offset:-NAVH-6}); return; }
+  goTo(el);
+  try{ history.replaceState(null,'','#'+id); }catch(_){}
+});
+
+/* ---------- Elegir camino (pantalla dividida) ---------- */
+function choose(v){
+  const r=spEl.getBoundingClientRect(), inView=r.top<innerHeight*0.9&&r.bottom>innerHeight*0.1;
+  const go=()=>{ if(after.hidden) openAfter(); setView(v,true); };
+  if(REDUCED||innerWidth<=760||!inView){ go(); return; }
+  spEl.classList.add('go-'+v);
+  setTimeout(()=>{ go(); setTimeout(()=>spEl.classList.remove('go-n','go-t'),1200); },520);
+}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();choose(el.dataset.go)}));
+
+/* ---------- Navegación: mapa, pasos, progreso y traza ---------- */
+const nav=$('nav'), jb=$('jump'), jm=$('jmenu'), jl=$('jlabel'), jc=$('jcount'), prevB=$('prev'), nextB=$('next');
+const traces=[...document.querySelectorAll('.trace')];
+traces.forEach(t=>{const h=document.createElement('span');h.className='head';h.setAttribute('aria-hidden','true');t.appendChild(h)});
+const SEC_DESC={contexto:'La idea en una frase',idea:'Del cliente a una app auditable',partida:'Qué se vende y quién opera',lectura:'Negocio o técnica',
+  'n-inicio':'Resumen de la vista','n-promesa':'Lo que sí y lo que no','n-proceso':'Cinco pasos, de la conversación a la operación','n-roles':'Seis roles humanos',
+  'n-costo':'Cuánto cuesta una entrega','n-riesgos':'Qué puede salir mal','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
+  't-inicio':'Resumen de la vista','t-arquitectura':'Capas, puertas y evidencia','t-proceso':'Diez etapas con puerta de salida','t-permisos':'Qué puede tocar cada agente',
+  't-controles':'Ocho reglas auditables','t-despliegue':'IaC en el tenant del cliente','t-modelos':'Familias, cuota y pruebas','t-observabilidad':'Qué se registra y cómo se consulta',
+  't-evidencia':'Datos, calidad y caducidad','t-abierto':'Lo que falta cerrar'};
+const secName=s=>s.dataset.name||(s.querySelector('.lab')?s.querySelector('.lab').textContent:s.id);
+const visSections=()=>[...document.querySelectorAll('[data-g="c"], #view-n > section[id], #view-t > section[id]')].filter(e=>e.offsetParent!==null);
+const seen=new Set();
+let curSec=null, curKey='';
+function buildMenu(){
+  const ss=visSections(), ctx=ss.filter(s=>s.dataset.g==='c'), vw=ss.filter(s=>s.dataset.g!=='c');
+  const item=s=>'<a href="#'+s.id+'" data-t="'+s.id+'" class="'+(s===curSec?'on':(seen.has(s.id)?'seen':''))+'"><i class="mk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2 4.8-5"/></svg></i><b>'+secName(s)+'</b><small>'+(SEC_DESC[s.id]||'')+'</small></a>';
+  jm.innerHTML='<h4>Contexto</h4>'+ctx.map(item).join('')+(after.hidden?'<h4>Después de elegir</h4><a href="#lectura" class="lock"><i class="mk"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.2 2.2 4.8-5"/></svg></i><b>Negocio o técnica</b><small>Elegí tu camino para ver el resto</small></a>':'<h4>'+(vt.hidden?'Vista de negocio':'Vista técnica')+'</h4>'+vw.map(item).join(''))+
+    '<div class="mf"><button type="button" id="copylink" class="cp">Copiar enlace a esta sección</button><span><kbd>N</kbd> <kbd>T</kbd> vistas · <kbd>←</kbd> <kbd>→</kbd> secciones</span></div>';
+}
+function openMenu(o){ jm.hidden=!o; jb.setAttribute('aria-expanded',o?'true':'false'); if(o){buildMenu();update();} }
+jb.addEventListener('click',e=>{e.stopPropagation(); openMenu(jm.hidden)});
+document.addEventListener('click',e=>{ if(!jm.hidden && !jm.contains(e.target) && !jb.contains(e.target)) openMenu(false) });
+jm.addEventListener('click',e=>{
+  const cp=e.target.closest('#copylink');
+  if(cp){
+    const url=location.href.split('#')[0]+'#'+(curSec?curSec.id:'');
+    const fail=()=>{ try{history.replaceState(null,'','#'+curSec.id)}catch(_){} cp.textContent='Copialo desde la barra de direcciones'; };
+    try{ navigator.clipboard.writeText(url).then(()=>{cp.textContent='Enlace copiado'},fail); }catch(_){ fail(); }
+    setTimeout(()=>{cp.textContent='Copiar enlace a esta sección'},2200);
+    return;
+  }
+  if(e.target.closest('a')) openMenu(false);
+});
+function goRel(d){
+  const ss=visSections(); if(!ss.length) return;
+  const i=Math.max(0,Math.min(ss.length-1,ss.indexOf(curSec)+d));
+  goTo(ss[i]);
+}
+prevB.addEventListener('click',()=>goRel(-1));
+nextB.addEventListener('click',()=>goRel(1));
+$('brand').addEventListener('click',()=>{ if(lenis) lenis.scrollTo(0,{duration:1.4}); else scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ openMenu(false); return; }
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='n'||e.key==='N') choose('n');
+  else if(e.key==='t'||e.key==='T') choose('t');
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft') && !e.target.closest('#rail,.pm')){ e.preventDefault(); goRel(e.key==='ArrowRight'?1:-1); }
+});
+/* Interruptor con pieza deslizante y marca de vista actual */
+function sync(){
+  const vs=document.querySelector('.vs'), b=vt.hidden?bn:bt;
+  vs.style.setProperty('--tx',b.offsetLeft+'px'); vs.style.setProperty('--tw',b.offsetWidth+'px');
+  document.querySelectorAll('.half').forEach(h=>{h.dataset.cur=(chosen&&h.dataset.go===(vt.hidden?'n':'t'))?'1':'0'});
+}
+function update(){
+  const vh=innerHeight, doc=document.documentElement, y=scrollY, max=doc.scrollHeight-vh, head=vh*0.42;
+  nav.style.setProperty('--sp',(max>0?Math.min(1,y/max):0).toFixed(4));
+  nav.classList.toggle('compact',y>90);
+  traces.forEach(tr=>{
+    const r=tr.getBoundingClientRect();
+    tr.classList.toggle('live',r.top<head&&r.bottom>head);
+    tr.style.setProperty('--fill',Math.max(0,Math.min(r.height,head-r.top))+'px');
+    tr.querySelectorAll('.lab').forEach(l=>{
+      if(l.offsetParent===null) return;
+      const lr=l.getBoundingClientRect(), d=lr.top+lr.height/2-head;
+      const f=d<=0?1:Math.max(0,1-d/130);
+      l.style.setProperty('--f',f.toFixed(3));
+      l.classList.toggle('fut',f<1);
+    });
+  });
+  const labs=[...document.querySelectorAll('.trace .lab')].filter(l=>l.offsetParent!==null);
+  const reached=labs.filter(l=>!l.classList.contains('fut')), last=reached[reached.length-1];
+  labs.forEach(l=>{ if(l!==last) l.classList.remove('cur') });
+  if(last && !last.classList.contains('cur')) last.classList.add('cur');
+  const ss=visSections(); let c=ss[0];
+  for(const s of ss){ const t=s.getBoundingClientRect().top; if(t<=vh*0.35) c=s; if(t<=vh*0.42) seen.add(s.id); }
+  const key=(c?c.id:'')+'|'+ss.length;
+  if(c && key!==curKey){
+    curKey=key; curSec=c;
+    jl.textContent=secName(c); const i=ss.indexOf(c); jc.textContent=(i+1)+'/'+ss.length;
+    prevB.disabled=i===0; nextB.disabled=i===ss.length-1;
+  }
+  gateSnap();
+  if(!jm.hidden) jm.querySelectorAll('a').forEach(a=>{
+    const id=a.dataset.t; a.classList.toggle('on',!!c&&id===c.id); a.classList.toggle('seen',seen.has(id)&&!(c&&id===c.id));
+  });
+}
+let ticking=false;
+function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ticking=false;update()}); }
+window.__update=update; window.__sync=sync;
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{onScroll();sync()});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{sync();update()});
+
+fromHash();
+sync();
+update();
+</script>

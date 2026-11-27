@@ -1,0 +1,15 @@
+# Forward Factory
+
+Fábrica de apps construidas por agentes de IA, con trazabilidad completa y personas que aprueban en cada puerta. Los FDE de nuestro equipo descubren el caso con el cliente, los agentes construyen, y cada llamada, costo, decisión y cambio queda registrado y se puede auditar.
+
+Estado: ideación. Todavía no hay código.
+
+## Contenido
+
+- [documento/forward-factory.html](documento/forward-factory.html): documento interactivo con vista de negocio y vista técnica. Se abre en el navegador.
+- [investigacion/](investigacion/README.md): informes con fuentes que respaldan o refutan cada decisión.
+- [docs/pendientes.md](docs/pendientes.md): lo que falta decidir o validar.
+
+## Cómo leer la evidencia
+
+Cada hallazgo se clasifica como estructural, empírico sobre modelos o de producto. Los dos últimos caducan: se revalidan con cada generación de modelos o al decidir.
