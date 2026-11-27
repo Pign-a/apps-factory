@@ -28,7 +28,13 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 
 ## Requiere contacto con un proveedor
 
-- [ ] Incentivos de Microsoft por apps en Foundry y despliegues de IA (de ~USD 2.000 a ~USD 25.000, según el equipo): nombre del programa, requisitos, quién lo solicita, montos y si aplica a partners argentinos. Hay una búsqueda oficial en curso (hallazgo MSF-008).
+- [ ] Incentivos de Microsoft para apps sobre Foundry y despliegues de IA (MSF-008 a MSF-011): preguntas para el representante de Microsoft para partners.
+  1. Nombres y montos FY27 de los programas de preventa y posventa de AI Apps, Agents & Developer, por segmento de cliente.
+  2. Designación o especialización necesaria para nominar, y si se puede sin "AI Apps on Microsoft Azure".
+  3. Si aplican en Argentina, el factor regional y el consumo mínimo para una mediana.
+  4. Cómo se nomina desde Argentina, cuánto dura el consentimiento del cliente y cómo se paga (moneda y retenciones).
+  5. Si una firma de servicios que entrega apps hechas por agentes califica, o el fondo es solo para ISV en Marketplace.
+  6. Si el consumo de Foundry en el tenant del cliente cuenta (por PAL, DPOR o CSP) y si ECIF y Cloud Accelerate Factory están activos en LATAM.
 - [ ] Representante de Microsoft para partners en Argentina: disponibilidad y criterios de Azure Accelerate, ECIF y Cloud Accelerate Factory; montos reales; existencia de un taller de descubrimiento financiado; montos FY27 de Frontier Accelerate.
 - [ ] Representantes de AWS y Google: fondos para assessments y pruebas de concepto, montos y requisitos.
 

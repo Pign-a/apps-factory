@@ -14,7 +14,7 @@ Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../
 - La telemetría no hay que construirla desde cero: se integra con opciones abiertas o de Microsoft. Clase P.
 - Para entregar al tenant del cliente hay varias formas (Lighthouse, Managed Applications, app multi-tenant con federación de identidad, el cliente ejecuta el pipeline). La capa de identidad y despliegue debe abstraerse por nube. Clase P.
 - Lo que está en preview se trata como volátil. Hay que presupuestar licencias.
-- El equipo indica que existen incentivos de Microsoft por apps sobre Foundry y por despliegues de IA, de aproximadamente USD 2.000 a 25.000 por proyecto. Sin verificar con fuente (MSF-008). Clase P.
+- El equipo indica incentivos de Microsoft por apps sobre Foundry y despliegues de IA de ~USD 2.000 a 25.000. **Confirmado en parte** (MSF-008 a MSF-011): existe un programa partner-nominado de Azure con montos desde USD 2.000 según un partner; el tope de USD 25.000 no apareció; Microsoft no publica los montos; el fondo depende del consumo incremental del cliente en Azure; para ISV hay montos mayores pero solo para software publicado en Marketplace. Argentina: sin evidencia. Clase P.
 
 ## Preguntas abiertas
 
@@ -36,3 +36,7 @@ Del más reciente al más antiguo. Los informes no se editan.
 Informes de otros temas que también tocan este:
 
 - [2026-11-27 · verificacion · financiamiento-y-canal](../competencia-y-ofertas/fuentes/2026-11-27_verificacion_financiamiento-y-canal.md) (tema `competencia-y-ofertas`)
+
+## Ronda 6: incentivos para Foundry y despliegues de IA
+
+- [2026-11-27 · investigacion · incentivos-foundry-y-despliegues-de-ia](fuentes/2026-11-27_investigacion_incentivos-foundry-y-despliegues-de-ia.md) (F26). Incluye la tabla de programas candidatos y seis preguntas para el representante de Microsoft para partners.
