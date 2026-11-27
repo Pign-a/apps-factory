@@ -46,3 +46,11 @@ Del más reciente al más antiguo. Los informes no se editan.
 - **Se matiza:** especificar mejor no tiene medición independiente que respalde menos defectos (ESP-001). Los practicantes reportan agentes más fiables a costa de más planificación y revisión, y las especificaciones se desactualizan.
 - **Sin evidencia:** BDD, Gherkin, pruebas de aceptación de usuario o demos incrementales para reducir el rechazo en la entrega; disputas de aceptación con agentes; causas de rechazo de apps a medida en medianas (ESP-004).
 - Contención de agentes: ver [contencion-de-agentes](../contencion-de-agentes/README.md).
+
+## Ronda 10: grupos de agentes frente a paralelo
+
+- [2026-11-27 · verificacion · grupos-de-agentes-vs-paralelo](fuentes/2026-11-27_verificacion_grupos-de-agentes-vs-paralelo.md) (F43). Temas relacionados: `economia-de-proyectos-ia`, `contencion-de-agentes`.
+- **No hay una comparación directa de agente único, paralelo independiente y grupo en código, con modelos de 2026 y con tasa de resolución, tiempo de reloj y dólares a la vez.** Costo por cambio aceptado por configuración: sin evidencia (PAR-008).
+- **Sin tener en cuenta el costo:** un grupo coordinado supera a los agentes independientes sin comunicación en tareas descomponibles, pero pierde en las secuenciales. El paralelo con selector automático satura cerca de 20 agentes. La ganancia de los subagentes en construcción de repositorios es de 1 a 5 puntos y baja con las generaciones nuevas (PAR-001, PAR-002, PAR-005).
+- **Teniendo en cuenta el costo:** los grupos cuestan de 1,8 a 5,1 veces lo de un agente único, y a igual costo el único iguala o supera. El costo extra es sobre todo contexto repetido (PAR-002, PAR-003, PAR-004).
+- **Regla provisional del informe (hipótesis):** agente único por defecto; paralelo independiente solo con un selector automático confiable, con un tope inicial de 5 a 10 corridas; grupo con orquestador solo si la tarea se descompone con interfaces definidas y se acepta pagar de 2 a 5 veces. Antes de escalar, probar una instrucción más al agente único o más esfuerzo de razonamiento.

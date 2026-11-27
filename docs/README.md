@@ -12,6 +12,7 @@ Qué es Forward Factory, cómo está pensada, qué se decidió y por qué. Todo 
 | [resumen-ronda-7.md](resumen-ronda-7.md) | Lo importante de la investigación del resto del proceso, en diez puntos. |
 | [resumen-ronda-8.md](resumen-ronda-8.md) | Lo importante de plan, contexto, aislamiento por cliente, FDE y liberación y retiro, en diez puntos. |
 | [resumen-ronda-9.md](resumen-ronda-9.md) | Lo importante de costo real, consola, evaluación de modelos, IaC y registro inmutable, en diez puntos. |
+| [resumen-ronda-10.md](resumen-ronda-10.md) | Lo importante de reglas y contexto en sesiones largas y en paralelo, y de grupos de agentes frente a paralelo. |
 | [pendientes.md](pendientes.md) | Lo que falta decidir o validar. |
 
 Relacionado: [../investigacion/README.md](../investigacion/README.md) (evidencia con fuentes) y [../documento/README.md](../documento/README.md) (documento interactivo).

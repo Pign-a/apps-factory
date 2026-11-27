@@ -88,6 +88,12 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Verificar si el usuario de un repositorio puede pisar las políticas de agentes de GitHub, y los custom agents de organización.
 - [ ] Tamaño de sesión a partir del cual conviene reiniciar y recargar las reglas de disco.
 
+## Pendientes de la ronda 10 (eficiencia de grupos de agentes)
+
+- [ ] Leer el cuerpo de arXiv 2603.21489 (CAID) para conocer costo, tiempo, modelo y variación.
+- [ ] Buscar un estudio que compare agente único, paralelo con selección y grupo en un mismo benchmark con dólares y tiempo de reloj.
+- [ ] Medir en la fábrica por tarea y por configuración: dólares y tokens con la caché separada, tiempo hasta el merge, cambios aceptados sobre intentados, costo por cambio aceptado con las corridas abandonadas, conflictos de merge, tiempo del revisor y repeticiones por tarea para estimar el ruido (~7 puntos).
+
 ## Falta investigar
 
 - [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.
