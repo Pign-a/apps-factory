@@ -64,6 +64,8 @@ Si el cliente contrata el piloto dentro de los 90 días, la tarifa se acredita. 
 
 **Cómo prefieren pagar los compradores.** HFS y EY (n=304 empresas grandes, 2026): el 73 % usa tiempo y materiales, pero solo el 39 % está cómodo con eso. El 82 % prefiere precios híbridos. Verificado. Futurum (2026): para IA en software prefieren consumo antes que resultado, pero la edición siguiente invierte el orden. Mide software, no servicios.
 
+**Posible financiamiento (a confirmar):** los incentivos de Microsoft que indica el equipo (de USD 2.000 a 25.000) podrían cubrir parte del prototipo o del despliegue. Si se confirman, cambiarían el precio de entrada.
+
 **Lo que no se sabe:** si Forward Factory logra un prototipo útil en una o dos semanas, si una mediana argentina paga ese precio, y cuántos sprints se convertirían en proyecto.
 
 ## 5. Cuánto cuesta y cómo presentarlo
@@ -86,7 +88,7 @@ Si el cliente contrata el piloto dentro de los 90 días, la tarifa se acredita. 
 - **Contexto económico.** La inflación de octubre de 2026 fue 2,2 % mensual y 33,1 % interanual (INDEC, verificado). Conviene cotizar con ajuste o en dólares, declarando el tipo de cambio y la fecha.
 - **Impuestos.** El tratamiento de la nube y la IA contratadas desde Argentina por una empresa no está cerrado. La percepción del 30 % alcanza a personas jurídicas residentes, pero no se pudo confirmar si aplica a transferencias, ni si la nube cuenta como servicio digital para el IVA. Hay que consultar a un contador antes de cotizar.
 - **Kit 4.0.** Cofinancia hasta el 50 %, con tope de ARS 15 a 20 millones por kit, y se paga al proveedor. El proveedor debe estar en Economía del Conocimiento, ser MiPyME y figurar en el listado de la Secretaría de Industria. El kit de IA exige un modelo ya desplegado y en uso: **no financia diagnóstico ni prototipo**. Sirve como camino para el piloto o el despliegue, no para el sprint.
-- **Financiamiento de proveedores de nube.** Existen globalmente: Azure Accelerate, ECIF, el fondo de USD 750 millones de Google y los programas de AWS. **No hay evidencia de que estén disponibles en Argentina ni de sus montos.** No hay que incluirlos en el precio hasta confirmarlo con el representante de Microsoft para partners.
+- **Financiamiento de proveedores de nube.** Existen globalmente: Azure Accelerate, ECIF, el fondo de USD 750 millones de Google y los programas de AWS. **La investigación pública no encontró evidencia de su disponibilidad en Argentina ni de montos, pero eso no prueba que no existan.** El equipo indica que sí hay incentivos de Microsoft por apps en Foundry y por despliegues de IA, de aproximadamente USD 2.000 hasta USD 25.000 por proyecto. Está **sin verificar**: falta el nombre del programa, los requisitos y quién lo solicita (hay una búsqueda oficial en curso). Hasta confirmarlo no hay que incluirlo en el precio.
 - **Canal.** Los referidos y el contacto humano lideran la captación de servicios profesionales, y los ciclos de venta enterprise son de 6 a 9 meses (vía fuentes con conflicto de interés). En el canal de partners, el co-sell es la prioridad de apoyo número uno y la capacitación queda última (Futurum, n=400). Hay una investigación en curso sobre el ecosistema de socios argentino.
 - **Regulación.** No hay ley integral de IA. La Ley 25.326 de datos personales sigue vigente. Si el cliente es una entidad financiera, el BCRA exige notificar con 60 días de antelación los servicios críticos tercerizados.
 
@@ -105,6 +107,6 @@ Los precios de competidores son de lista o de prensa.
 Está completo en [../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md). Lo principal:
 
 1. **Contador:** percepciones e IVA de la nube y la IA, Ingresos Brutos y quién factura cada proveedor.
-2. **Microsoft Argentina:** disponibilidad y montos de los programas de financiamiento.
+2. **Microsoft Argentina:** programa, requisitos y montos de los incentivos por apps en Foundry y despliegues de IA (el equipo indica de USD 2.000 a 25.000).
 3. **Abogado:** propiedad intelectual y contratos (investigación en curso).
 4. **Un navegador con acceso:** abrir los documentos originales de MIT, Gartner, McKinsey y BID.

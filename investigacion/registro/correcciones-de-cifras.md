@@ -46,7 +46,7 @@ Regla: las cifras de Gartner, McKinsey, S&P, APQC, RGP y Hinge se leyeron en med
 | ECIF "Engagement Co-Investment Fund" | El nombre es End Customer Investment Funds. Los montos (hasta USD 500 mil) son de un tercero. |
 | Azure Accelerate | Se nomina con negocios de al menos USD 5.000 al año de consumo. Sin montos de fondos, créditos ni pilotos. |
 | Taller de descubrimiento financiado por Microsoft | Sin evidencia. |
-| Disponibilidad en Argentina de Azure Accelerate y ECIF | Sin evidencia. Preguntar al representante de Microsoft para partners. |
+| Disponibilidad en Argentina de Azure Accelerate y ECIF | Sin evidencia pública. El equipo indica que hay incentivos de Microsoft de ~USD 2.000 a 25.000 por apps en Foundry y despliegues de IA (MSF-008, sin verificar). Preguntar al representante de Microsoft para partners. |
 | AWS: USD 115 M | Desde que se lanzó la AWS AI Competency (mar-2024), no es una cifra de MAP. Montos para assessments y PoC sin verificar. |
 | Google: fondo de USD 750 M | Confirmado (22-abr-2026). Los créditos son para sandbox y apuntan a socios nativos de IA. |
 | HFS: 39 % cómodo cuando la IA entrega | El 39 % es la comodidad con tiempo y materiales. |

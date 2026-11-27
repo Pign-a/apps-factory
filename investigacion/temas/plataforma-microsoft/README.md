@@ -14,6 +14,7 @@ Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../
 - La telemetría no hay que construirla desde cero: se integra con opciones abiertas o de Microsoft. Clase P.
 - Para entregar al tenant del cliente hay varias formas (Lighthouse, Managed Applications, app multi-tenant con federación de identidad, el cliente ejecuta el pipeline). La capa de identidad y despliegue debe abstraerse por nube. Clase P.
 - Lo que está en preview se trata como volátil. Hay que presupuestar licencias.
+- El equipo indica que existen incentivos de Microsoft por apps sobre Foundry y por despliegues de IA, de aproximadamente USD 2.000 a 25.000 por proyecto. Sin verificar con fuente (MSF-008). Clase P.
 
 ## Preguntas abiertas
 

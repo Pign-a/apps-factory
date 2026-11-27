@@ -12,7 +12,7 @@ Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../
 
 - El mercado se mueve hacia esquemas híbridos (base fija más éxito o consumo). Fuente: HFS y EY, y el marco teórico de Stanford. Clase D y S.
 - No se encontró a nadie con una oferta de entrada de precio fijo y publicado dirigida a medianas argentinas. Es una ausencia de evidencia, no una prueba de que no exista.
-- Los programas de financiamiento de Microsoft, AWS y Google existen globalmente. Su disponibilidad y montos en Argentina no están confirmados. Clase P.
+- Los programas de financiamiento de Microsoft, AWS y Google existen globalmente. Su disponibilidad y montos en Argentina no están confirmados por fuentes públicas. El equipo indica que hay incentivos de Microsoft de ~USD 2.000 a 25.000 por apps en Foundry y despliegues de IA (MSF-008, sin verificar). Clase P.
 - Los precios de competidores son de lista o de prensa. Ninguno es un benchmark.
 
 ## Preguntas abiertas
