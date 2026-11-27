@@ -64,7 +64,7 @@ Regla: las cifras de Gartner, McKinsey, S&P, APQC, RGP y Hinge se leyeron en med
 | 57 % no mide impacto | Es el 57 % de las empresas que usan IA. |
 | 4 % con presupuesto | Base ambigua: el cuerpo del informe da 7,5 % entre usuarias. |
 | Adopción asociada a cloud y ERP | La asociación principal es nube. ERP es la más débil de las tres. |
-| Kit 4.0 | Confirmado: cofinanciamiento de hasta 50 %, tope USD equivalente $15 M a $20 M por kit, se paga al proveedor. El proveedor debe estar en Economía del Conocimiento, ser MiPyME y estar en el Listado de la SIEC. IA entró después como COM-03 (Disp. 106/2026) y exige un modelo desplegado y en uso: no financia diagnóstico ni prototipo. |
+| Kit 4.0 | Confirmado: cofinanciamiento de hasta 50 %, tope por kit de ARS 15 M (básicos y de gestión) a ARS 20 M (avanzados), se paga al proveedor. El proveedor debe estar en Economía del Conocimiento, ser MiPyME y estar en el Listado de la SIEC. IA entró después como COM-03 (Disp. 106/2026) y exige un modelo desplegado y en uso: no financia diagnóstico ni prototipo. |
 | IDC/Microsoft 2024 | Confirmado en el comunicado. La falta de capacidades (53 %) no es "la barrera principal" en el texto. |
 | 43 proyectos de ley de IA | Cifra de un working paper de 2025. Sin dato oficial a nov-2026. |
 | Inflación y tipo de cambio | Confirmados: INDEC 2,2 % mensual, 33,1 % interanual, 26,3 % acumulada ene-oct. El mayorista de ~1.545 es del 12-nov. El 13-nov fue $1.543,50. |
