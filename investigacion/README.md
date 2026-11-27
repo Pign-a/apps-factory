@@ -28,6 +28,9 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 | [Liberación, retroceso y retiro](temas/liberacion-y-retiro/README.md) | Entrega progresiva, retroceso, respaldos, retiro de apps y entrega al cliente. | 1 |
 | [Consola de operación](temas/consola-de-operacion/README.md) | Protocolos de interfaz, pantallas de aprobación y analista de auditoría para operadores no desarrolladores. | 1 |
 | [IaC y despliegue multinube](temas/iac-y-despliegue-multinube/README.md) | Herramienta de infraestructura como código y modelo de despliegue en AWS, Azure y GCP. | 1 |
+| [Adopción y gestión del cambio](temas/adopcion-y-gestion-del-cambio/README.md) | Por qué se adopta o abandona una app interna, qué medir y cuándo retirarla. | 1 |
+| [Economía de la firma](temas/economia-de-la-firma/README.md) | Margen, utilización y riesgos económicos de una firma de servicios con agentes en Argentina. | 1 |
+| [Integraciones con sistemas argentinos](temas/integraciones-con-sistemas-argentinos/README.md) | ARCA, ERP, bancos, pagos y mensajería: cómo integrarse, a qué costo y con qué riesgos. | 1 |
 | [Legal y contractual](temas/legal-y-contractual/README.md) | Propiedad intelectual del código generado por IA, términos de los proveedores de modelos, garantías, datos personales y clientes regulados. No es asesoramiento legal. | 1 |
 | [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
 | [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |

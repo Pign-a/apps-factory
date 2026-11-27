@@ -94,6 +94,18 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Buscar un estudio que compare agente único, paralelo con selección y grupo en un mismo benchmark con dólares y tiempo de reloj.
 - [ ] Medir en la fábrica por tarea y por configuración: dólares y tokens con la caché separada, tiempo hasta el merge, cambios aceptados sobre intentados, costo por cambio aceptado con las corridas abandonadas, conflictos de merge, tiempo del revisor y repeticiones por tarea para estimar el ruido (~7 puntos).
 
+## Pendientes de la ronda 11
+
+- [ ] ARCA: validar esta semana si el rechazo de comprobantes sin la condición de IVA del receptor empieza el 2026-12-01 (hoy solo en prensa), y la vigencia de los certificados de producción.
+- [ ] Contador: si la delegación del servicio de ARCA alcanza para facturar en nombre de un cliente sin su clave fiscal; obligaciones del integrador frente a datos fiscales.
+- [ ] Partners de ERP: documentación y costo de la API de Tango Gestión, Softland API, Bejerman y SAP Business One.
+- [ ] Medir con tareas argentinas propias: voseo, citas de normas y organismos, extracción de comprobantes con validadores deterministas, y latencia y cuota reales desde Buenos Aires.
+- [ ] Pedir aumento de cuota de Claude en Foundry desde el principio o usar un acuerdo Enterprise.
+- [ ] Qué hacer con clientes que exigen datos en Argentina o Latinoamérica: ningún modelo frontier lo cumple; evaluar un modelo abierto en sa-east-1 con RAG.
+- [ ] Reclutadores: costo cargado actual de un FDE; medir horas, revisión, ciclos de corrección y desvío entre cotizado y real desde el primer proyecto.
+- [ ] Abrir el informe de PwC de Argentina, los estudios de Humlum y Vestergaard y de Gartner TIME.
+- [ ] Estado GA del Toolbox de Foundry, del Agent Framework y de Entra Agent ID.
+
 ## Falta investigar
 
 - [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.
@@ -101,7 +113,7 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [x] Licencias de Agent 365 y Work IQ: investigado en la ronda 6. Falta moneda y disponibilidad en Argentina.
 - [ ] Referencia de estilo de Microsoft: sin identificar.
 - [ ] Búsqueda formal de marca de "Forward Factory".
-- [ ] Rangos de costo por etapa independientes de vendors y proporción de esfuerzo en datos e integración.
+- [ ] Rangos de costo por etapa independientes de vendors y proporción de esfuerzo en datos e integración (parcialmente cubierto en las rondas 9 y 11).
 - [x] El rol de FDE: investigado en la ronda 8. Falta validar la banda salarial con reclutadores.
 - [x] Liberación, retroceso y retiro de apps: investigado en la ronda 8.
 - [x] Plan, contexto y aislamiento por cliente: investigado en la ronda 8.
