@@ -8,3 +8,5 @@
 - Búsqueda formal de marca de "Forward Factory".
 - Probar el documento en un celular real y con Lenis bloqueado.
 - Compartir el documento con la dirección de Datco.
+
+Los pendientes de investigación (navegador, contador, proveedores) están en [investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md).

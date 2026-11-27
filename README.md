@@ -7,7 +7,7 @@ Estado: ideación. Todavía no hay código.
 ## Contenido
 
 - [documento/forward-factory.html](documento/forward-factory.html): documento interactivo con vista de negocio y vista técnica. Se abre en el navegador.
-- [investigacion/](investigacion/README.md): informes con fuentes que respaldan o refutan cada decisión.
+- [investigacion/](investigacion/README.md): base de conocimiento con informes, registro de hallazgos verificados y cola de pendientes.
 - [docs/pendientes.md](docs/pendientes.md): lo que falta decidir o validar.
 
 ## Cómo leer la evidencia

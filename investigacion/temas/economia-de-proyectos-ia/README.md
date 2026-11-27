@@ -1,0 +1,38 @@
+# Economía de proyectos de IA
+
+Última revisión: 2026-11-27
+
+## Alcance
+
+Cuánto cuestan los proyectos de IA, cuándo se recuperan, cuántos fracasan y cómo cotizar sin prometer de más.
+
+## Qué sabemos hoy
+
+Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md) y las correcciones en [../../registro/correcciones-de-cifras.md](../../registro/correcciones-de-cifras.md). Si algo de acá contradice esos registros, valen los registros.
+
+- No se promete una cifra global de retorno: se promete un caso medido con línea base acordada. Clase S.
+- Las cifras de fracaso y retorno tienen correcciones de encuadre importantes (ver registro, ECO-001 a ECO-015). Varias son predicciones o autorreportes.
+- Se cotizan rangos con tres escenarios y supuestos, y se separa el costo de construcción del costo recurrente de inferencia. Clase S.
+- Gartner pronostica que el costo de inferencia por flujo agéntico sube más de 5×, aunque baje el precio por token. Es un pronóstico de analista.
+- Los rangos de costo por etapa publicados son de agencias que venden el servicio. No hay rangos independientes.
+
+## Preguntas abiertas
+
+- Rangos de costo por etapa independientes de vendors.
+- Proporción de esfuerzo en datos e integración.
+
+## Qué caduca y cuándo
+
+D: al citar. E: con cada generación de modelos.
+
+## Fuentes
+
+Del más reciente al más antiguo. Los informes no se editan.
+
+- [2026-11-27 · investigacion · costos-retorno-y-cotizacion](fuentes/2026-11-27_investigacion_costos-retorno-y-cotizacion.md) (F15, ronda 4-mercado). Temas relacionados: `mercado-argentina`.
+- [2026-11-27 · verificacion · fracaso-y-retorno](fuentes/2026-11-27_verificacion_fracaso-y-retorno.md) (F17, ronda 5-verificacion). Temas relacionados: `descubrimiento-de-casos-de-uso`.
+- [2026-11-27 · verificacion · economia-y-productividad](fuentes/2026-11-27_verificacion_economia-y-productividad.md) (F20, ronda 5-verificacion). Temas relacionados: `captacion-y-go-to-market`.
+
+Informes de otros temas que también tocan este:
+
+- [2026-11-26 · validacion · auditoria-observabilidad-costos](../auditoria-y-observabilidad/fuentes/2026-11-26_validacion_auditoria-observabilidad-costos.md) (tema `auditoria-y-observabilidad`)

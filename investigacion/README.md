@@ -1,32 +1,48 @@
 # Investigación
 
-Informes de agentes que buscaron evidencia con fuentes para confirmar o refutar cada decisión de diseño. Se guardan sin editar.
+Base de conocimiento de Forward Factory: informes de agentes con fuentes, registro de hallazgos verificados y cola de lo pendiente. Está pensada para que un agente nuevo entienda el estado del conocimiento sin leer todo.
 
-Protocolo: clasificar cada hallazgo como estructural (no caduca), empírico sobre modelos (revalidar con cada generación) o de producto (verificar al decidir). Preferir fuentes de 2026 y marcar las viejas, débiles o de vendor.
+## Si sos un agente, empezá acá
 
-- [Ciclo de desarrollo serio y qué cambia con IA](informes/01-sdlc-con-ia.md)
-- [Tests relevantes con código escrito por agentes](informes/02-tests-con-codigo-de-agentes.md)
-- [Multimodelo en la fábrica](informes/03-multimodelo.md)
-- [Validación, ronda 1 (a)](informes/04-validacion-ronda-1a.md)
-- [Validación, ronda 1 (b)](informes/05-validacion-ronda-1b.md)
-- [Validación, ronda 1 (c)](informes/06-validacion-ronda-1c.md)
-- [Auditoría, observabilidad y costos](informes/07-auditoria-observabilidad-costos.md)
-- [Re-validación 2026 (a)](informes/08-revalidacion-2026-a.md)
-- [Re-validación 2026 (b)](informes/09-revalidacion-2026-b.md)
-- [Re-validación de producto Microsoft](informes/10-revalidacion-producto-microsoft.md)
-- [Re-validación de modelos](informes/11-revalidacion-modelos.md)
-- [Contexto Argentina y LatAm](informes/12-contexto-argentina-latam.md)
-- [Competencia y ofertas](informes/13-competencia-y-ofertas.md)
-- [Descubrimiento y priorización de casos de uso](informes/14-descubrimiento-de-casos-de-uso.md)
-- [Economía real de proyectos de IA](informes/15-economia-de-proyectos-de-ia.md)
-- [Captación y go-to-market](informes/16-captacion-y-go-to-market.md)
+1. Leé [PROTOCOLO.md](PROTOCOLO.md): clases de hallazgo, estados de verificación, calidad de fuentes y cómo agregar o actualizar.
+2. Mirá el tema que te toca en la tabla de abajo. Cada tema tiene un README con lo que sabemos, lo que falta y qué caduca.
+3. Antes de buscar un dato, buscalo en [registro/hallazgos.md](registro/hallazgos.md). Si está verificado y vigente, no lo repitas.
+4. Antes de citar una cifra a un cliente, mirá la columna "Citable" y [registro/correcciones-de-cifras.md](registro/correcciones-de-cifras.md).
+5. Para lanzar una investigación nueva, usá [plantillas/brief-agente.md](plantillas/brief-agente.md) y entregá con [plantillas/informe.md](plantillas/informe.md).
 
-## Verificación de cifras (27-nov-2026)
+## Temas
 
-- [Correcciones de cifras](correcciones-de-cifras.md): qué cambió y qué se puede citar.
-- [Verificación: fracaso y retorno](verificacion/01-fracaso-y-retorno.md)
-- [Verificación: financiamiento y canal](verificacion/02-financiamiento-y-canal.md)
-- [Verificación: Argentina e impuestos](verificacion/03-argentina-e-impuestos.md)
-- [Verificación: economía y productividad](verificacion/04-economia-y-productividad.md)
+| Tema | Qué responde | Informes |
+|---|---|---|
+| [Auditoría y observabilidad](temas/auditoria-y-observabilidad/README.md) | Qué se registra de cada llamada, cómo se guarda y cómo se consulta: puerta única, registro inmutable, OpenTelemetry, costo por llamada y por app. | 1 |
+| [Captación y go-to-market](temas/captacion-y-go-to-market/README.md) | Cómo se consiguen clientes, qué oferta de entrada funciona y cómo usar el canal y los programas de proveedores. | 1 |
+| [Competencia y ofertas](temas/competencia-y-ofertas/README.md) | Qué venden otros actores de IA y modernización de procesos, cómo cobran, qué financian los proveedores de nube y dónde hay un hueco. | 2 |
+| [Descubrimiento de casos de uso](temas/descubrimiento-de-casos-de-uso/README.md) | Cómo se encuentran, miden y priorizan los casos de uso de IA en una empresa cliente. | 1 |
+| [Economía de proyectos de IA](temas/economia-de-proyectos-ia/README.md) | Cuánto cuestan los proyectos de IA, cuándo se recuperan, cuántos fracasan y cómo cotizar sin prometer de más. | 3 |
+| [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
+| [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |
+| [Modelos](temas/modelos/README.md) | Qué modelos y familias conviene usar, cuotas, regiones, ciclo de vida de los modelos y cómo probarlos. | 1 |
+| [Plataforma Microsoft](temas/plataforma-microsoft/README.md) | Qué ofrece hoy el stack Microsoft (Agent 365, Entra Agent ID, Foundry, APIM, Purview, Work IQ) y cómo se despliega en el tenant del cliente. | 2 |
+| [Proceso y arquitectura](temas/proceso-y-arquitectura/README.md) | Cómo se organiza el trabajo de la fábrica: etapas, qué hace una persona y qué un agente, cuántos agentes, quién construye y quién verifica. | 3 |
+| [Pruebas y verificación](temas/pruebas-y-verificacion/README.md) | Cómo se prueba el código que escriben los agentes: tests que sirvan, benchmarks creíbles, verificación determinista y jueces. | 3 |
 
-Los informes de `informes/` conservan el texto original. Donde difieren de la tabla de correcciones, vale la tabla.
+## Registros
+
+- [registro/hallazgos.md](registro/hallazgos.md): una fila por hallazgo, con clase, estado, si se puede citar y cuándo revalidarlo.
+- [registro/correcciones-de-cifras.md](registro/correcciones-de-cifras.md): qué cifras de los informes originales estaban mal y cuál es la versión correcta.
+- [registro/rondas.md](registro/rondas.md): bitácora de rondas de investigación.
+- [registro/cola-de-verificacion.md](registro/cola-de-verificacion.md): lo que requiere navegador, contador, abogado o un contacto de un proveedor.
+
+## Estructura
+
+```
+investigacion/
+  README.md                 este índice
+  PROTOCOLO.md              reglas
+  plantillas/               informe, tema, brief de agente
+  registro/                 hallazgos, correcciones, rondas, cola
+  temas/<tema>/README.md    estado del conocimiento del tema
+  temas/<tema>/fuentes/     informes crudos, sin editar, con metadatos
+```
+
+Los informes crudos se nombran `AAAA-MM-DD_tipo_slug.md` y llevan un encabezado con `id`, `tipo`, `tema`, `temas_secundarios`, `fecha`, `ronda` y `estado`. Un informe pertenece a un solo tema; los demás lo enlazan.

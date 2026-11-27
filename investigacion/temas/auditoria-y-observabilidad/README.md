@@ -1,0 +1,36 @@
+# Auditoría y observabilidad
+
+Última revisión: 2026-11-27
+
+## Alcance
+
+Qué se registra de cada llamada, cómo se guarda y cómo se consulta: puerta única, registro inmutable, OpenTelemetry, costo por llamada y por app.
+
+## Qué sabemos hoy
+
+Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md) y las correcciones en [../../registro/correcciones-de-cifras.md](../../registro/correcciones-de-cifras.md). Si algo de acá contradice esos registros, valen los registros.
+
+- Una puerta única para modelos y herramientas, con salida a internet denegada. Clase S, con matiz.
+- Registro append-only. Clase S, con matiz.
+- OpenTelemetry GenAI está en estado de desarrollo y no es estable: se usa detrás de una capa propia de atributos. Clase P.
+- El razonamiento del modelo no es auditable: la auditoría se apoya en acciones registradas. Clase E.
+- El costo se mide por llamada, corrida y app, con topes duros. Confirmado, con evidencia débil en casos.
+
+## Preguntas abiertas
+
+- Respaldo de telemetría: Foundry o Langfuse.
+
+## Qué caduca y cuándo
+
+P: al decidir. E: con cada generación.
+
+## Fuentes
+
+Del más reciente al más antiguo. Los informes no se editan.
+
+- [2026-11-26 · validacion · auditoria-observabilidad-costos](fuentes/2026-11-26_validacion_auditoria-observabilidad-costos.md) (F07, ronda 2-validacion). Temas relacionados: `economia-de-proyectos-ia`.
+
+Informes de otros temas que también tocan este:
+
+- [2026-11-26 · revalidacion · jueces-razonamiento-y-trampas](../pruebas-y-verificacion/fuentes/2026-11-26_revalidacion_jueces-razonamiento-y-trampas.md) (tema `pruebas-y-verificacion`)
+- [2026-11 · validacion · stack-microsoft-y-construir-vs-integrar](../plataforma-microsoft/fuentes/2026-11_validacion_stack-microsoft-y-construir-vs-integrar.md) (tema `plataforma-microsoft`)

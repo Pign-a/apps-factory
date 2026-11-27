@@ -1,0 +1,37 @@
+# Plataforma Microsoft
+
+Última revisión: 2026-11-27
+
+## Alcance
+
+Qué ofrece hoy el stack Microsoft (Agent 365, Entra Agent ID, Foundry, APIM, Purview, Work IQ) y cómo se despliega en el tenant del cliente.
+
+## Qué sabemos hoy
+
+Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md) y las correcciones en [../../registro/correcciones-de-cifras.md](../../registro/correcciones-de-cifras.md). Si algo de acá contradice esos registros, valen los registros.
+
+- Ningún servicio de Microsoft modela solicitud, especificación, puerta de calidad ni decisión: el dominio es propio. Clase P.
+- La telemetría no hay que construirla desde cero: se integra con opciones abiertas o de Microsoft. Clase P.
+- Para entregar al tenant del cliente hay varias formas (Lighthouse, Managed Applications, app multi-tenant con federación de identidad, el cliente ejecuta el pipeline). La capa de identidad y despliegue debe abstraerse por nube. Clase P.
+- Lo que está en preview se trata como volátil. Hay que presupuestar licencias.
+
+## Preguntas abiertas
+
+- Respaldo de telemetría: Foundry o Langfuse.
+- Licencias de Agent 365 y Work IQ.
+- Disponibilidad en Argentina de los programas de financiamiento: ver `mercado-argentina` y `competencia-y-ofertas`.
+
+## Qué caduca y cuándo
+
+P: al decidir o comprar.
+
+## Fuentes
+
+Del más reciente al más antiguo. Los informes no se editan.
+
+- [2026-11-26 · validacion · despliegue-al-tenant-del-cliente](fuentes/2026-11-26_validacion_despliegue-al-tenant-del-cliente.md) (F08, ronda 2-validacion).
+- [2026-11 · validacion · stack-microsoft-y-construir-vs-integrar](fuentes/2026-11_validacion_stack-microsoft-y-construir-vs-integrar.md) (F04, ronda 2-validacion). Temas relacionados: `auditoria-y-observabilidad`.
+
+Informes de otros temas que también tocan este:
+
+- [2026-11-27 · verificacion · financiamiento-y-canal](../competencia-y-ofertas/fuentes/2026-11-27_verificacion_financiamiento-y-canal.md) (tema `competencia-y-ofertas`)
