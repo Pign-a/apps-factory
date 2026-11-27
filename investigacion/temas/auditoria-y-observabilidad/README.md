@@ -34,3 +34,9 @@ Informes de otros temas que también tocan este:
 
 - [2026-11-26 · revalidacion · jueces-razonamiento-y-trampas](../pruebas-y-verificacion/fuentes/2026-11-26_revalidacion_jueces-razonamiento-y-trampas.md) (tema `pruebas-y-verificacion`)
 - [2026-11 · validacion · stack-microsoft-y-construir-vs-integrar](../plataforma-microsoft/fuentes/2026-11_validacion_stack-microsoft-y-construir-vs-integrar.md) (tema `plataforma-microsoft`)
+
+## Ronda 6: telemetría, licencias y privacidad
+
+- [2026-11-27 · investigacion · telemetria-licencias-y-privacidad](fuentes/2026-11-27_investigacion_telemetria-licencias-y-privacidad.md) (F22).
+- **Recomendación provisional:** emitir OpenTelemetry detrás de la capa propia de atributos hacia un colector que enmascare datos personales, con dos destinos: Langfuse autoalojado para análisis y costos, y almacenamiento inmutable para el registro de auditoría, porque ni Langfuse ni Foundry lo dan solos. Cambiaría si Langfuse cambia de licencia o Foundry sale de preview en contenido sensible. Helicone queda descartada.
+- Agent 365 y Work IQ: ver AUD-005 y AUD-006 en el registro.

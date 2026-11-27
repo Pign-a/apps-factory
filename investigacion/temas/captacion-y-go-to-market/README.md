@@ -35,3 +35,8 @@ Informes de otros temas que también tocan este:
 - [2026-11-27 · investigacion · competencia-y-ofertas](../competencia-y-ofertas/fuentes/2026-11-27_investigacion_competencia-y-ofertas.md) (tema `competencia-y-ofertas`)
 - [2026-11-27 · verificacion · financiamiento-y-canal](../competencia-y-ofertas/fuentes/2026-11-27_verificacion_financiamiento-y-canal.md) (tema `competencia-y-ofertas`)
 - [2026-11-27 · verificacion · economia-y-productividad](../economia-de-proyectos-ia/fuentes/2026-11-27_verificacion_economia-y-productividad.md) (tema `economia-de-proyectos-ia`)
+
+## Ronda 6: canales y socios
+
+- [2026-11-27 · investigacion · canales-y-socios-argentina](fuentes/2026-11-27_investigacion_canales-y-socios-argentina.md) (F21).
+- Canales con puerta publicada: contadores y estudios vía los programas de Tango y Softland. Vía de partners de ERP independientes sin oferta propia de IA: viable pero con riesgo de conflicto de canal sin cuantificar. Comisiones y conflicto de canal: sin evidencia.

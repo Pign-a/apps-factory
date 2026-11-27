@@ -33,3 +33,8 @@ Del más reciente al más antiguo. Los informes no se editan.
 Informes de otros temas que también tocan este:
 
 - [2026-11-27 · verificacion · fracaso-y-retorno](../economia-de-proyectos-ia/fuentes/2026-11-27_verificacion_fracaso-y-retorno.md) (tema `economia-de-proyectos-ia`)
+
+## Ronda 6: casos medidos
+
+- [2026-11-27 · investigacion · casos-medidos-argentina-latam](fuentes/2026-11-27_investigacion_casos-medidos-argentina-latam.md) (F23).
+- No hay casos de medianas argentinas con antes y después y fuente independiente. Más respaldo (todavía débil): cotización en distribuidoras, cuentas a pagar y atención por WhatsApp. Sin evidencia útil: manufactura, agro, retail con pronóstico, estudios contables y legales, minería y sector público con modelos actuales.

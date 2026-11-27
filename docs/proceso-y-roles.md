@@ -32,7 +32,7 @@ Cinco roles son de nuestro equipo y uno es del cliente.
 
 Orquestador, especificación, pruebas, implementador, infraestructura como código, verificador, liberación, operación y analista de auditoría (solo lectura). Cada uno tiene límites duros.
 
-La matriz de permisos por rol y por agente existe en el documento interactivo, pero **todavía no está validada con fuentes**. Hay una ronda en curso (ver [../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md)).
+La matriz de permisos por rol y por agente existe en el documento interactivo. La ronda 6 la validó parcialmente: los controles de credenciales y de apply se confirman, y los seis roles humanos no tienen respaldo ni refutación. Ver [decisiones.md](decisiones.md).
 
 ## Controles estructurales
 

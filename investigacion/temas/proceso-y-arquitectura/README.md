@@ -31,3 +31,10 @@ Del más reciente al más antiguo. Los informes no se editan.
 - [2026-11-26 · revalidacion · productividad-y-multiagente](fuentes/2026-11-26_revalidacion_productividad-y-multiagente.md) (F10, ronda 3-revalidacion-2026). Temas relacionados: `pruebas-y-verificacion`.
 - [2026-11 · investigacion · sdlc-con-ia](fuentes/2026-11_investigacion_sdlc-con-ia.md) (F01, ronda 1-base).
 - [2026-11 · validacion · columna-determinista-y-roles](fuentes/2026-11_validacion_columna-determinista-y-roles.md) (F05, ronda 2-validacion). Temas relacionados: `pruebas-y-verificacion`.
+
+## Ronda 6: roles y permisos
+
+- [2026-11-27 · validacion · roles-y-permisos](fuentes/2026-11-27_validacion_roles-y-permisos.md) (F25).
+- **Se confirma:** credenciales por tarea y con vencimiento, fuera del modelo; apply de infraestructura fuera del agente con plan guardado; aprobación humana reservada a lo irreversible; aislamiento por cliente.
+- **Se matiza:** quien construye, verifica y aprueba son distintos es un principio de control interno; lo que respalda DORA es un revisor distinto del autor con evidencia registrada, y no hay evidencia de que un aprobador externo adicional mejore la calidad. La aprobación humana por acción sola no basta: conviene atarla al efecto exacto (plan guardado con hash) mostrado por el sistema.
+- **Sin evidencia:** la lista mínima de roles humanos de una fábrica de agentes (los seis roles no tienen respaldo ni refutación) y la eficacia empírica del mínimo privilegio y de la separación entre constructor y verificador en agentes.

@@ -32,11 +32,23 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Representante de Microsoft para partners en Argentina: disponibilidad y criterios de Azure Accelerate, ECIF y Cloud Accelerate Factory; montos reales; existencia de un taller de descubrimiento financiado; montos FY27 de Frontier Accelerate.
 - [ ] Representantes de AWS y Google: fondos para assessments y pruebas de concepto, montos y requisitos.
 
+## Pendientes de la ronda 6
+
+- [ ] Disposición 60-E/2016 y Res. 198/2023 de la AAIP (cláusulas modelo de transferencia internacional); proyecto 1013-D-2024; estado del reforma de la Ley 25.326 y si la AAIP publicó una guía final de IA.
+- [ ] Product Terms de Microsoft (Customer Copyright Commitment), Service Terms de OpenAI y lista vigente de servicios indemnizados de Google.
+- [ ] Ley 26.529 (historia clínica) y normas de nube en salud.
+- [ ] Si un plan guardado de Terraform falla cuando el state cambió antes del apply.
+- [ ] PDF de OWASP Top 10 Agentic, texto de CISA sobre agentes, ISO 42001 y SOC 2 aplicados a agentes.
+- [ ] Precio por Copilot Credit, precio de Application Insights y disponibilidad de Agent 365 y Work IQ en Argentina.
+- [ ] Hablar con 5 a 10 partners de ERP (Tango, Softland, Business Central, NetSuite): qué esperan de un referido, si ya venden IA y si ven la oferta como competencia. Con Axoft y Softland: condiciones reales del programa tras la compra.
+- [ ] Contactar a Charles Centro Oftalmológico (única mediana argentina identificada con carga de facturas por IA) y a Argontech (duraciones y costos de implementación).
+- [ ] Nota técnica del BID y Braintrust, Datadog, Weave, Opik, OpenLIT y Traceloop (telemetría).
+
 ## Falta investigar
 
-- [ ] Roles y matriz de permisos de la fábrica: sin ronda de validación con fuentes.
-- [ ] Respaldo de telemetría: Foundry o Langfuse.
-- [ ] Licencias de Agent 365 y Work IQ.
+- [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.
+- [x] Respaldo de telemetría: investigado en la ronda 6. Recomendación provisional: Langfuse autoalojado más almacenamiento inmutable.
+- [x] Licencias de Agent 365 y Work IQ: investigado en la ronda 6. Falta moneda y disponibilidad en Argentina.
 - [ ] Referencia de estilo de Microsoft: sin identificar.
 - [ ] Búsqueda formal de marca de "Forward Factory".
 - [ ] Rangos de costo por etapa independientes de vendors y proporción de esfuerzo en datos e integración.

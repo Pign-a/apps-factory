@@ -19,8 +19,11 @@ Si una decisión depende de evidencia E o P, caduca. Ver [../investigacion/PROTO
 | Despliegue al tenant del cliente por infraestructura como código | P | matiza: la identidad y el despliegue se abstraen por nube | [plataforma Microsoft](../investigacion/temas/plataforma-microsoft/README.md) |
 | Multimodelo, sin depender de una familia | E y P | investigado | [modelos](../investigacion/temas/modelos/README.md) |
 | El cuello de botella pasa a validar | S y E | confirma, con evidencia indirecta | [método de producto](../investigacion/temas/metodo-de-producto/README.md) |
-| Matriz de roles y permisos | S | **sin validar** | pendiente |
-| Respaldo de telemetría (Foundry o Langfuse) | P | **sin decidir** | pendiente |
+| Credenciales por tarea y con vencimiento, apply fuera del agente con plan guardado, aislamiento por cliente | S y P | confirma | [proceso y arquitectura](../investigacion/temas/proceso-y-arquitectura/README.md) (ronda 6) |
+| Constructor, verificador y aprobador distintos | S | matiza: lo respaldado es revisor distinto del autor con evidencia registrada; no sumar un aprobador externo por defecto | [proceso y arquitectura](../investigacion/temas/proceso-y-arquitectura/README.md) (ronda 6) |
+| Matriz de roles y permisos | S | **parcialmente validada**: los seis roles humanos no tienen respaldo ni refutación | [proceso y arquitectura](../investigacion/temas/proceso-y-arquitectura/README.md) (ronda 6) |
+| Respaldo de telemetría | P | **recomendación provisional**: Langfuse autoalojado más almacenamiento inmutable | [auditoría y observabilidad](../investigacion/temas/auditoria-y-observabilidad/README.md) (ronda 6) |
+| Propiedad intelectual, contratos y datos personales | P | **abierto**: lista de preguntas para un abogado | [legal y contractual](../investigacion/temas/legal-y-contractual/README.md) |
 | Modelo de entrega: tenant propio o del cliente | - | **sin decidir** | [pendientes](pendientes.md) |
 
 ## Decisiones del equipo (no dependen de evidencia)
