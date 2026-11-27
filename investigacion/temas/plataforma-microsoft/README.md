@@ -40,3 +40,12 @@ Informes de otros temas que también tocan este:
 ## Ronda 6: incentivos para Foundry y despliegues de IA
 
 - [2026-11-27 · investigacion · incentivos-foundry-y-despliegues-de-ia](fuentes/2026-11-27_investigacion_incentivos-foundry-y-despliegues-de-ia.md) (F26). Incluye la tabla de programas candidatos y seis preguntas para el representante de Microsoft para partners.
+
+## Ronda 11: la serie Agent Factory y el repositorio de Mozilla
+
+- [2026-11-27 · validacion · serie-agent-factory-y-mozilla-ai](fuentes/2026-11-27_validacion_serie-agent-factory-y-mozilla-ai.md) (F46).
+- Las referencias son de 2025 y tratan de construir agentes, no de una fábrica de apps con gobierno humano, auditoría inmutable y despliegue por IaC. Sus prácticas son prescripciones de vendor sin medición de eficacia (MSF-012).
+- Varias cosas cambiaron: Foundry se llama Microsoft Foundry, los agentes classic se retiran el 2027-03-31, y Agent Framework reemplaza a Semantic Kernel y AutoGen (MSF-013).
+- **Decisión provisional:** MCP como interfaz de herramientas detrás de la puerta única; A2A no se adopta hoy (nuestros agentes se coordinan por una columna determinista) y se reabre si un cliente lo pide. Evaluar el Toolbox de Foundry para el adaptador (MSF-015).
+- El repositorio de Mozilla se descarta como componente (MSF-014).
+- Nombre: "Agent Factory" es el nombre de la serie de Microsoft y del repo de Mozilla. No hay conflicto directo con Forward Factory, pero conviene no usar "agent factory" ni "fábrica de agentes" como descriptor: usar "fábrica de apps".
