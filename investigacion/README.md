@@ -20,3 +20,13 @@ Protocolo: clasificar cada hallazgo como estructural (no caduca), empírico sobr
 - [Descubrimiento y priorización de casos de uso](informes/14-descubrimiento-de-casos-de-uso.md)
 - [Economía real de proyectos de IA](informes/15-economia-de-proyectos-de-ia.md)
 - [Captación y go-to-market](informes/16-captacion-y-go-to-market.md)
+
+## Verificación de cifras (27-nov-2026)
+
+- [Correcciones de cifras](correcciones-de-cifras.md): qué cambió y qué se puede citar.
+- [Verificación: fracaso y retorno](verificacion/01-fracaso-y-retorno.md)
+- [Verificación: financiamiento y canal](verificacion/02-financiamiento-y-canal.md)
+- [Verificación: Argentina e impuestos](verificacion/03-argentina-e-impuestos.md)
+- [Verificación: economía y productividad](verificacion/04-economia-y-productividad.md)
+
+Los informes de `informes/` conservan el texto original. Donde difieren de la tabla de correcciones, vale la tabla.
