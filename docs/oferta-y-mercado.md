@@ -120,6 +120,8 @@ Precios de lista de Microsoft: Power Apps Premium USD 20 por usuario por mes, Po
 - **Modelos que se retiran:** Anthropic avisa al menos 60 días antes y OpenAI al menos 6 meses. Toda app con IA necesita al menos una migración por año, con un conjunto de pruebas propio.
 - **La inferencia** se cobra aparte, como línea separada.
 - **Seguridad:** se promete un conjunto fijo de controles en cada entrega con la evidencia adjunta. No se promete código libre de vulnerabilidades.
+- **Liberación y retroceso:** por anillos (primero el equipo del cliente), con un flag de apagado y vuelta a la versión anterior. No se promete revertir datos ni efectos externos.
+- **Respaldo y retiro:** respaldo fuera del tenant que despliega, con una restauración probada con fecha. Al retirar la app se exportan los datos y se destruyen con certificado dentro del plazo pactado, salvo autorización escrita de conservarlos hasta dos años y conservaciones legales a confirmar con un abogado.
 - **Contención de agentes:** un agente por tarea en entorno aislado, credenciales con vencimiento y apply por una persona sobre un plan guardado. No se promete que el agente no pueda equivocarse.
 
 Detalle y fuentes: [../investigacion/temas/mantenimiento-y-soporte/README.md](../investigacion/temas/mantenimiento-y-soporte/README.md), [../investigacion/temas/seguridad-de-apps-entregadas/README.md](../investigacion/temas/seguridad-de-apps-entregadas/README.md) y [../investigacion/temas/contencion-de-agentes/README.md](../investigacion/temas/contencion-de-agentes/README.md).

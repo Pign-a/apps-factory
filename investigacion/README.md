@@ -23,6 +23,9 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 | [Contención de agentes](temas/contencion-de-agentes/README.md) | Cómo evitar que un agente se desvíe, ejecute comandos destructivos, agregue features no pedidos o pise a otros. | 1 |
 | [Agentes de GitHub frente a Foundry](temas/agentes-de-github/README.md) | Qué roles de la fábrica cubrir con agentes de GitHub y cuáles con Foundry o SDK propio. | 1 |
 | [Mantenimiento y soporte](temas/mantenimiento-y-soporte/README.md) | Qué pasa después de entregar: mantenibilidad, soporte, SLA, retiro de modelos y costo recurrente de la IA. | 1 |
+| [Contexto y aislamiento por cliente](temas/contexto-y-aislamiento-por-cliente/README.md) | Plan, contexto para agentes y separación entre clientes de una fábrica compartida. | 1 |
+| [Rol de FDE](temas/rol-de-fde/README.md) | Perfil, costo en Argentina, herramientas y capacidad del FDE. | 1 |
+| [Liberación, retroceso y retiro](temas/liberacion-y-retiro/README.md) | Entrega progresiva, retroceso, respaldos, retiro de apps y entrega al cliente. | 1 |
 | [Legal y contractual](temas/legal-y-contractual/README.md) | Propiedad intelectual del código generado por IA, términos de los proveedores de modelos, garantías, datos personales y clientes regulados. No es asesoramiento legal. | 1 |
 | [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
 | [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |

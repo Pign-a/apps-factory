@@ -61,6 +61,15 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Qué se promete al retirar una app: sin fuente leída.
 - [ ] Verificar con una persona los hallazgos de seguridad de GitHub ("Comment and Control") cuyos primarios no se leyeron.
 
+## Pendientes de la ronda 8
+
+- [ ] Reclutadores: banda en dólares y en pesos de un senior full stack con perfil cliente, de un líder técnico y de un consultor de procesos; qué se paga por exclusividad e inglés; qué modalidad usan las consultoras del medio.
+- [ ] Abogado laboral y contador: modalidad de contratación de un FDE (dependencia, monotributo, contractor en dólares), riesgo de recalificación, RIFL y reforma laboral; consentimiento para grabar entrevistas.
+- [ ] Abogado: conservación contable de diez años frente a destrucción de datos al retirar una app (Ley 25.326, art. 25, y Código Civil y Comercial, art. 328).
+- [ ] Si Azure tiene un equivalente al plan guardado con control de obsolescencia; si Deployment Stacks puede aplicar un what-if guardado.
+- [ ] Qué activo reutilizable vuelve al producto de cada cliente (decisión del equipo, para no caer en la crítica del FDE-washing).
+- [ ] Guías argentinas de baja de aplicaciones y cláusulas de salida para clientes financieros (BCRA).
+
 ## Falta investigar
 
 - [x] Roles y matriz de permisos: investigado en la ronda 6. Sin evidencia sobre una lista mínima de roles ni sobre la eficacia empírica del mínimo privilegio en agentes.
@@ -69,9 +78,9 @@ Lo que ninguna búsqueda automática pudo cerrar y requiere a una persona: un na
 - [ ] Referencia de estilo de Microsoft: sin identificar.
 - [ ] Búsqueda formal de marca de "Forward Factory".
 - [ ] Rangos de costo por etapa independientes de vendors y proporción de esfuerzo en datos e integración.
-- [ ] El rol de FDE: perfil, costo de contratarlo en Argentina y herramientas que usa (sin investigar).
-- [ ] Liberación gradual y retroceso de apps en clientes medianos, y retiro de apps (sin investigar).
-- [ ] Plan y contexto: qué contexto recibe cada agente y cómo se aísla por cliente (sin ronda propia).
+- [x] El rol de FDE: investigado en la ronda 8. Falta validar la banda salarial con reclutadores.
+- [x] Liberación, retroceso y retiro de apps: investigado en la ronda 8.
+- [x] Plan, contexto y aislamiento por cliente: investigado en la ronda 8.
 - [ ] Casos de uso medibles en seguros, agro, minería, logística, manufactura y sector público argentinos.
 - [ ] Tasas de conversión de assessment a proyecto y costo de adquisición de clientes de servicios de IA.
 - [ ] Conflicto de canal y margen en servicios de IA con revendedores.

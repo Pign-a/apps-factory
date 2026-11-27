@@ -10,6 +10,7 @@ Qué es Forward Factory, cómo está pensada, qué se decidió y por qué. Todo 
 | [oferta-y-mercado.md](oferta-y-mercado.md) | Lo que encontró la investigación de mercado, en lenguaje simple: cómo encontrar casos de uso, qué ofrecer, cuánto cuesta y cómo vender en Argentina. |
 | [glosario.md](glosario.md) | Términos y siglas. |
 | [resumen-ronda-7.md](resumen-ronda-7.md) | Lo importante de la investigación del resto del proceso, en diez puntos. |
+| [resumen-ronda-8.md](resumen-ronda-8.md) | Lo importante de plan, contexto, aislamiento por cliente, FDE y liberación y retiro, en diez puntos. |
 | [pendientes.md](pendientes.md) | Lo que falta decidir o validar. |
 
 Relacionado: [../investigacion/README.md](../investigacion/README.md) (evidencia con fuentes) y [../documento/README.md](../documento/README.md) (documento interactivo).
