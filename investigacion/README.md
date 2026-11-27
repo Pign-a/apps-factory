@@ -19,6 +19,7 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 | [Competencia y ofertas](temas/competencia-y-ofertas/README.md) | Qué venden otros actores de IA y modernización de procesos, cómo cobran, qué financian los proveedores de nube y dónde hay un hueco. | 2 |
 | [Descubrimiento de casos de uso](temas/descubrimiento-de-casos-de-uso/README.md) | Cómo se encuentran, miden y priorizan los casos de uso de IA en una empresa cliente. | 1 |
 | [Economía de proyectos de IA](temas/economia-de-proyectos-ia/README.md) | Cuánto cuestan los proyectos de IA, cuándo se recuperan, cuántos fracasan y cómo cotizar sin prometer de más. | 3 |
+| [Legal y contractual](temas/legal-y-contractual/README.md) | Propiedad intelectual del código generado por IA, términos de los proveedores de modelos, garantías, datos personales y clientes regulados. No es asesoramiento legal. | 1 |
 | [Mercado Argentina](temas/mercado-argentina/README.md) | Contexto de adopción de IA, programas públicos, regulación, impuestos y macroeconomía para vender a medianas empresas argentinas. | 2 |
 | [Método de producto](temas/metodo-de-producto/README.md) | Cómo se decide qué construir: MVP, IUP, MMP, MDP, MVLP, MVE, MVB y el cuello de botella de validación. | 1 |
 | [Modelos](temas/modelos/README.md) | Qué modelos y familias conviene usar, cuotas, regiones, ciclo de vida de los modelos y cómo probarlos. | 1 |
