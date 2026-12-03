@@ -34,3 +34,10 @@ Informes de otros temas que también tocan este:
 
 - [2026-11-27 · investigacion · costos-retorno-y-cotizacion](../economia-de-proyectos-ia/fuentes/2026-11-27_investigacion_costos-retorno-y-cotizacion.md) (tema `economia-de-proyectos-ia`)
 - [2026-11-27 · investigacion · captacion-y-oferta-de-entrada](../captacion-y-go-to-market/fuentes/2026-11-27_investigacion_captacion-y-oferta-de-entrada.md) (tema `captacion-y-go-to-market`)
+
+## Ronda 12: tributario de nube e IA del exterior
+
+- [2026-12-03 · investigacion · tributario-nube-e-ia-del-exterior](fuentes/2026-12-03_investigacion_tributario-nube-e-ia-del-exterior.md) (F54).
+- IVA de 21 % autoliquidado por el responsable inscripto, neutro con ventas gravadas; la RG 4240 no lo alcanza; no hay convenio con EE. UU. ni con Irlanda (ARG-014).
+- Percepción de 30 % con tarjeta como anticipo de Ganancias; pagos sin conformidad previa del BCRA; gross-up de OpenAI y Anthropic (ARG-015).
+- Cobro en dólares y FCE (ARG-016). Supuestos: sin retención de Ganancias, Ingresos Brutos hasta 4,5 % (ARG-017).

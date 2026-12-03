@@ -14,6 +14,7 @@ Qué es Forward Factory, cómo está pensada, qué se decidió y por qué. Todo 
 | [resumen-ronda-9.md](resumen-ronda-9.md) | Lo importante de costo real, consola, evaluación de modelos, IaC y registro inmutable, en diez puntos. |
 | [resumen-ronda-10.md](resumen-ronda-10.md) | Lo importante de reglas y contexto en sesiones largas y en paralelo, y de grupos de agentes frente a paralelo. |
 | [resumen-ronda-11.md](resumen-ronda-11.md) | Lo importante de integraciones, regiones, español, adopción, economía de la firma y Agent Factory. |
+| [resumen-ronda-12.md](resumen-ronda-12.md) | Lo importante de fuentes primarias: ARCA y ERP, cifras originales, programas de Microsoft, contratar un FDE, propiedad intelectual y datos, e impuestos de nube e IA. |
 | [pendientes.md](pendientes.md) | Lo que falta decidir o validar. |
 
 Relacionado: [../investigacion/README.md](../investigacion/README.md) (evidencia con fuentes) y [../documento/README.md](../documento/README.md) (documento interactivo).

@@ -49,3 +49,10 @@ Informes de otros temas que también tocan este:
 - **Decisión provisional:** MCP como interfaz de herramientas detrás de la puerta única; A2A no se adopta hoy (nuestros agentes se coordinan por una columna determinista) y se reabre si un cliente lo pide. Evaluar el Toolbox de Foundry para el adaptador (MSF-015).
 - El repositorio de Mozilla se descarta como componente (MSF-014).
 - Nombre: "Agent Factory" es el nombre de la serie de Microsoft y del repo de Mozilla. No hay conflicto directo con Forward Factory, pero conviene no usar "agent factory" ni "fábrica de agentes" como descriptor: usar "fábrica de apps".
+
+## Ronda 12: programas de proveedores y estado de productos
+
+- [2026-12-03 · verificacion · programas-de-proveedores-y-estado-de-productos](fuentes/2026-12-03_verificacion_programas-de-proveedores-y-estado-de-productos.md) (F51).
+- Guía oficial FY26: de USD 2.000 (postventa XXS) a USD 25.000 (preventa grande, Mercado A). Argentina probablemente en Mercado B a 80 % (supuesto). Ruta pyme FY27: hasta USD 12.000 (apps de IA) y USD 21.000 (plataforma agéntica), vía briefing de Crayon (MSF-016).
+- Requiere designación o especialización, proyectos nuevos y sin subcontratación; no se combina con ECIF.
+- Toolbox GA, Agent Framework Python 1.0, Entra Agent ID GA, Bicep sin plan guardado; membresía gratuita y primer paquete de USD 350 (MSF-017). AWS y Google sin montos (MSF-018).

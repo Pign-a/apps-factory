@@ -30,3 +30,10 @@ P: al decidir. Los términos de los proveedores cambian y las normas argentinas 
 ## Fuentes
 
 - [2026-11-27 · investigacion · propiedad-intelectual-y-contratos](fuentes/2026-11-27_investigacion_propiedad-intelectual-y-contratos.md) (F24, ronda 6-brechas). Temas relacionados: `mercado-argentina`, `plataforma-microsoft`.
+
+## Ronda 12: lectura de normas y términos
+
+- [2026-12-03 · investigacion · propiedad-intelectual-datos-y-contratos](fuentes/2026-12-03_investigacion_propiedad-intelectual-datos-y-contratos.md) (F53).
+- Código generado: sin autor si no hay aporte humano; cesiones escritas e inscribibles; no prometer exclusividad (LEG-006).
+- Datos a un modelo en EE. UU. = transferencia internacional; hacen falta cláusulas modelo, consentimiento o región adecuada (LEG-007).
+- Términos de modelos, supresión y retiro, clientes regulados, firma digital y BUSL (LEG-008 a LEG-010). Siete supuestos asumidos (LEG-011).

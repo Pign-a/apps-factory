@@ -70,10 +70,25 @@ Regla: las cifras de Gartner, McKinsey, S&P, APQC, RGP y Hinge se leyeron en med
 | Inflación y tipo de cambio | Confirmados: INDEC 2,2 % mensual, 33,1 % interanual, 26,3 % acumulada ene-oct. El mayorista de ~1.545 es del 12-nov. El 13-nov fue $1.543,50. |
 | Impuestos a nube e IA para empresas | Parcial. Ver lista de confirmaciones con contador en [la lista de impuestos](../temas/mercado-argentina/fuentes/2026-11-27_verificacion_argentina-e-impuestos.md) o [la cola de investigación](cola-de-investigacion.md). |
 
+## Ronda 12 (2026-12-03)
+
+| Cifra o dato citado | Corrección |
+|---|---|
+| MIT: 5 % de las herramientas a medida llega a producción | Es una cascada de herramientas empresariales a medida o de proveedor; los chatbots genéricos llegan a ~40 %. Ver ECO-030. |
+| McKinsey: 40 % de escala de agentes | Solo empresas de más de USD 1.000 M. La cifra de 23 % no se halló en la fuente. Ver ECO-031. |
+| Gartner: 22 % escaló IA | Definición compuesta (varias unidades o enfoque AI-first). |
+| BID: 80 / 23 / 6 | Sigue no verificable: no usar. |
+| PwC Argentina: 62 % y 61 % | Solo vía medios; la muestra argentina no está informada. |
+| Incentivos de Microsoft: USD 2.000 a 25.000 | Confirmado en la guía oficial FY26 (ver MSF-016); en Argentina probablemente a 80 % (Mercado B, supuesto). |
+| Sysarmy: ARS 3.500.000 es la mediana del senior | Es el senior que no cobra nada dolarizado; la mediana del senior es ARS 4.100.000. Ver FDE-008. |
+| Guía de IA de la AAIP: septiembre | Junio de 2024. |
+| Ley 11.723: texto en argentina.gob.ar/…/texto | Esa URL devuelve el texto original de 1933 ("treinta años"); el vigente está en /actualizacion (vida del autor más 70 años). |
+| Impuestos a nube e IA | Leídos: IVA autoliquidado de 21 % para un responsable inscripto, percepción de 30 % como anticipo de Ganancias (tarjeta). Ver ARG-014 a ARG-017. |
+
 ## Cifras que se pueden citar a un cliente
 
 Con atribución y fecha: BCG, Deloitte, IBM, KPMG, S&P (con la fecha corregida), Brynjolfsson (~15 %), METR de jul-2025, Epoch (13× por año), Flyvbjerg, Fivetran ("casi la mitad"), HFS (con las correcciones), TD SYNNEX, Kit 4.0, INDEC.
 
-Solo como "según X, vía medio": Gartner, McKinsey, APQC, RGP, Hinge.
+Solo como "según X, vía medio": Gartner (salvo el 22 % en reproducción), McKinsey, APQC, RGP, Hinge. MIT se cita con la definición de éxito y la advertencia, desde la reproducción leída.
 
 Las cifras de la sección "no usar" de cada fila no se citan.

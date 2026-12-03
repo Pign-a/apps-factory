@@ -30,3 +30,10 @@ D: al citar salarios (inflación del 33 % interanual).
 ## Fuentes
 
 - [2026-11-27 · investigacion · fde-perfil-costo-y-capacidad](fuentes/2026-11-27_investigacion_fde-perfil-costo-y-capacidad.md) (F34, ronda 8). Temas relacionados: `competencia-y-ofertas`, `descubrimiento-de-casos-de-uso`.
+
+## Ronda 12: contratación y costo en Argentina
+
+- [2026-12-03 · investigacion · contratacion-laboral-del-fde-y-salarios](fuentes/2026-12-03_investigacion_contratacion-laboral-del-fde-y-salarios.md) (F52).
+- Costo por FDE en dic-2026: USD 4.276 (bajo), 5.620 (base), 7.476 (alto), 9.672 (estrés), más USD 500 a 1.000 de equipo; ×1,36 en caja y ×1,43 con provisión de indemnización (FDE-008).
+- Ley 27.802 y RIFL leídos; un FDE exclusivo facturando con honorario fijo es riesgo alto de recalificación; un senior registrado no entra en RIFL (FDE-009).
+- Cinco supuestos asumidos (FDE-010). No se pudieron leer las tablas de Michael Page, Hays ni Randstad.

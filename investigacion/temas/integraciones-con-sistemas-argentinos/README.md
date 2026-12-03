@@ -29,3 +29,10 @@ P: al decidir. ARCA cambió su manual seis veces en 2026.
 ## Fuentes
 
 - [2026-11-27 · investigacion · arca-erp-bancos-y-mensajeria](fuentes/2026-11-27_investigacion_arca-erp-bancos-y-mensajeria.md) (F48, ronda 11). Temas relacionados: `mercado-argentina`, `captacion-y-go-to-market`, `legal-y-contractual`.
+
+## Ronda 12: ARCA y APIs de ERP, leídas
+
+- [2026-12-03 · verificacion · arca-y-apis-de-erp-cierre](fuentes/2026-12-03_verificacion_arca-y-apis-de-erp-cierre.md) (F49).
+- Manual WSFEv1 v4.8 del 2026-12-01 (siete revisiones en 2026). CondicionIVAReceptorId es obligatorio por la RG 5616; la fecha de rechazo del 2026-12-01 solo está en prensa (INT-007).
+- Tango tiene API REST oficial, ligada a licencia y versión; Bejerman la ofrece como adicional; SAP Service Layer sin tasa publicada y con Indirect Access asumido (INT-008).
+- Certificados de producción: el plazo se define al emitirlos; el código debe alertar el vencimiento. Se mide con un certificado emitido (INT-009).

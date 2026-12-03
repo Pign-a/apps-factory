@@ -42,3 +42,10 @@ Informes de otros temas que también tocan este:
 - [2026-11-27 · investigacion · costo-real-de-construir-con-agentes](fuentes/2026-11-27_investigacion_costo-real-de-construir-con-agentes.md) (F39).
 - El costo de generación va de unos dólares a unas decenas por tarea o app MVP y hasta USD 122 con equipos de agentes (COS-009). Lo impulsan los tokens de entrada, no los de salida (COS-003). No hay rango defendible del costo total por entrega con revisión y despliegue (COS-010).
 - La fábrica debe medir por su cuenta tokens por tipo, intentos descartados, minutos de revisión, tasa de aceptación sin cambios y varianza entre corridas.
+
+## Ronda 12: fuentes originales
+
+- [2026-12-03 · verificacion · fuentes-originales-mit-gartner-mckinsey-bid-pwc](fuentes/2026-12-03_verificacion_fuentes-originales-mit-gartner-mckinsey-bid-pwc.md) (F50).
+- MIT leído en reproducción: el 5 % es una cascada de herramientas empresariales; los chatbots genéricos llegan a ~40 % (ECO-030).
+- McKinsey: el 40 % de escala de agentes es solo de empresas de más de USD 1.000 M; Gartner 22 % con definición compuesta; Humlum y Vestergaard citables desde el original (ECO-031).
+- BID 80 / 23 / 6 sigue no verificable: no usar. PwC Argentina solo vía medios (ECO-032).
