@@ -45,5 +45,5 @@ Cada uno con su riesgo si es falso. Se registran en el registro de hallazgos con
 
 ## D. Documentación pendiente
 
-- [ ] Actualizar el documento interactivo con las rondas 8 a 12 (el documento publicado llega hasta la ronda 7).
+- [x] Documento interactivo actualizado con las rondas 8 a 12 (versión 10 del artifact, 2026-12-03).
 - [ ] Referencia de estilo de Microsoft: sin identificar.

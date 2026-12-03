@@ -685,7 +685,7 @@ body.gated{padding-bottom:20px}
       <section class="vh" id="n-inicio">
         <p class="lab">Vista de negocio</p>
         <h2 class="t">Qué se promete, cómo funciona y qué hay que decidir.</h2>
-        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-casos">Casos de uso</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-riesgos">Riesgos</a><a href="#n-contencion">Contención</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-oferta">Oferta</a><a href="#n-decidir">Decisiones</a></nav>
+        <nav class="idx" aria-label="En esta vista"><a href="#n-promesa">Promesa</a><a href="#n-proceso">Cómo trabaja</a><a href="#n-casos">Casos de uso</a><a href="#n-roles">Quién interviene</a><a href="#n-costo">Costo</a><a href="#n-equipo">Equipo</a><a href="#n-riesgos">Riesgos</a><a href="#n-contencion">Contención</a><a href="#n-legal">Contratos y datos</a><a href="#n-cliente">Entrega al cliente</a><a href="#n-oferta">Oferta</a><a href="#n-decidir">Decisiones</a></nav>
       </section>
 
       <section class="sec" id="n-promesa">
@@ -783,6 +783,27 @@ body.gated{padding-bottom:20px}
         </div>
       </section>
 
+      <section class="sec" id="n-equipo">
+        <p class="lab">Equipo</p>
+        <h2 class="t">Cuánto cuesta un FDE en Argentina.</h2>
+        <p class="lead">Mano de obra por mes, a diciembre de 2026. Cálculo propio sobre datos de Sysarmy y las normas vigentes.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:46%">Escenario</th><th style="width:27%">Por FDE</th><th>Equipo de 3</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Escenario">Bajo: developer senior, con régimen de incentivo</td><td data-l="Por FDE" class="m">USD 4.276</td><td data-l="Equipo de 3" class="m">USD 12.828</td></tr>
+            <tr><td data-l="Escenario">Base: líder técnico senior</td><td data-l="Por FDE" class="m">USD 5.620</td><td data-l="Equipo de 3" class="m">USD 16.860</td></tr>
+            <tr><td data-l="Escenario">Alto: líder técnico que cobra en dólares</td><td data-l="Por FDE" class="m">USD 7.476</td><td data-l="Equipo de 3" class="m">USD 22.428</td></tr>
+            <tr><td data-l="Escenario">Estrés: el mismo, percentil 75</td><td data-l="Por FDE" class="m">USD 9.672</td><td data-l="Equipo de 3" class="m">USD 29.016</td></tr>
+          </tbody></table></div>
+        <div class="kp k3" style="--n:3;margin-top:40px">
+          <div><b>×1,43</b><span>Sobre el bruto, con provisión de indemnización</span></div>
+          <div><b>0,5 a 1 <small>mil USD</small></b><span>Equipo y licencias por FDE por mes</span></div>
+          <div><b>16,5 <small>mil USD</small></b><span>Salida de un FDE a los 2 años, una vez</span></div>
+        </div>
+        <p class="cap">Se contrata en relación de dependencia: un FDE exclusivo que factura con honorario fijo corre riesgo de ser reclasificado como empleado. Lectura propia de las normas, no asesoramiento. Supuestos: ART de 1,5 % e inflación de noviembre y diciembre.</p>
+        <span class="nota">la nómina se encarece en dólares si el peso se aprecia <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
       <section class="sec" id="n-riesgos">
         <p class="lab">Riesgos</p>
         <h2 class="t">Qué puede salir mal y qué lo frena.</h2>
@@ -795,6 +816,8 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Riesgo">Que el costo se dispare</td><td data-l="Cómo se controla">Tope duro por entrega y por etapa, con corte automático.</td><td data-l="Evidencia" class="ev2">El costo varía hasta 30 veces entre corridas de la misma tarea. Preprint, abr 2026.</td></tr>
             <tr><td data-l="Riesgo">Que se entregue algo que no sirve</td><td data-l="Cómo se controla">Hipótesis y métrica antes de construir. Aceptación del cliente. Promoción solo con uso real.</td><td data-l="Evidencia" class="ev2">Menos de un tercio de las ideas mejora la métrica objetivo. Bing y Microsoft, fuente primaria.</td></tr>
             <tr><td data-l="Riesgo">Depender de un solo proveedor de IA</td><td data-l="Cómo se controla">Varias familias de modelos, con evaluación propia e inventario con fecha de retiro.</td><td data-l="Evidencia" class="ev2">81 % de las grandes empresas usa tres o más familias. a16z, ene 2026, muestra no aleatoria.</td></tr>
+            <tr><td data-l="Riesgo">Que un agente olvide las reglas del proyecto</td><td data-l="Cómo se controla">Las reglas viven fuera del texto que se resume y se releen de disco tras cada compactación.</td><td data-l="Evidencia" class="ev2">Hipótesis con respaldo de preprints. Se mide en la fábrica.</td></tr>
+            <tr><td data-l="Riesgo">Que datos personales lleguen a un modelo sin base legal</td><td data-l="Cómo se controla">Cláusulas modelo, consentimiento o región adecuada. Datos personales fuera del registro.</td><td data-l="Evidencia" class="ev2">Ley 25.326 y normas de la AAIP, leídas. Lectura propia.</td></tr>
           </tbody></table></div>
         <span class="nota">cada riesgo tiene un caso real detrás <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
@@ -821,6 +844,24 @@ body.gated{padding-bottom:20px}
         <span class="nota">lo que escribe el agente no es confiable <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
+      <section class="sec" id="n-legal">
+        <p class="lab">Contratos y datos</p>
+        <h2 class="t">Qué hacemos con el código, los datos y los impuestos.</h2>
+        <p class="lead">Lectura de las normas y términos completos, sin consultar a terceros.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:22%">Tema</th><th style="width:48%">Qué hacemos</th><th>Respaldo</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Tema">Código generado</td><td data-l="Qué hacemos" class="m">Cesión escrita de cada autor, inscribible. No se promete exclusividad sobre lo que escribe el agente sin aporte humano.</td><td data-l="Respaldo" class="ev2">Ley 11.723, lectura propia</td></tr>
+            <tr><td data-l="Tema">Datos a un modelo</td><td data-l="Qué hacemos" class="m">Cláusulas modelo, consentimiento o región adecuada. Cuenta y claves propias por cliente.</td><td data-l="Respaldo" class="ev2">Ley 25.326 y Res. AAIP 198/2023</td></tr>
+            <tr><td data-l="Tema">Retiro de la app</td><td data-l="Qué hacemos" class="m">Se destruyen nuestras copias. Lo que tiene plazo legal se exporta al cliente. El registro no guarda datos personales.</td><td data-l="Respaldo" class="ev2">Ley 25.326, arts. 16 y 25</td></tr>
+            <tr><td data-l="Tema">Proveedores de modelos</td><td data-l="Qué hacemos" class="m">La titularidad del resultado es del cliente y no se entrena con sus datos. La indemnidad excluye lo modificado y no llega al cliente del cliente.</td><td data-l="Respaldo" class="ev2">Términos de Anthropic, OpenAI y Google</td></tr>
+            <tr><td data-l="Tema">Cliente regulado</td><td data-l="Qué hacemos" class="m">Aviso de 60 días al BCRA, y otro al cambiar de modelo, región o subcontratista.</td><td data-l="Respaldo" class="ev2">BCRA, sección 10</td></tr>
+            <tr><td data-l="Tema">Nube e IA del exterior</td><td data-l="Qué hacemos" class="m">IVA de 21 % autoliquidado, percepción de 30 % como anticipo de Ganancias, pago sin conformidad previa del BCRA.</td><td data-l="Respaldo" class="ev2">Ley de IVA, RG 5617, BCRA</td></tr>
+          </tbody></table></div>
+        <p class="cap">No es asesoramiento legal. Ganancias, Ingresos Brutos y la indemnidad de Microsoft quedan como supuesto con su riesgo anotado.</p>
+        <span class="nota">cada supuesto lleva su riesgo si es falso <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
       <section class="sec" id="n-cliente">
         <p class="lab">Entrega al cliente</p>
         <h2 class="t">Tres formas de entregar, según cuánto control quiera el cliente.</h2>
@@ -845,14 +886,14 @@ body.gated{padding-bottom:20px}
           <div class="it k-p"><i></i><span class="n">03</span><h3>Expansión</h3><p>Producción y procesos vecinos.</p><div class="dc"><b>Cobro</b>Mixto</div></div>
         </div>
         <div class="kp k3" style="--n:3;margin-top:44px;row-gap:32px">
-          <div><b>5 a 10 <small>mil USD</small></b><span>Precio propuesto, sin validar</span></div>
+          <div><b>5 a 10 <small>mil USD</small></b><span>Precio propuesto, supuesto</span></div>
           <div><b><span class="cv" data-to="82">82</span> <small>%</small></b><span>Prefiere precios híbridos</span></div>
           <div><b><span class="cv" data-to="50">50</span> <small>%</small></b><span>Cofinancia Kit 4.0, solo para el piloto</span></div>
-          <div><b>2.000+ <small>USD</small></b><span>Incentivo de Microsoft, sin confirmar</span></div>
+          <div><b>2 a 25 <small>mil USD</small></b><span>Incentivo de Microsoft FY26. En Argentina, ~80 %</span></div>
           <div><b><span class="cv" data-to="0">0</span></b><span>Datos publicados de comisiones de canal</span></div>
-          <div><b><span class="cv" data-to="2">2</span></b><span>Consultas pendientes: contador y abogado</span></div>
+          <div><b>5.620 <small>USD</small></b><span>Costo mensual de un FDE, caso base</span></div>
         </div>
-        <p class="cap">Propuesta. Ningún precio está validado en Argentina.</p>
+        <p class="cap">Propuesta. Ningún precio se validó con terceros: son supuestos que se miden en las primeras pruebas propias. El incentivo exige especialización y proyectos nuevos: no contar con él el primer año.</p>
         <span class="nota">no prometer cifras globales: un caso medido <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
@@ -865,7 +906,7 @@ body.gated{padding-bottom:20px}
           <tbody>
             <tr><td class="num">01</td><td data-l="Decisión">Cómo llega la app a cada tipo de cliente</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Alojada, gestionada en su nube u operada por el cliente.</td></tr>
             <tr><td class="num">02</td><td data-l="Decisión">Dónde vive la telemetría</td><td data-l="Qué se necesita" class="m">Decidir</td><td data-l="Detalle" class="m">Recomendación provisional: Langfuse autoalojado más almacenamiento inmutable. Foundry queda como alternativa para clientes Azure.</td></tr>
-            <tr><td class="num">03</td><td data-l="Decisión">Licencias y cuota</td><td data-l="Qué se necesita" class="m">Consultar a Microsoft</td><td data-l="Detalle" class="m">Cómo cuentan los agentes en las licencias, qué cuota se puede obtener y qué incentivos de Microsoft aplican en Argentina.</td></tr>
+            <tr><td class="num">03</td><td data-l="Decisión">Licencias y cuota</td><td data-l="Qué se necesita" class="m">Medir</td><td data-l="Detalle" class="m">Claude en Foundry tiene 40 solicitudes por minuto con pago por uso: pedir aumento desde el principio. Licencias de agentes: se mide con el primer despliegue.</td></tr>
             <tr><td class="num">04</td><td data-l="Decisión">Niveles de riesgo</td><td data-l="Qué se necesita" class="m">Confirmar</td><td data-l="Detalle" class="m">Bajo, medio y alto, y qué exige una persona en cada uno.</td></tr>
             <tr><td class="num">05</td><td data-l="Decisión">Primer piloto</td><td data-l="Qué se necesita" class="m">Elegir</td><td data-l="Detalle" class="m">Una app, un cliente y una métrica de éxito.</td></tr>
           </tbody></table></div>
@@ -878,7 +919,7 @@ body.gated{padding-bottom:20px}
       <section class="vh" id="t-inicio">
         <p class="lab">Vista técnica</p>
         <h2 class="t">Arquitectura, permisos, controles y despliegue.</h2>
-        <nav class="idx" aria-label="En esta vista"><a href="#t-arquitectura">Arquitectura</a><a href="#t-proceso">Proceso</a><a href="#t-permisos">Permisos</a><a href="#t-controles">Controles</a><a href="#t-contencion">Contención</a><a href="#t-despliegue">Despliegue</a><a href="#t-modelos">Modelos</a><a href="#t-motores">Motores</a><a href="#t-observabilidad">Observabilidad</a><a href="#t-evidencia">Evidencia</a><a href="#t-abierto">Abierto</a></nav>
+        <nav class="idx" aria-label="En esta vista"><a href="#t-arquitectura">Arquitectura</a><a href="#t-proceso">Proceso</a><a href="#t-permisos">Permisos</a><a href="#t-controles">Controles</a><a href="#t-contencion">Contención</a><a href="#t-contexto">Reglas y contexto</a><a href="#t-despliegue">Despliegue</a><a href="#t-modelos">Modelos</a><a href="#t-motores">Motores</a><a href="#t-integraciones">Integraciones</a><a href="#t-observabilidad">Observabilidad</a><a href="#t-evidencia">Evidencia</a><a href="#t-abierto">Abierto</a></nav>
       </section>
 
       <section class="sec" id="t-arquitectura">
@@ -953,6 +994,23 @@ body.gated{padding-bottom:20px}
         <span class="nota">medirlo desde el primer cliente <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
 
+      <section class="sec" id="t-contexto">
+        <p class="lab">Reglas y contexto</p>
+        <h2 class="t">Cómo no se pierden las reglas, solas o en paralelo.</h2>
+        <p class="lead">Las reglas críticas no dependen de lo que el agente recuerde.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:24%">Caso</th><th style="width:46%">Regla</th><th>Respaldo</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Caso">Sesiones largas</td><td data-l="Regla" class="m">Registro de reglas fijado y releído de disco tras cada compactación o reanudación.</td><td data-l="Respaldo" class="ev2">Hipótesis con preprints</td></tr>
+            <tr><td data-l="Caso">Varios agentes</td><td data-l="Regla" class="m">Especificación por tarea, configuración gestionada, puerta única con reglas deterministas y un auditor independiente.</td><td data-l="Respaldo" class="ev2">Diseño provisional</td></tr>
+            <tr><td data-l="Caso">Agente único</td><td data-l="Regla" class="m">Es la opción por defecto.</td><td data-l="Respaldo" class="ev2">Sin comparación por costo por cambio aceptado</td></tr>
+            <tr><td data-l="Caso">Paralelo independiente</td><td data-l="Regla" class="m">Solo con selector automático y tope de 5 a 10 corridas.</td><td data-l="Respaldo" class="ev2">Sin comparación por costo por cambio aceptado</td></tr>
+            <tr><td data-l="Caso">Grupo con orquestador</td><td data-l="Regla" class="m">Solo para tareas descomponibles. Cuesta de 1,8 a 5,1 veces más.</td><td data-l="Respaldo" class="ev2">Medido por Vals</td></tr>
+            <tr><td data-l="Caso">Herramientas</td><td data-l="Regla" class="m">MCP detrás de la puerta única. A2A no por ahora.</td><td data-l="Respaldo" class="ev2">Decisión provisional</td></tr>
+          </tbody></table></div>
+        <p class="cap">Lo medido es poco. En la fábrica se mide la tasa de violación de cada regla antes y después de compactar.</p>
+      </section>
+
       <section class="sec" id="t-despliegue">
         <p class="lab">Despliegue</p>
         <h2 class="t">Infraestructura como código en el tenant del cliente.</h2>
@@ -976,7 +1034,7 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Modelo">App multi-tenant federada</td><td data-l="Privilegio y límites" class="m">Roles que otorga el cliente. Credencial federada sin secretos, máximo 20 por app. Un error se detecta recién al canjear el token.</td><td data-l="Auditoría" class="m">Inicios de sesión y cambios en el directorio del cliente</td><td data-l="Nubes" class="m">Azure. AWS y GCP por federación</td></tr>
             <tr><td data-l="Modelo">El cliente ejecuta el pipeline</td><td data-l="Privilegio y límites" class="m">Mínimo privilegio nuestro. Mayor fricción.</td><td data-l="Auditoría" class="m">Máxima visibilidad para el cliente</td><td data-l="Nubes" class="m">Cualquiera</td></tr>
           </tbody></table></div>
-        <p class="cap">AWS: rol entre cuentas con un identificador externo único por cliente. GCP: federación con suplantación y registros de acceso a datos activados.</p>
+        <p class="cap">Herramienta por defecto: OpenTofu, con plan guardado. Azure Bicep no documenta uno equivalente. AWS: rol entre cuentas con un identificador externo único por cliente. GCP: federación con suplantación y registros de acceso a datos activados.</p>
         <div class="inc"><strong>Feb 2026</strong><p>Un agente reemplazó el estado de Terraform por uno viejo y luego ejecutó un destroy. Se perdieron la base y los snapshots, recuperados en unas 24 horas. Por eso el estado es un activo crítico y el apply lo aprueba una persona.</p></div>
         <span class="nota">el IaC generado es no confiable <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
       </section>
@@ -988,8 +1046,9 @@ body.gated{padding-bottom:20px}
         <div class="tw"><table class="t stack">
           <thead><tr><th style="width:16%">Tema</th><th style="width:48%">Dato</th><th>Qué implica</th></tr></thead>
           <tbody>
-            <tr><td data-l="Tema">Cuota</td><td data-l="Dato" class="m">Por suscripción desde el 7 de mayo de 2026. El despliegue global es un pool entre regiones. No hay zona de datos de LATAM.</td><td data-l="Qué implica" class="m">Elegir región no consigue más cuota.</td></tr>
+            <tr><td data-l="Tema">Cuota</td><td data-l="Dato" class="m">Por suscripción desde el 7 de mayo de 2026. El despliegue global es un pool entre regiones. No hay zona de datos de LATAM.</td><td data-l="Qué implica" class="m">Elegir región no consigue más cuota. Claude con pago por uso en Foundry: 40 solicitudes por minuto.</td></tr>
             <tr><td data-l="Tema">Disponibilidad</td><td data-l="Dato" class="m">Claude no está en Brazil South; sí en East US 2 y otras de EE.UU. Los modelos nuevos de otras familias sí están en Brazil South, en modo global.</td><td data-l="Qué implica" class="m">Región base propuesta: East US 2, de catálogo más amplio.</td></tr>
+            <tr><td data-l="Tema">Residencia</td><td data-l="Dato" class="m">Ningún proveedor frontier ofrece residencia de datos en Latinoamérica. En Azure, Claude corre solo en EE. UU. y Suecia.</td><td data-l="Qué implica" class="m">No se promete que los datos queden en Argentina.</td></tr>
             <tr><td data-l="Tema">Ciclo de vida</td><td data-l="Dato" class="m">De 12 a 18 meses, con aviso mínimo de 60 días y sin prórrogas.</td><td data-l="Qué implica" class="m">Inventario propio, sin actualización automática en los modelos evaluados.</td></tr>
             <tr><td data-l="Tema">Puerta</td><td data-l="Dato" class="m">La API unificada de API Management traduce solo dos formatos. LiteLLM sufrió compromisos de cadena de suministro en marzo y octubre de 2026.</td><td data-l="Qué implica" class="m">Puerta administrada o con versiones y hashes fijados. Esquemas de herramientas por modelo.</td></tr>
             <tr><td data-l="Tema">Modelos abiertos</td><td data-l="Dato" class="m">Brecha de unos 6 puntos con los cerrados en un índice independiente (abr 2026). El mismo modelo rinde distinto según el proveedor que lo sirve.</td><td data-l="Qué implica" class="m">Evaluar modelo y proveedor como un conjunto.</td></tr>
@@ -1021,10 +1080,28 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Pieza">Credenciales de nube</td><td data-l="GitHub" class="m">Nunca</td><td data-l="Foundry o propio" class="m">Sí</td></tr>
             <tr><td data-l="Pieza">Tokens y costo por llamada</td><td data-l="GitHub" class="m">No documentados</td><td data-l="Foundry o propio" class="m">Sí, con nuestra puerta</td></tr>
             <tr><td data-l="Pieza">Orquestación por API</td><td data-l="GitHub" class="m">Preview, sin tokens de aplicación</td><td data-l="Foundry o propio" class="m">Libre</td></tr>
+            <tr><td data-l="Pieza">Cuenta técnica de orquestación</td><td data-l="GitHub" class="m">Consume un asiento (USD 19 o 39 por mes)</td><td data-l="Foundry o propio" class="m">No aplica</td></tr>
             <tr><td data-l="Pieza">Región</td><td data-l="GitHub" class="m">EE. UU. y UE</td><td data-l="Foundry o propio" class="m">Incluye Brazil South</td></tr>
           </tbody></table></div>
-        <p class="cap">Un orquestador propio con un adaptador por motor y un mismo registro de auditoría. Cambia si GitHub acepta tokens de aplicación.</p>
+        <p class="cap">Un orquestador propio con un adaptador por motor y un mismo registro de auditoría. Cambia si GitHub acepta tokens de aplicación. El Toolbox de Foundry (MCP gestionado) ya está disponible y se evalúa para el adaptador.</p>
         <span class="nota">provisional, sujeta a revalidación <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 10 C 12 2, 20 18, 31 9 M25 4 L31 9 L24 14"/></svg></span>
+      </section>
+
+      <section class="sec" id="t-integraciones">
+        <p class="lab">Integraciones</p>
+        <h2 class="t">ARCA, ERP y bancos.</h2>
+        <p class="lead">Nadie publica precio de API. Lo que cuesta se confirma en el diagnóstico.</p>
+        <div class="tw"><table class="t stack">
+          <thead><tr><th style="width:22%">Sistema</th><th style="width:44%">Qué hay</th><th>Cómo se integra</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Sistema">ARCA</td><td data-l="Qué hay" class="m">Facturación por web service. Manual v4.8 del 2026-12-01. La condición de IVA del receptor es obligatoria (RG 5616).</td><td data-l="Cómo se integra" class="m">Directo, con certificado y delegación. No se guardan claves fiscales.</td></tr>
+            <tr><td data-l="Sistema">Tango</td><td data-l="Qué hay" class="m">API REST oficial, ligada a licencia y versión.</td><td data-l="Cómo se integra" class="m">Lotes de 25 órdenes y manejo de límites.</td></tr>
+            <tr><td data-l="Sistema">SAP Business One</td><td data-l="Qué hay" class="m">Service Layer documentado, sin tasa oficial. Se asume licencia de acceso indirecto.</td><td data-l="Cómo se integra" class="m">Hasta 10 operaciones por transacción.</td></tr>
+            <tr><td data-l="Sistema">Business Central</td><td data-l="Qué hay" class="m">API REST con 6.000 solicitudes cada 5 minutos por usuario.</td><td data-l="Cómo se integra" class="m">Usuarios de aplicación repartidos.</td></tr>
+            <tr><td data-l="Sistema">Softland y Bejerman</td><td data-l="Qué hay" class="m">Módulos adicionales, sin precio ni especificación pública.</td><td data-l="Cómo se integra" class="m">Se confirma en el diagnóstico.</td></tr>
+            <tr><td data-l="Sistema">Bancos y pagos</td><td data-l="Qué hay" class="m">Sin API pública de extractos para medianas. Open Finance sin API utilizable.</td><td data-l="Cómo se integra" class="m">Mercado Pago ofrece conciliación por API.</td></tr>
+          </tbody></table></div>
+        <p class="cap">El certificado de producción vence en un plazo que se fija al emitirlo: el código alerta antes.</p>
       </section>
 
       <section class="sec" id="t-observabilidad">
@@ -1041,7 +1118,7 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Pregunta">¿Por qué no hizo otra cosa?</td><td data-l="Qué se registra" class="m">No estaba permitido, no estaba disponible, no lo eligió o el flujo no llegó.</td></tr>
             <tr><td data-l="Pregunta">¿Qué vio el agente?</td><td data-l="Qué se registra" class="m">El contexto exacto de cada decisión, con el contenido sensible por referencia.</td></tr>
           </tbody></table></div>
-        <p class="cap">OpenTelemetry GenAI está en estado de desarrollo: se usa detrás de una capa propia de atributos. El razonamiento interno de un modelo no se puede auditar por completo.</p>
+        <p class="cap">OpenTelemetry GenAI está en estado de desarrollo: se usa detrás de una capa propia de atributos. El razonamiento interno de un modelo no se puede auditar por completo. Telemetría: Langfuse autoalojado, con Opik de reemplazo. Registro inmutable: cuenta separada, retención bloqueada, resumen firmado cada hora con sello de tiempo y copia a un tercero; los datos personales quedan fuera.</p>
         <div class="con" style="margin-top:36px">
           <div class="con-top"><div><h3>Actividad de la fábrica</h3><p id="csub">23 oct – hoy · concepto</p></div><div class="seg" role="group" aria-label="Rango de fechas"><button type="button" data-r="7" aria-pressed="false">7 días</button><button type="button" data-r="30" aria-pressed="true">30 días</button><button type="button" data-r="90" aria-pressed="false">90 días</button><button type="button" data-r="all" aria-pressed="false">Todo</button></div></div>
           <div class="kpis" id="kpis"></div>
@@ -1070,6 +1147,9 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Dato">3,2 a 3,9 veces más vulnerabilidades por artefacto en IaC generado</td><td data-l="Fuente" class="m">Preprint, ago 2026. Casi todo Terraform y AWS</td><td data-l="Calidad" class="m"><span class="dotq q-w"></span>Preprint</td><td data-l="Qué cambia" class="m">El IaC se trata como no confiable</td></tr>
             <tr><td data-l="Dato">30 veces de variación de costo entre corridas de la misma tarea</td><td data-l="Fuente" class="m">Preprint, abr 2026, modelos de 2025</td><td data-l="Calidad" class="m"><span class="dotq q-w"></span>Preprint</td><td data-l="Qué cambia" class="m">Tope por corrida y costo con distribución</td></tr>
             <tr><td data-l="Dato">Hasta 54,6 % de éxito de un atacante adaptativo en tareas de código, por el modelo de respaldo</td><td data-l="Fuente" class="m">Ficha del modelo, 2026</td><td data-l="Calidad" class="m"><span class="dotq q-m"></span>Autoinforme del vendor</td><td data-l="Qué cambia" class="m">Se prueba cada modelo del router, incluidos los de respaldo</td></tr>
+            <tr><td data-l="Dato">95 % de las organizaciones sin retorno. Solo 5 % de las herramientas empresariales, a medida o de proveedor, llega a producción</td><td data-l="Fuente" class="m">MIT NANDA, 2025. Reproducción leída</td><td data-l="Calidad" class="m"><span class="dotq q-m"></span>Secundaria</td><td data-l="Qué cambia" class="m">No se promete un resultado global</td></tr>
+            <tr><td data-l="Dato">De 1,8 a 5,1 veces más costo en un grupo de agentes que en uno solo</td><td data-l="Fuente" class="m">Vals, 2026</td><td data-l="Calidad" class="m"><span class="dotq q-m"></span>Benchmark de terceros</td><td data-l="Qué cambia" class="m">Agente único por defecto</td></tr>
+            <tr><td data-l="Dato">40 solicitudes por minuto en Claude con pago por uso en Foundry</td><td data-l="Fuente" class="m">Microsoft Learn</td><td data-l="Calidad" class="m"><span class="dotq q-s"></span>Primaria</td><td data-l="Qué cambia" class="m">Pedir aumento desde el principio</td></tr>
           </tbody></table></div>
         <details class="acc"><summary>Registro de decisiones completo, con su caducidad</summary><div class="in"><div class="tw"><table class="t stack">
           <thead><tr><th style="width:44%">Decisión</th><th style="width:16%">Tipo</th><th>Se revisa cuando</th></tr></thead>
@@ -1084,6 +1164,11 @@ body.gated{padding-bottom:20px}
             <tr><td data-l="Decisión">Router por reglas, con evaluación propia contra un modelo único</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada seis meses</td></tr>
             <tr><td data-l="Decisión">Especificaciones ligeras y pruebas como sensor</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Aparezca un ensayo controlado</td></tr>
             <tr><td data-l="Decisión">Modelos abiertos solo con evaluación propia, por modelo y proveedor</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada trimestre</td></tr>
+            <tr><td data-l="Decisión">Agente único por defecto; paralelo con selector; grupo solo para tareas descomponibles</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Cada generación de modelos</td></tr>
+            <tr><td data-l="Decisión">Reglas fuera del texto que se resume</td><td data-l="Tipo" class="m">Empírica</td><td data-l="Se revisa cuando" class="m">Se mida la tasa de violación</td></tr>
+            <tr><td data-l="Decisión">OpenTofu por defecto, con plan guardado</td><td data-l="Tipo" class="m">De producto</td><td data-l="Se revisa cuando" class="m">Al decidir</td></tr>
+            <tr><td data-l="Decisión">ARCA directo, con certificado y delegación</td><td data-l="Tipo" class="m">De producto</td><td data-l="Se revisa cuando" class="m">Cada revisión del manual</td></tr>
+            <tr><td data-l="Decisión">Cesión escrita y cláusulas modelo para los datos</td><td data-l="Tipo" class="m">De producto</td><td data-l="Se revisa cuando" class="m">Cambien las normas o los términos</td></tr>
             <tr><td data-l="Decisión">Cuota, retiros de modelos, licencias, funciones en preview</td><td data-l="Tipo" class="m">De producto</td><td data-l="Se revisa cuando" class="m">Al decidir</td></tr>
           </tbody></table></div></div></details>
       </section>
@@ -1091,21 +1176,21 @@ body.gated{padding-bottom:20px}
       <section class="sec" id="t-abierto">
         <p class="lab">Abierto</p>
         <h2 class="t">Lo que falta cerrar antes de construir.</h2>
-        <p class="lead">Seis puntos técnicos, ordenados por dependencia.</p>
+        <p class="lead">Seis puntos. Ninguno se valida con terceros: se miden en la fábrica o se asumen con su riesgo.</p>
         <div class="tw"><table class="t stack">
           <thead><tr><th style="width:44px"></th><th style="width:36%">Punto</th><th>Por qué importa</th></tr></thead>
           <tbody>
-            <tr><td class="num">01</td><td data-l="Punto">Completar la validación de roles y permisos</td><td data-l="Por qué importa" class="m">La ronda 6 confirmó los controles de credenciales y de aplicación de cambios. Los seis roles humanos no tienen respaldo ni refutación.</td></tr>
-            <tr><td class="num">02</td><td data-l="Punto">Confirmar dónde vive la telemetría</td><td data-l="Por qué importa" class="m">Recomendación provisional: Langfuse autoalojado más almacenamiento inmutable, porque ni Langfuse ni Foundry dan un registro inmutable por sí solos.</td></tr>
-            <tr><td class="num">03</td><td data-l="Punto">Definir el conjunto propio de evaluación</td><td data-l="Por qué importa" class="m">Es la defensa principal contra la caducidad de la evidencia.</td></tr>
-            <tr><td class="num">04</td><td data-l="Punto">Aclarar licencias, cuota e incentivos con Microsoft</td><td data-l="Por qué importa" class="m">Faltan montos oficiales y disponibilidad en Argentina. Agent 365 exige que el cliente ya tenga E5, o E3 más suites de seguridad.</td></tr>
-            <tr><td class="num">05</td><td data-l="Punto">Medir el costo real por entrega</td><td data-l="Por qué importa" class="m">No hay referencia pública: los datos propios serán la referencia.</td></tr>
-            <tr><td class="num">06</td><td data-l="Punto">Llevar las preguntas legales a un abogado</td><td data-l="Por qué importa" class="m">Propiedad intelectual del código generado, indemnidades de los proveedores de modelos, datos personales y clientes regulados.</td></tr>
+            <tr><td class="num">01</td><td data-l="Punto">Medir el costo real por entrega</td><td data-l="Por qué importa" class="m">No hay referencia pública del costo total: solo del costo de generación. Los datos propios serán la referencia.</td></tr>
+            <tr><td class="num">02</td><td data-l="Punto">Armar el conjunto propio de evaluación</td><td data-l="Por qué importa" class="m">Es la defensa principal contra la caducidad de la evidencia y sirve para rotar modelos.</td></tr>
+            <tr><td class="num">03</td><td data-l="Punto">Medir la violación de reglas antes y después de compactar</td><td data-l="Por qué importa" class="m">Las reglas fuera del texto resumido son una hipótesis con respaldo de preprints.</td></tr>
+            <tr><td class="num">04</td><td data-l="Punto">Probar el plan guardado de cada herramienta de IaC</td><td data-l="Por qué importa" class="m">Terraform y OpenTofu lo documentan. Falta confirmar que otras herramientas rechacen un plan viejo.</td></tr>
+            <tr><td class="num">05</td><td data-l="Punto">Confirmar en homologación el rechazo de ARCA y la vigencia del certificado</td><td data-l="Por qué importa" class="m">La fecha de rechazo solo figura en prensa y la vigencia no se publica.</td></tr>
+            <tr><td class="num">06</td><td data-l="Punto">Cerrar los supuestos legales e impositivos</td><td data-l="Por qué importa" class="m">Ganancias, Ingresos Brutos, indemnidad de Microsoft y autoría del código generado se asumen con su riesgo hasta leer la norma o el criterio.</td></tr>
           </tbody></table></div>
       </section>
     </div>
 
-    <div class="end"><span class="mono">Basado en tres rondas de validación con fuentes. Evidencia de 2026 marcada por calidad.</span><span class="mono">Noviembre 2026</span></div>
+    <div class="end"><span class="mono">Basado en doce rondas de investigación con fuentes. Evidencia de 2026 marcada por calidad.</span><span class="mono">Diciembre 2026</span></div>
   </main>
 </div>
 
@@ -1465,7 +1550,7 @@ const traces=[...document.querySelectorAll('.trace')];
 traces.forEach(t=>{const h=document.createElement('span');h.className='head';h.setAttribute('aria-hidden','true');t.appendChild(h)});
 const SEC_DESC={contexto:'La idea en una frase',idea:'Del cliente a una app auditable',partida:'Qué se vende y quién opera',lectura:'Negocio o técnica',
   'n-inicio':'Resumen de la vista','n-promesa':'Lo que sí y lo que no','n-proceso':'Cinco pasos, de la conversación a la operación','n-casos':'Siete pasos para elegir qué automatizar','n-oferta':'Entrada, piloto y expansión','n-roles':'Seis roles humanos',
-  'n-costo':'Cuánto cuesta una entrega','n-riesgos':'Qué puede salir mal','n-contencion':'Cómo contenemos a los agentes','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
+  'n-costo':'Cuánto cuesta una entrega','n-equipo':'Cuánto cuesta un FDE','n-legal':'Código, datos e impuestos','t-contexto':'Reglas que no se pierden','t-integraciones':'ARCA, ERP y bancos','n-riesgos':'Qué puede salir mal','n-contencion':'Cómo contenemos a los agentes','n-cliente':'Tres formas de entregar','n-decidir':'Cinco decisiones para avanzar',
   't-inicio':'Resumen de la vista','t-arquitectura':'Capas, puertas y evidencia','t-proceso':'Diez etapas con puerta de salida','t-permisos':'Qué puede tocar cada agente',
   't-controles':'Ocho reglas auditables','t-despliegue':'IaC en el tenant del cliente','t-modelos':'Familias, cuota y pruebas','t-contencion':'Cuatro riesgos, cuatro capas','t-motores':'GitHub frente a Foundry','t-observabilidad':'Qué se registra y cómo se consulta',
   't-evidencia':'Datos, calidad y caducidad','t-abierto':'Lo que falta cerrar'};

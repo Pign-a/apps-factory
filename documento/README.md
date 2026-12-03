@@ -1,6 +1,6 @@
 # Documento interactivo
 
-`forward-factory.html` es un archivo único y autocontenido. Se abre en el navegador. Es la versión 9 del documento publicado como artefacto en claude.ai (privado, hay que compartirlo desde el menú de compartir para que lo vea la dirección de Datco).
+`forward-factory.html` es un archivo único y autocontenido. Se abre en el navegador. Es la versión 10 del documento publicado como artefacto en claude.ai (privado, hay que compartirlo desde el menú de compartir para que lo vea la dirección de Datco).
 
 ## Qué contiene
 
@@ -33,6 +33,8 @@ Semántica: azul para persona, cian para agente, marino o blanco para puerta. Ra
 ## Rondas de investigación incorporadas
 
 La vista de negocio incluye dos secciones con la investigación de mercado de noviembre de 2026: "Encontrar el caso" (siete pasos, cifras de adopción y casos medidos por proceso) y "Oferta" (sprint, piloto y expansión, con las cifras de precio, cobro y financiamiento). La vista técnica actualiza los puntos abiertos con la ronda 6 (roles y permisos, telemetría, licencias y legal). La ronda 7 sumó la sección de contención de agentes en las dos vistas y la de motores (GitHub frente a Foundry) en la técnica. El detalle y las fuentes están en [../docs/oferta-y-mercado.md](../docs/oferta-y-mercado.md).
+
+La versión 10 incorpora las rondas 8 a 12 (2026-12-03). Vista de negocio: costo de un FDE en Argentina, y contratos, datos e impuestos, más dos filas de riesgos y las cifras de incentivos. Vista técnica: reglas y contexto, integraciones con ARCA y ERP, residencia de datos, cuenta técnica de GitHub, OpenTofu y puntos abiertos reescritos sin consultas a terceros. Las demás secciones no cambiaron. Probada con Playwright en escritorio y celular, sin errores y sin desbordes.
 
 Se mantuvo poco texto a propósito: cada sección usa pasos y cifras, y los matices viven en la documentación.
 
