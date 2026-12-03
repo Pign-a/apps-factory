@@ -30,4 +30,4 @@ La tasa de violación de cada regla crítica antes y después de compactar, con 
 
 ## Qué falta
 
-[../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md).
+[../investigacion/registro/cola-de-investigacion.md](../investigacion/registro/cola-de-investigacion.md).

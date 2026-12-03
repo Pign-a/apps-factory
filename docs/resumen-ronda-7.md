@@ -13,7 +13,7 @@ Lo importante de la investigación sobre el resto del proceso (27-nov-2026). Par
 7. **GitHub contra Foundry:** GitHub cubre bien al implementador de issue a PR. Foundry es un runtime con aislamiento, identidad y red del cliente, pero sin repositorio ni PR. La API de tareas de GitHub no acepta tokens de aplicación y su registro no documenta tokens ni costo. Recomendación provisional: implementador con GitHub, verificador distinto en Foundry o código propio, y orquestador propio con un adaptador por motor.
 8. **Mantenimiento:** hay señales de deuda en código asistido por IA (más complejidad y advertencias, peor estabilidad de entrega), pero ninguna medida en apps a medida de medianas. Los proveedores publican 5 % a 40 % anual del costo de construcción: se cotiza por alcance. Los modelos se retiran (Anthropic avisa 60 días, OpenAI 6 meses), así que cada app con IA necesita al menos una migración por año.
 9. **Mejora de procesos con o sin IA:** Power Apps (USD 20 por usuario por mes) y Power Automate (USD 15) sirven para procesos sin IA. Copilot Studio es consumo de IA y solo vale si el caso necesita un agente. No hay evidencia independiente del costo total de una app a medida frente a comprar.
-10. **El patrón repetido:** casi todo lo que sirve para vender y entregar tiene respaldo de incidentes y recomendaciones, pero no de tasas de eficacia. La fábrica tiene que medirse a sí misma desde el primer cliente.
+10. **El patrón repetido:** casi todo lo que sirve para vender y entregar tiene respaldo de incidentes y recomendaciones, pero no de tasas de eficacia. La fábrica tiene que medirse a sí misma desde las primeras pruebas propias.
 
 ## Qué se puede afirmar a un cliente
 
@@ -37,4 +37,4 @@ Ver [decisiones.md](decisiones.md): contención en capas, pruebas ocultas, espec
 
 - El rol de FDE, la liberación y el retiro de apps, y plan, contexto y aislamiento por cliente (ronda 8 en curso).
 - Preguntas para GitHub y Microsoft sobre asientos, retención y facturación en pesos.
-- Un contador, un abogado y tres a cinco conversaciones con clientes o partners.
+- Cerrar leyendo fuentes primarias lo tributario, lo legal y lo laboral, y medir el resto en la propia fábrica.

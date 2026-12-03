@@ -29,7 +29,7 @@ Lo importante de la investigación sobre costo real de construir con agentes, co
 
 ## Qué falta
 
-- Medir en los primeros clientes el costo total y el tiempo de revisión.
-- Validar con un abogado la supresión con registro inmutable y la licencia BUSL de Terraform.
+- Medir en la propia fábrica el costo total y el tiempo de revisión.
+- Resolver leyendo las normas y la FAQ de BUSL la supresión con registro inmutable y la licencia de Terraform (ronda 12).
 - Probar con los primeros operadores las pantallas de aprobación.
-- Todo lo de [../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md).
+- Todo lo de [../investigacion/registro/cola-de-investigacion.md](../investigacion/registro/cola-de-investigacion.md).

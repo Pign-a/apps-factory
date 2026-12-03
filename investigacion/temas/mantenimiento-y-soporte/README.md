@@ -21,7 +21,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 
 - Quién arregla qué cuando la app la escribió un agente: solo hay prescripción de estudios jurídicos.
 - Retiro de apps.
-- Medir desde el primer cliente los indicadores DORA y el tiempo de corrección.
+- Medir desde las primeras pruebas propias los indicadores DORA y el tiempo de corrección.
 
 ## Qué caduca y cuándo
 

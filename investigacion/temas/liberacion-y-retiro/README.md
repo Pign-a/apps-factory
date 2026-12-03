@@ -15,7 +15,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 - destroy y las protecciones tienen límites: la protección real está en candados de la nube y en permisos (LIB-003, LIB-004).
 - Retroceder no siempre es seguro y los datos no vuelven: cambios de esquema aditivos, respaldo antes de migrar y retroceso ensayado (LIB-005, LIB-010).
 - Los respaldos sin restauración probada y en el mismo dominio de falla causaron incidentes reales. Respaldo fuera del tenant que despliega, retención declarada y una restauración probada con fecha (LIB-006).
-- **Retiro:** la Ley 25.326 (art. 25) obliga a destruir los datos al terminar la prestación, salvo autorización expresa para conservarlos hasta dos años. La conservación contable de diez años puede chocar: validar con un abogado (LIB-007). En la nube, NIST dice que el borrado criptográfico puede ser la única forma viable (LIB-008).
+- **Retiro:** la Ley 25.326 (art. 25) obliga a destruir los datos al terminar la prestación, salvo autorización expresa para conservarlos hasta dos años. La conservación contable de diez años puede chocar: se resuelve leyendo el Código Civil y Comercial y la Ley 25.326 (LIB-007). En la nube, NIST dice que el borrado criptográfico puede ser la única forma viable (LIB-008).
 - Entrega y rescate: IaC, documentación y cuentas en el tenant del cliente, plan de salida en los primeros tres meses y asistencia de terminación definida por contrato (LIB-009).
 
 ## Preguntas abiertas

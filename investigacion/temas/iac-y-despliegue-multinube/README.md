@@ -19,7 +19,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 
 ## Preguntas abiertas
 
-- Respuestas de la FAQ de BUSL sobre consultoras: validar con abogado.
+- Respuestas de la FAQ de BUSL sobre consultoras: leer la FAQ completa (ronda 12).
 - Si OpenTofu rechaza en la práctica un plan obsoleto, y si Pulumi y CloudFormation lo hacen.
 - Comparación de aplicar desde nuestro tenant frente al del cliente (IAC-008).
 

@@ -44,7 +44,7 @@ Base de conocimiento de Forward Factory: informes de agentes con fuentes, regist
 - [registro/hallazgos.md](registro/hallazgos.md): una fila por hallazgo, con clase, estado, si se puede citar y cuándo revalidarlo.
 - [registro/correcciones-de-cifras.md](registro/correcciones-de-cifras.md): qué cifras de los informes originales estaban mal y cuál es la versión correcta.
 - [registro/rondas.md](registro/rondas.md): bitácora de rondas de investigación.
-- [registro/cola-de-verificacion.md](registro/cola-de-verificacion.md): lo que requiere navegador, contador, abogado o un contacto de un proveedor.
+- [registro/cola-de-investigacion.md](registro/cola-de-investigacion.md): lo que queda abierto y cómo se trata: fuente primaria, medición propia o supuesto asumido.
 
 ## Estructura
 

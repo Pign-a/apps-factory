@@ -13,7 +13,7 @@ Lo importante de la última ronda: adopción y gestión del cambio, economía de
 7. **Adopción:** la causa más repetida de no usar IA es no ver para qué sirve, no la falta de habilidad. Lo que más se asocia con la adopción es el encaje en el flujo real. Sin evidencia de umbrales a 30, 60 y 90 días ni de qué palancas de cambio funcionan en medianas.
 8. **Economía de la firma:** las cotizadas sostienen 14 % a 17 % de margen operativo y las expuestas a tiempo y materiales se desploman. Con IA el cliente se queda con parte de la productividad. En 12 meses una nómina en pesos costó cerca de 21 % más en dólares y un honorario en pesos sin ajuste perdió cerca de 25 % de poder de compra.
 9. **Referencias de Agent Factory:** son de 2025, tratan de construir agentes y sus prácticas no tienen medición de eficacia. Decisión provisional: MCP detrás de la puerta única, A2A no por ahora, y descartar el repositorio de Mozilla. Evitar "agent factory" como descriptor del producto.
-10. **Lo que no se resuelve con investigación:** el costo y la duración de una integración, las obligaciones del integrador frente a datos fiscales, y los umbrales de adopción se miden con los primeros clientes.
+10. **Lo que no se resuelve con fuentes:** el costo y la duración de una integración y los umbrales de adopción se miden en la propia fábrica, y las obligaciones del integrador frente a datos fiscales se resuelven leyendo la norma (ronda 12).
 
 ## Qué se puede afirmar a un cliente
 
@@ -29,4 +29,4 @@ Lo importante de la última ronda: adopción y gestión del cambio, economía de
 
 ## Qué falta
 
-[../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md).
+[../investigacion/registro/cola-de-investigacion.md](../investigacion/registro/cola-de-investigacion.md).

@@ -19,7 +19,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 ## Preguntas abiertas
 
 - Resuelto en la ronda 8: un plan guardado de Terraform sí falla si el estado cambió, según el código fuente oficial (ver [liberacion-y-retiro](../liberacion-y-retiro/README.md), LIB-002). Sigue abierto si Azure tiene un equivalente.
-- Eficacia de los controles de alcance y de colisión: medir desde el primer cliente (acciones fuera de alcance por tarea y tasa de rechazo de revisores).
+- Eficacia de los controles de alcance y de colisión: medir desde las primeras pruebas propias (acciones fuera de alcance por tarea y tasa de rechazo de revisores).
 - Deriva de objetivo y bucles: sin estudios específicos.
 
 ## Qué caduca y cuándo

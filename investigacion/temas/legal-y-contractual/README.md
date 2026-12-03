@@ -2,7 +2,7 @@
 
 Última revisión: 2026-11-27
 
-**No es asesoramiento legal.** Este tema junta lo que dicen las fuentes y deja las preguntas para un abogado argentino.
+**Lectura propia de las fuentes, no asesoramiento legal.** Este tema junta lo que dicen las fuentes; las preguntas abiertas se resuelven leyendo las normas y los términos completos (ronda 12).
 
 ## Alcance
 
@@ -21,7 +21,7 @@ Qué hay que resolver antes de vender software escrito principalmente por agente
 
 ## Preguntas abiertas
 
-La lista de 14 preguntas para un abogado argentino está al final del informe. Las principales: autoría y cesión del código generado, titularidad de la cuenta del modelo, traslado de las indemnidades al cliente, roles frente a la Ley 25.326, transferencia internacional, requisitos de un cliente bancario o de salud, y estructura del acceso delegado y del rescate (step-in).
+La lista de 14 preguntas abiertas está al final del informe y se resuelve leyendo las normas. Las principales: autoría y cesión del código generado, titularidad de la cuenta del modelo, traslado de las indemnidades al cliente, roles frente a la Ley 25.326, transferencia internacional, requisitos de un cliente bancario o de salud, y estructura del acceso delegado y del rescate (step-in).
 
 ## Qué caduca y cuándo
 

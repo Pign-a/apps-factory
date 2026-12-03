@@ -9,11 +9,11 @@ Lo importante de la investigación sobre plan, contexto y aislamiento por client
 3. **Contexto corto: se matiza.** Los archivos de contexto del repositorio no mejoran el éxito en general y suben el costo más de 20 %. Lo importante se impone con permisos y hooks, no con instrucciones.
 4. **Plan antes de construir:** hay un estudio con plan externo que mejora la resolución, pero no hay medición del modo plan ni del largo óptimo de tarea. Es una práctica razonable, no probada para esta fábrica.
 5. **El FDE es un rol técnico con mucho tiempo en el cliente** (25 % a 50 % en sitio según la firma), con paga cercana a la de un ingeniero senior y escasez global. Tiene que poder programar y escopear.
-6. **Costo en Argentina:** la mediana bruta de un programador senior era ARS 3.500.000 por mes en enero de 2026 (Sysarmy, autoseleccionada). Un FDE cuesta más: es un piso. El costo empleador va de ×1,26 a ×1,55 el bruto. Un FDE exclusivo como monotributista se parece a una relación de dependencia: decisión para un abogado laboral.
+6. **Costo en Argentina:** la mediana bruta de un programador senior era ARS 3.500.000 por mes en enero de 2026 (Sysarmy, autoseleccionada). Un FDE cuesta más: es un piso. El costo empleador va de ×1,26 a ×1,55 el bruto. Un FDE exclusivo como monotributista se parece a una relación de dependencia: se resuelve leyendo la Ley de Contrato de Trabajo y las normas vigentes (ronda 12).
 7. **Capacidad por FDE: nadie publica una relación.** Las opiniones van de 3 a 5 cuentas enterprise a 5 a 10 para un operador de plataforma. Para medianas probablemente sea de 1 a 5: hipótesis. Hay que tratarlo como persona clave y definir qué activo reutilizable vuelve de cada cliente, para no caer en la crítica del "FDE-washing".
 8. **Liberación:** no hay estudio que aísle el efecto de canary o flags. Con pocos usuarios un canary por porcentaje no sirve: conviene liberar por anillos de personas, con un flag de apagado y vuelta a la versión anterior.
 9. **Retroceso:** **un plan guardado de Terraform sí falla si el estado cambió** (según el código fuente oficial, no la documentación), pero compara el estado de Terraform y no la realidad. Retroceder no siempre es seguro y los datos no vuelven: esquema aditivo, respaldo antes de migrar y retroceso ensayado.
-10. **Respaldo y retiro:** los respaldos sin restauración probada y en el mismo dominio de falla causaron incidentes reales. La Ley 25.326 (art. 25) obliga a destruir los datos al terminar la prestación, salvo autorización expresa para conservarlos hasta dos años. La conservación contable de diez años puede chocar: validar con un abogado.
+10. **Respaldo y retiro:** los respaldos sin restauración probada y en el mismo dominio de falla causaron incidentes reales. La Ley 25.326 (art. 25) obliga a destruir los datos al terminar la prestación, salvo autorización expresa para conservarlos hasta dos años. La conservación contable de diez años puede chocar: se resuelve leyendo el Código Civil y Comercial y la Ley 25.326 (ronda 12).
 
 ## Qué se puede afirmar a un cliente
 
@@ -32,7 +32,7 @@ Lo importante de la investigación sobre plan, contexto y aislamiento por client
 
 ## Qué falta
 
-- Banda salarial con reclutadores; modalidad de contratación con abogado laboral y contador.
-- Conservación contable frente a destrucción de datos, con un abogado.
+- Banda salarial en los informes originales de salarios; modalidad de contratación leyendo las normas (ronda 12).
+- Conservación contable frente a destrucción de datos, leyendo las normas (ronda 12).
 - Si Azure tiene un equivalente al plan guardado con control de obsolescencia.
-- Todo lo de [../investigacion/registro/cola-de-verificacion.md](../investigacion/registro/cola-de-verificacion.md).
+- Todo lo de [../investigacion/registro/cola-de-investigacion.md](../investigacion/registro/cola-de-investigacion.md).

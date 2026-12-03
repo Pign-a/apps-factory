@@ -39,7 +39,7 @@ Informes de otros temas que también tocan este:
 
 ## Ronda 6: incentivos para Foundry y despliegues de IA
 
-- [2026-11-27 · investigacion · incentivos-foundry-y-despliegues-de-ia](fuentes/2026-11-27_investigacion_incentivos-foundry-y-despliegues-de-ia.md) (F26). Incluye la tabla de programas candidatos y seis preguntas para el representante de Microsoft para partners.
+- [2026-11-27 · investigacion · incentivos-foundry-y-despliegues-de-ia](fuentes/2026-11-27_investigacion_incentivos-foundry-y-despliegues-de-ia.md) (F26). Incluye la tabla de programas candidatos y seis preguntas abiertas que se resuelven en la documentación oficial.
 
 ## Ronda 11: la serie Agent Factory y el repositorio de Mozilla
 

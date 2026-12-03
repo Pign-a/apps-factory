@@ -13,11 +13,11 @@ Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../
 - 41,6 % de las pymes encuestadas usa alguna herramienta de IA; la mayoría no mide el impacto. La base y las fechas están corregidas en el registro (ARG-001, ARG-002). Clase D.
 - Kit 4.0 financia hasta 50 % y paga al proveedor. El kit de IA exige un modelo desplegado y en uso: no financia diagnóstico ni prototipo. El proveedor debe cumplir condiciones de Economía del Conocimiento. Clase P.
 - La inflación es alta (33,1 % interanual en octubre de 2026): cotizar con ajuste o en dólares y declarar tipo de cambio y fecha.
-- El tratamiento impositivo de la nube y la IA contratadas desde Argentina por una empresa no está cerrado: lo debe validar un contador.
+- El tratamiento impositivo de la nube y la IA contratadas desde Argentina por una empresa no está cerrado: se resuelve leyendo la norma y la facturación de cada proveedor (ronda 12).
 
 ## Preguntas abiertas
 
-- Cola de contador y de organismos: ver `registro/cola-de-verificacion.md`.
+- Cola de investigación: ver `registro/cola-de-investigacion.md`.
 
 ## Qué caduca y cuándo
 

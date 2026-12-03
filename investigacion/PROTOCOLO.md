@@ -28,6 +28,7 @@ Todo hallazgo del registro tiene uno de estos estados:
 - `no-verificable`: no se pudo abrir ni contrastar.
 - `descartado`: no se encontró en ninguna fuente o es incorrecto. No se cita.
 - `sin-evidencia`: se buscó y no hay nada. Es un resultado válido y se registra.
+- `supuesto-asumido`: no hay evidencia ni se puede conseguir con nuestros medios, y se decide avanzar igual. Se registra el supuesto, el riesgo si es falso y qué lo invalidaría.
 
 "Leído" significa que se abrió la página o el PDF. Un resumen de buscador no cuenta como leído. El resumen que devuelve la herramienta de lectura de páginas lo produce un modelo auxiliar: los fragmentos entre comillas hay que cotejarlos antes de ponerlos en un documento a un cliente.
 
@@ -63,7 +64,7 @@ El informe crudo no se edita nunca. Lo que cambia es el registro y el resumen de
 2. Agregar o actualizar las filas de `registro/hallazgos.md`. Si reemplaza un hallazgo viejo, el viejo pasa a estado `reemplazado` y apunta al nuevo con `reemplazado-por`.
 3. Actualizar `temas/<tema>/README.md`: conclusiones, preguntas abiertas, fecha de última revisión.
 4. Agregar una línea a `registro/rondas.md`.
-5. Si quedaron pendientes que requieren a una persona (navegador, contador, contacto de un proveedor), agregarlos a `registro/cola-de-verificacion.md`.
+5. Si quedó algo sin cerrar, agregarlo a `registro/cola-de-investigacion.md` con su tratamiento (ver sección 10). Nada se deriva a una persona.
 
 **Actualizar un tema ya investigado**: es una investigación nueva del mismo tema. No se reescribe el informe anterior. El README del tema indica qué fuentes siguen vigentes y cuáles quedaron superadas.
 
@@ -87,3 +88,13 @@ Solo se cita lo que en el registro figure como citable. Si dice "con atribución
 ## 9. Idioma y estilo
 
 Los informes y registros se escriben en español rioplatense neutro, con cifras exactas y sin adjetivos de ánimo. Los nombres de modelos, productos y fuentes se dejan como los escribe la fuente. Las fechas se escriben AAAA-MM-DD.
+
+## 10. Quién valida
+
+**Nada se valida contra personas.** Toda la investigación la hacemos nosotros, con fuentes y con medición propia. Esto cambia cómo se cierra cada pendiente:
+
+1. **Se resuelve leyendo la fuente primaria.** Normas, documentación oficial, términos completos, manuales y informes originales. Cuando el tema es legal, tributario o laboral, se lee el texto de la norma y se registra la lectura propia con el artículo citado y la salvedad de que es una lectura y no asesoramiento. No se escribe "consultar a un abogado", "validar con un contador" ni "confirmar con el representante".
+2. **Se resuelve midiendo en la propia fábrica.** Lo que ninguna fuente publica (costo por entrega, tasa de violación de reglas, tiempo de revisión, varianza) se mide con pruebas internas que armamos nosotros, con el conjunto propio de evaluación.
+3. **Se registra como supuesto asumido.** Si no hay fuente ni se puede medir antes de decidir (conversión de ventas, precio de mercado, capacidad por FDE), se marca `supuesto-asumido` con el riesgo y qué lo invalidaría, y se sigue.
+
+La columna "Citable" del registro no depende de que alguien lo valide: depende de si la fuente primaria se leyó.

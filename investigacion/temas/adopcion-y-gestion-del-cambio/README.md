@@ -19,7 +19,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 ## Preguntas abiertas
 
 - Abrir el informe de PwC de Argentina y los estudios de Humlum y Vestergaard y de Gartner TIME, que no se leyeron en la fuente.
-- Medir los umbrales con los primeros clientes.
+- Medir los umbrales con las primeras pruebas propias.
 
 ## Qué caduca y cuándo
 

@@ -17,7 +17,7 @@ Resumen de las conclusiones vigentes. Los hallazgos con cifras están en [../../
 
 ## Preguntas abiertas
 
-- Disponibilidad en Argentina: ver `registro/cola-de-verificacion.md`.
+- Disponibilidad en Argentina: ver `registro/cola-de-investigacion.md`.
 
 ## Qué caduca y cuándo
 

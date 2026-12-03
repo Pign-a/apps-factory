@@ -46,7 +46,7 @@ Regla: las cifras de Gartner, McKinsey, S&P, APQC, RGP y Hinge se leyeron en med
 | ECIF "Engagement Co-Investment Fund" | El nombre es End Customer Investment Funds. Los montos (hasta USD 500 mil) son de un tercero. |
 | Azure Accelerate | Se nomina con negocios de al menos USD 5.000 al año de consumo. Sin montos de fondos, créditos ni pilotos. |
 | Taller de descubrimiento financiado por Microsoft | Sin evidencia. |
-| Disponibilidad en Argentina de Azure Accelerate y ECIF | Sin evidencia pública. El equipo indica que hay incentivos de Microsoft de ~USD 2.000 a 25.000 por apps en Foundry y despliegues de IA (MSF-008, sin verificar). Preguntar al representante de Microsoft para partners. |
+| Disponibilidad en Argentina de Azure Accelerate y ECIF | Sin evidencia pública. El equipo indica que hay incentivos de Microsoft de ~USD 2.000 a 25.000 por apps en Foundry y despliegues de IA (MSF-008, parcialmente confirmado). Se resuelve leyendo la documentación oficial de Microsoft (ronda 12). |
 | AWS: USD 115 M | Desde que se lanzó la AWS AI Competency (mar-2024), no es una cifra de MAP. Montos para assessments y PoC sin verificar. |
 | Google: fondo de USD 750 M | Confirmado (22-abr-2026). Los créditos son para sandbox y apuntan a socios nativos de IA. |
 | HFS: 39 % cómodo cuando la IA entrega | El 39 % es la comodidad con tiempo y materiales. |
@@ -68,7 +68,7 @@ Regla: las cifras de Gartner, McKinsey, S&P, APQC, RGP y Hinge se leyeron en med
 | IDC/Microsoft 2024 | Confirmado en el comunicado. La falta de capacidades (53 %) no es "la barrera principal" en el texto. |
 | 43 proyectos de ley de IA | Cifra de un working paper de 2025. Sin dato oficial a nov-2026. |
 | Inflación y tipo de cambio | Confirmados: INDEC 2,2 % mensual, 33,1 % interanual, 26,3 % acumulada ene-oct. El mayorista de ~1.545 es del 12-nov. El 13-nov fue $1.543,50. |
-| Impuestos a nube e IA para empresas | Parcial. Ver lista de confirmaciones con contador en [la lista de impuestos](../temas/mercado-argentina/fuentes/2026-11-27_verificacion_argentina-e-impuestos.md) o [la cola de verificación](cola-de-verificacion.md). |
+| Impuestos a nube e IA para empresas | Parcial. Ver lista de confirmaciones con contador en [la lista de impuestos](../temas/mercado-argentina/fuentes/2026-11-27_verificacion_argentina-e-impuestos.md) o [la cola de investigación](cola-de-investigacion.md). |
 
 ## Cifras que se pueden citar a un cliente
 

@@ -20,7 +20,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 ## Preguntas abiertas
 
 - Costo y duración de un proyecto de integración, obligaciones de un integrador frente a datos fiscales y vigencia de los certificados de producción de ARCA (INT-006).
-- Documentación oficial de la API de Tango Gestión y costo de las APIs de ERP: consultar a 5 partners de ERP.
+- Documentación oficial de la API de Tango Gestión y costo de las APIs de ERP: leer la documentación pública (ronda 12).
 
 ## Qué caduca y cuándo
 

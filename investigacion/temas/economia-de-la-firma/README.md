@@ -18,7 +18,7 @@ Las cifras están en [../../registro/hallazgos.md](../../registro/hallazgos.md).
 
 ## Preguntas abiertas
 
-- Validar el costo cargado de un FDE con reclutadores (el dato de enero de 2026 está desactualizado por inflación).
+- Actualizar el costo cargado de un FDE con los índices oficiales de inflación y los informes originales de salarios (el dato de enero de 2026 está desactualizado).
 - Medir desde el primer proyecto horas humanas, revisión, ciclos de corrección, tokens por entrega, desvío entre cotizado y real, conversión de descubrimiento a proyecto, días de cobro y parte de la productividad traspasada al cliente.
 
 ## Qué caduca y cuándo
